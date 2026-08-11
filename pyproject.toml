@@ -6,7 +6,9 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Andrew Reynolds" }]
-dependencies = []
+dependencies = [
+    "reportlab>=5.0.0",
+]
 
 [project.scripts]
 krn = "krn_compiler.cli:main"
@@ -20,6 +22,7 @@ packages = ["src/krn_compiler"]
 
 [dependency-groups]
 dev = [
+  "pypdf>=6.15.0",
   "pytest>=8.4.1",
   "ruff>=0.12.7",
 ]

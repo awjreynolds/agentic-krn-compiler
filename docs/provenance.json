@@ -18,7 +18,8 @@
     "name": "WECA Demonstrator — Bath and North East Somerset, Bristol, and South Gloucestershire"
   },
   "artifacts": {
-    "network.geojson": "91188aa8e6698702199b8ad73c241d5b5205c312fc6d2f76e352a7dc9a04c672"
+    "network.geojson": "91188aa8e6698702199b8ad73c241d5b5205c312fc6d2f76e352a7dc9a04c672",
+    "review-report.pdf": "b0c2c571dd8b86d82d38dcfbcff4e792a13cf7743abf7a9a622e269a764af256"
   },
   "compiler": {
     "name": "agentic-krn-compiler",

@@ -6,10 +6,24 @@ import argparse
 import hashlib
 import html
 import json
+import math
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A1, landscape
+from reportlab.pdfgen.canvas import Canvas
+
 from krn_compiler import __version__
+
+MAP_COLOURS = {
+    "mrn": "#005A9C",
+    "a-road": "#007A5E",
+    "b-road": "#9A6700",
+    "c-road": "#A23B72",
+    "srn": "#C4451C",
+}
 
 
 def _json_bytes(value: Any) -> bytes:
@@ -59,6 +73,185 @@ def _network_tier(properties: dict[str, Any], decision: str) -> str | None:
     }.get(properties.get("road_classification"))
 
 
+def _pdf_category(feature: dict[str, Any]) -> str | None:
+    properties = feature["properties"]
+    if properties["decision"] == "included":
+        return properties["network_tier"]
+    if properties["reason"] == "strategic-road-network":
+        return "srn"
+    return None
+
+
+def _lines(geometry: dict[str, Any]) -> list[list[list[float]]]:
+    if geometry["type"] == "LineString":
+        return [geometry["coordinates"]]
+    if geometry["type"] == "MultiLineString":
+        return geometry["coordinates"]
+    return []
+
+
+def _ascii_hyphens(value: str) -> str:
+    return value.replace("—", "-").replace("–", "-").replace("‑", "-")
+
+
+def _review_report_pdf(
+    area: dict[str, Any], snapshot: dict[str, Any], network: dict[str, Any]
+) -> bytes:
+    page_width, page_height = landscape(A1)
+    buffer = BytesIO()
+    canvas = Canvas(
+        buffer,
+        pagesize=(page_width, page_height),
+        pageCompression=1,
+        invariant=1,
+    )
+    canvas.setTitle(_ascii_hyphens(f"{area['name']} - Reviewable KRN map"))
+    canvas.setAuthor("agentic-krn-compiler")
+    canvas.setSubject("Deterministic A1 landscape vector map")
+
+    margin = 34.0
+    map_left = margin
+    map_bottom = margin
+    map_width = page_width - 2 * margin
+    map_height = page_height - 2 * margin
+    canvas.setFillColor(HexColor("#F4F6F8"))
+    canvas.rect(0, 0, page_width, page_height, fill=1, stroke=0)
+
+    lines_by_category: dict[str, list[list[list[float]]]] = {
+        category: [] for category in MAP_COLOURS
+    }
+    category_feature_counts = {category: 0 for category in MAP_COLOURS}
+    all_points = []
+    for feature in network["features"]:
+        category = _pdf_category(feature)
+        if category not in lines_by_category:
+            continue
+        category_feature_counts[category] += 1
+        feature_lines = _lines(feature["geometry"])
+        lines_by_category[category].extend(feature_lines)
+        all_points.extend(point for line in feature_lines for point in line)
+
+    if all_points:
+        mean_latitude = sum(point[1] for point in all_points) / len(all_points)
+        longitude_scale = math.cos(math.radians(mean_latitude))
+        projected = [(point[0] * longitude_scale, point[1]) for point in all_points]
+        minimum_x = min(point[0] for point in projected)
+        maximum_x = max(point[0] for point in projected)
+        minimum_y = min(point[1] for point in projected)
+        maximum_y = max(point[1] for point in projected)
+        data_width = max(maximum_x - minimum_x, 1e-9)
+        data_height = max(maximum_y - minimum_y, 1e-9)
+        scale = min(map_width * 0.96 / data_width, map_height * 0.96 / data_height)
+        offset_x = map_left + (map_width - data_width * scale) / 2
+        offset_y = map_bottom + (map_height - data_height * scale) / 2
+
+        canvas.saveState()
+        clipping_path = canvas.beginPath()
+        clipping_path.rect(map_left, map_bottom, map_width, map_height)
+        canvas.clipPath(clipping_path, stroke=0, fill=0)
+        line_widths = {"c-road": 0.5, "b-road": 0.8, "a-road": 1.15, "mrn": 1.8, "srn": 2.0}
+        for category in ("c-road", "b-road", "a-road", "mrn", "srn"):
+            path = canvas.beginPath()
+            for line in lines_by_category[category]:
+                if len(line) < 2:
+                    continue
+                first_x = (line[0][0] * longitude_scale - minimum_x) * scale + offset_x
+                first_y = (line[0][1] - minimum_y) * scale + offset_y
+                path.moveTo(first_x, first_y)
+                for longitude, latitude in line[1:]:
+                    x = (longitude * longitude_scale - minimum_x) * scale + offset_x
+                    y = (latitude - minimum_y) * scale + offset_y
+                    path.lineTo(x, y)
+            canvas.setStrokeColor(HexColor(MAP_COLOURS[category]))
+            canvas.setLineWidth(line_widths[category])
+            canvas.setLineCap(1)
+            canvas.setLineJoin(1)
+            canvas.drawPath(path, fill=0, stroke=1)
+        canvas.restoreState()
+
+    canvas.setStrokeColor(HexColor("#172133"))
+    canvas.setFillColor(HexColor("#172133"))
+    north_x = map_left + 32
+    north_y = page_height - map_bottom - 42
+    canvas.setFont("Helvetica-Bold", 16)
+    canvas.drawCentredString(north_x, north_y + 30, "N")
+    canvas.setLineWidth(2)
+    canvas.line(north_x, north_y - 18, north_x, north_y + 20)
+    arrow = canvas.beginPath()
+    arrow.moveTo(north_x, north_y + 22)
+    arrow.lineTo(north_x - 7, north_y + 9)
+    arrow.lineTo(north_x + 7, north_y + 9)
+    arrow.close()
+    canvas.drawPath(arrow, fill=1, stroke=0)
+
+    legend_width = 560.0
+    legend_height = 326.0
+    legend_left = page_width - margin - legend_width
+    legend_bottom = page_height - margin - legend_height
+    canvas.setFillColor(HexColor("#FFFFFF"))
+    canvas.setStrokeColor(HexColor("#172133"))
+    canvas.setLineWidth(1.4)
+    canvas.roundRect(legend_left, legend_bottom, legend_width, legend_height, 12, fill=1, stroke=1)
+
+    title = _ascii_hyphens(area["name"].split(" — ", 1)[0])
+    canvas.setFillColor(HexColor("#172133"))
+    canvas.setFont("Helvetica-Bold", 21)
+    canvas.drawString(
+        legend_left + 24, legend_bottom + legend_height - 36, f"{title} - Reviewable KRN"
+    )
+
+    category_labels = {
+        "mrn": "MRN",
+        "a-road": "Other A roads",
+        "b-road": "B roads",
+        "c-road": "C roads",
+        "srn": "SRN - Excluded from KRN",
+    }
+    row_y = legend_bottom + legend_height - 76
+    for category in ("mrn", "a-road", "b-road", "c-road", "srn"):
+        canvas.setFillColor(HexColor(MAP_COLOURS[category]))
+        canvas.roundRect(legend_left + 24, row_y - 7, 38, 10, 2, fill=1, stroke=0)
+        canvas.setFillColor(HexColor("#172133"))
+        canvas.setFont("Helvetica", 13)
+        canvas.drawString(legend_left + 76, row_y - 7, category_labels[category])
+        canvas.setFont("Helvetica-Bold", 13)
+        canvas.drawRightString(
+            legend_left + legend_width - 24,
+            row_y - 7,
+            f"{category_feature_counts[category]:,}",
+        )
+        row_y -= 31
+
+    canvas.setStrokeColor(HexColor("#CCD3DC"))
+    canvas.line(legend_left + 24, row_y + 6, legend_left + legend_width - 24, row_y + 6)
+    canvas.setFillColor(HexColor("#303846"))
+    canvas.setFont("Helvetica", 10)
+    canvas.drawString(
+        legend_left + 24,
+        row_y - 14,
+        "A37 is a provisional MRN road-number proxy; the cited study says only parts are MRN.",
+    )
+    canvas.drawString(
+        legend_left + 24,
+        row_y - 31,
+        "Experimental demonstrator - not an adopted KRN. No live basemap is used.",
+    )
+    os_attribution = next(
+        (
+            source["attribution"]
+            for source in snapshot["sources"]
+            if "OS data" in source.get("attribution", "")
+        ),
+        "Source attribution: see provenance.json",
+    )
+    canvas.setFont("Helvetica", 9)
+    canvas.drawString(legend_left + 24, row_y - 52, _ascii_hyphens(os_attribution))
+
+    canvas.showPage()
+    canvas.save()
+    return buffer.getvalue()
+
+
 def _review_map_html(
     area: dict[str, Any], snapshot: dict[str, Any], network: dict[str, Any]
 ) -> str:
@@ -80,7 +273,7 @@ def _review_map_html(
             "network_tier": "mrn",
             "reason": None,
             "exclude_reason": None,
-            "colour": "#005A9C",
+            "colour": MAP_COLOURS["mrn"],
             "default_visible": True,
         },
         {
@@ -90,7 +283,7 @@ def _review_map_html(
             "network_tier": "a-road",
             "reason": None,
             "exclude_reason": None,
-            "colour": "#007A5E",
+            "colour": MAP_COLOURS["a-road"],
             "default_visible": True,
         },
         {
@@ -100,7 +293,7 @@ def _review_map_html(
             "network_tier": "b-road",
             "reason": None,
             "exclude_reason": None,
-            "colour": "#9A6700",
+            "colour": MAP_COLOURS["b-road"],
             "default_visible": True,
         },
         {
@@ -110,7 +303,7 @@ def _review_map_html(
             "network_tier": "c-road",
             "reason": None,
             "exclude_reason": None,
-            "colour": "#A23B72",
+            "colour": MAP_COLOURS["c-road"],
             "default_visible": True,
         },
         {
@@ -120,7 +313,7 @@ def _review_map_html(
             "network_tier": None,
             "reason": "strategic-road-network",
             "exclude_reason": None,
-            "colour": "#C4451C",
+            "colour": MAP_COLOURS["srn"],
             "default_visible": True,
         },
         {
@@ -208,7 +401,8 @@ def _review_map_html(
       <h2>Map layers</h2><div class="legend">{legend}</div>
       <h2>Downloads</h2>
       <p class="downloads"><a href="../network.geojson" download>GeoJSON</a>
-      <a href="../provenance.json" download>Provenance</a></p>
+      <a href="../provenance.json" download>Provenance</a>
+      <a href="../review-report.pdf" download>PDF map</a></p>
       <h2>Evidence sources</h2><ul>{sources}</ul>
       <h2>Important limitation</h2><p class="disclaimer">{disclaimer}</p>
     </aside>
@@ -299,6 +493,8 @@ def _compile(area_path: Path, output: Path) -> None:
     review_map.mkdir(exist_ok=True)
     network_bytes = _geojson_bytes(network)
     (output / "network.geojson").write_bytes(network_bytes)
+    pdf_bytes = _review_report_pdf(area, snapshot, network)
+    (output / "review-report.pdf").write_bytes(pdf_bytes)
     index = _review_map_html(area, snapshot, network)
     (review_map / "index.html").write_text(index)
     provenance = {
@@ -326,7 +522,10 @@ def _compile(area_path: Path, output: Path) -> None:
             "excluded": sum(f["properties"]["decision"] == "excluded" for f in features),
             "evidence_gap": sum(f["properties"]["decision"] == "evidence_gap" for f in features),
         },
-        "artifacts": {"network.geojson": _sha256(network_bytes)},
+        "artifacts": {
+            "network.geojson": _sha256(network_bytes),
+            "review-report.pdf": _sha256(pdf_bytes),
+        },
     }
     (output / "provenance.json").write_bytes(_json_bytes(provenance))
 

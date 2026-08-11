@@ -1,8 +1,12 @@
+import hashlib
 import json
 import re
 import shutil
 import subprocess
 from pathlib import Path
+
+import pytest
+from pypdf import PdfReader
 
 FIXTURE = Path(__file__).parent / "fixtures" / "synthetic"
 WECA_AREA = Path(__file__).parents[1] / "examples" / "weca" / "evidence" / "area.json"
@@ -66,6 +70,7 @@ def test_compile_classifies_eight_case_snapshot(tmp_path: Path) -> None:
     }
     assert (output / "provenance.json").is_file()
     assert (output / "review-map" / "index.html").is_file()
+    assert (output / "review-report.pdf").is_file()
 
 
 def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) -> None:
@@ -102,6 +107,32 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
     assert (first_output / "review-map" / "index.html").read_bytes() == (
         second_output / "review-map" / "index.html"
     ).read_bytes()
+    first_pdf = (first_output / "review-report.pdf").read_bytes()
+    assert first_pdf.startswith(b"%PDF")
+    assert first_pdf == (second_output / "review-report.pdf").read_bytes()
+    assert provenance["artifacts"]["review-report.pdf"] == hashlib.sha256(first_pdf).hexdigest()
+
+    reader = PdfReader(first_output / "review-report.pdf")
+    assert len(reader.pages) == 1
+    page = reader.pages[0]
+    width_mm = float(page.mediabox.width) / 72 * 25.4
+    height_mm = float(page.mediabox.height) / 72 * 25.4
+    assert width_mm == pytest.approx(841, abs=1)
+    assert height_mm == pytest.approx(594, abs=1)
+    text = page.extract_text()
+    assert not any(mark in text for mark in ("—", "–", "‑"))
+    for expected in (
+        "Reviewable KRN",
+        "MRN",
+        "Other A roads",
+        "B roads",
+        "C roads",
+        "SRN - Excluded from KRN",
+        "A37 is a provisional MRN road-number proxy",
+        "Experimental demonstrator - not an adopted KRN.",
+        "Contains OS data © Crown copyright and database right 2026",
+    ):
+        assert expected in text
 
 
 def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> None:
@@ -128,6 +159,7 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
         "Experimental fixture; not an adopted network.",
         'href="../network.geojson"',
         'href="../provenance.json"',
+        'href="../review-report.pdf"',
         "section-b-bus",
         "Excluded from KRN",
         "Network tier",
@@ -231,6 +263,12 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
         for feature in srn
         if feature["properties"]["source_road_classification"] == "A Road"
     } == {"A36", "A46"}
+
+    pdf_reader = PdfReader(output / "review-report.pdf")
+    assert len(pdf_reader.pages) == 1
+    pdf_text = pdf_reader.pages[0].extract_text()
+    for expected in ("133", "3,100", "1,813", "3,849", "406"):
+        assert expected in pdf_text
 
 
 def test_compile_retains_publishable_source_attribution(tmp_path: Path) -> None:

@@ -52,6 +52,7 @@ The output directory always contains:
 
 - `network.geojson`: every candidate KRN Section with its decision, reason and evidence fields;
 - `provenance.json`: SHA-256-bound inputs, source attribution, counts and artifact fingerprint;
+- `review-report.pdf`: deterministic single-page A1 landscape vector map and five-category legend;
 - `review-map/index.html`: deterministic static interactive review map and downloads.
 
 The Area Definition records the expected SHA-256 of `snapshot.json`. Compilation stops if the
