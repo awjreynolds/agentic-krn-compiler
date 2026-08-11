@@ -27,23 +27,36 @@ def _sha256(content: bytes) -> str:
 
 
 def _decision(properties: dict[str, Any]) -> tuple[str, str]:
-    if properties.get("trunk_road") is True:
+    strategic_road_network = properties.get("strategic_road_network", properties.get("trunk_road"))
+    if strategic_road_network is True:
         return "excluded", "strategic-road-network"
     classification = properties.get("road_classification")
     if classification is None:
         return "evidence_gap", "road-classification-unknown"
-    if properties.get("trunk_road") is None:
+    if strategic_road_network is None:
         return "evidence_gap", "strategic-road-network-status-unknown"
     if classification == "A Road":
         return "included", "eligible-a-road"
     if classification == "B Road":
-        bus_evidence = properties.get("bus_evidence")
-        if bus_evidence == "traversed":
-            return "included", "scheduled-local-bus-service"
-        if bus_evidence == "unknown":
-            return "evidence_gap", "scheduled-bus-route-evidence-unknown"
-        return "excluded", "no-scheduled-bus-service-evidence"
+        return "included", "eligible-b-road"
+    if classification in {"C Road", "Classified Unnumbered"}:
+        return "included", "eligible-c-road"
+    if classification == "Unclassified":
+        return "excluded", "unclassified-road-out-of-scope"
     return "excluded", "road-class-out-of-scope"
+
+
+def _network_tier(properties: dict[str, Any], decision: str) -> str | None:
+    if decision != "included":
+        return None
+    if properties.get("major_road_network") is True:
+        return "mrn"
+    return {
+        "A Road": "a-road",
+        "B Road": "b-road",
+        "C Road": "c-road",
+        "Classified Unnumbered": "c-road",
+    }.get(properties.get("road_classification"))
 
 
 def _review_map_html(
@@ -58,6 +71,87 @@ def _review_map_html(
         f'<a href="{html.escape(source["url"], quote=True)}">source</a> '
         f"({source['byte_size']} bytes). {html.escape(source['attribution'])}</li>"
         for source in snapshot["sources"]
+    )
+    layer_definitions = [
+        {
+            "key": "mrn",
+            "label": "Major Road Network (provisional A37 proxy)",
+            "decision": "included",
+            "network_tier": "mrn",
+            "reason": None,
+            "exclude_reason": None,
+            "colour": "#005A9C",
+            "default_visible": True,
+        },
+        {
+            "key": "a-road",
+            "label": "Other A roads",
+            "decision": "included",
+            "network_tier": "a-road",
+            "reason": None,
+            "exclude_reason": None,
+            "colour": "#007A5E",
+            "default_visible": True,
+        },
+        {
+            "key": "b-road",
+            "label": "B roads",
+            "decision": "included",
+            "network_tier": "b-road",
+            "reason": None,
+            "exclude_reason": None,
+            "colour": "#9A6700",
+            "default_visible": True,
+        },
+        {
+            "key": "c-road",
+            "label": "C roads (Classified Unnumbered proxy)",
+            "decision": "included",
+            "network_tier": "c-road",
+            "reason": None,
+            "exclude_reason": None,
+            "colour": "#A23B72",
+            "default_visible": True,
+        },
+        {
+            "key": "srn",
+            "label": "SRN — Excluded from KRN",
+            "decision": "excluded",
+            "network_tier": None,
+            "reason": "strategic-road-network",
+            "exclude_reason": None,
+            "colour": "#C4451C",
+            "default_visible": True,
+        },
+        {
+            "key": "other-excluded",
+            "label": "Other exclusions (review)",
+            "decision": "excluded",
+            "network_tier": None,
+            "reason": None,
+            "exclude_reason": "strategic-road-network",
+            "colour": "#5C6370",
+            "default_visible": False,
+        },
+        {
+            "key": "evidence-gap",
+            "label": "Evidence Gaps (review)",
+            "decision": "evidence_gap",
+            "network_tier": None,
+            "reason": None,
+            "exclude_reason": None,
+            "colour": "#7A5C00",
+            "default_visible": False,
+        },
+    ]
+    layer_data = json.dumps(layer_definitions, separators=(",", ":"), ensure_ascii=False).replace(
+        "</", "<\\/"
+    )
+    legend = "".join(
+        f'<p><span style="background:{definition["colour"]}"></span>'
+        f"{html.escape(definition['label'])}"
+        f"{'' if definition['default_visible'] else ' — optional review layer'}</p>"
+        for definition in layer_definitions
     )
     data = json.dumps(network, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     title = html.escape(area["name"])
@@ -84,18 +178,21 @@ def _review_map_html(
     .count {{ padding: .6rem .3rem; border-radius: .4rem; text-align: center; font-weight: 700; }}
     .included {{ background: #d6f5df; color: #12612c; }} .excluded {{ background: #e7eaee; color: #454d58; }}
     .evidence-gap {{ background: #fff0c2; color: #705100; }}
-    .legend span {{ display: inline-block; width: 1rem; height: .35rem; margin-right: .4rem; vertical-align: middle; }}
+    .legend span {{ display: inline-block; width: 1rem; height: .4rem; margin-right: .4rem; vertical-align: middle; border: 1px solid #172133; }}
+    .legend p {{ margin: .35rem 0; }}
+    .leaflet-control-layers {{ max-width: min(20rem, calc(100vw - 4rem)); max-height: min(28rem, calc(100vh - 8rem)); overflow: auto; }}
     ul {{ padding-left: 1.2rem; }} .downloads a {{ margin-right: .8rem; }}
     .disclaimer {{ padding: .7rem; border-left: .3rem solid #d29a00; background: #fff8df; }}
     footer {{ padding: .8rem 1.5rem; color: #4a5565; }}
     @media (max-width: 760px) {{
       html, body {{ height: auto; }} body {{ display: block; overflow: auto; }}
       main {{ grid-template-columns: 1fr; }} aside {{ overflow: visible; }} #map {{ min-height: 58vh; height: 58vh; }}
+      .leaflet-control-layers {{ max-height: 42vh; font-size: .9rem; }}
     }}
   </style>
 </head>
 <body>
-  <header><h1>{title}: Reviewable KRN</h1><p>Inspectable compilation of classified-road and scheduled bus-service evidence.</p></header>
+  <header><h1>{title}: Reviewable KRN</h1><p>Inspectable compilation of road-classification and governed SRN evidence.</p></header>
   <main>
     <aside>
       <div class="counts" aria-label="Compilation result counts">
@@ -104,14 +201,11 @@ def _review_map_html(
         <div class="count evidence-gap">{counts["evidence_gap"]} evidence gap</div>
       </div>
       <h2>How the rule works</h2>
-      <p>Non-SRN A roads are included. B roads are included only where route geometry evidences a
-      <strong>Scheduled Local Bus Service</strong>. SRN, C and unclassified roads are excluded.
-      Unknown classification, trunk status, or required bus-route evidence is an Evidence Gap.</p>
-      <div class="legend">
-        <p><span style="background:#15803d"></span>Included</p>
-        <p><span style="background:#697386"></span>Excluded</p>
-        <p><span style="background:#d69e00"></span>Evidence Gap</p>
-      </div>
+      <p>Non-SRN A, B and C roads are included. OS Open Roads
+      <strong>Classified Unnumbered</strong> is used as the available C-road proxy.
+      Unclassified roads are excluded. Bus-route evidence is not required. Roads identified by
+      governed SRN evidence are excluded. Unknown classification or SRN status is an Evidence Gap.</p>
+      <h2>Map layers</h2><div class="legend">{legend}</div>
       <h2>Downloads</h2>
       <p class="downloads"><a href="../network.geojson" download>GeoJSON</a>
       <a href="../provenance.json" download>Provenance</a></p>
@@ -124,20 +218,45 @@ def _review_map_html(
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script id="network-data" type="application/json">{data}</script>
+  <script id="layer-definitions" type="application/json">{layer_data}</script>
   <script>
     const data = JSON.parse(document.getElementById('network-data').textContent);
+    const layerDefinitions = JSON.parse(document.getElementById('layer-definitions').textContent);
     const map = L.map('map');
     L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
       maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
     }}).addTo(map);
-    const colours = {{included:'#15803d', excluded:'#697386', evidence_gap:'#d69e00'}};
-    const layer = L.geoJSON(data, {{
-      style: f => ({{color: colours[f.properties.decision], weight: f.properties.decision === 'included' ? 5 : 3,
-                    opacity: f.properties.decision === 'excluded' ? .65 : .9, dashArray: f.properties.decision === 'evidence_gap' ? '7 5' : null}}),
-      onEachFeature: (f, l) => l.bindPopup(`<strong>${{f.properties.name || f.id}}</strong><br>` +
-        `${{f.id}}<br>${{f.properties.decision.replace('_', ' ')}} — ${{f.properties.reason}}`)
-    }}).addTo(map);
-    const bounds = layer.getBounds(); if (bounds.isValid()) map.fitBounds(bounds.pad(.08)); else map.setView([51.45,-2.6], 10);
+    const matches = (feature, definition) =>
+      feature.properties.decision === definition.decision &&
+      (definition.network_tier === null || feature.properties.network_tier === definition.network_tier) &&
+      (definition.reason === null || feature.properties.reason === definition.reason) &&
+      (definition.exclude_reason === null || feature.properties.reason !== definition.exclude_reason);
+    const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road',
+                        'b-road':'B road', 'c-road':'C road'}};
+    const overlays = {{}};
+    for (const definition of layerDefinitions) {{
+      const layer = L.geoJSON(data, {{
+        filter: feature => matches(feature, definition),
+        style: {{color: definition.colour, weight: definition.decision === 'included' ? 5 : 4,
+                opacity: definition.key === 'other-excluded' ? .7 : .95,
+                dashArray: definition.key === 'evidence-gap' ? '7 5' : null}},
+        onEachFeature: (feature, featureLayer) => {{
+          const properties = feature.properties;
+          const status = properties.decision === 'included' ? 'Included in KRN' :
+            properties.reason === 'strategic-road-network' ?
+              'Excluded from KRN — Strategic Road Network' :
+              properties.decision === 'evidence_gap' ? 'Evidence Gap' : 'Excluded from KRN';
+          featureLayer.bindPopup(`<strong>${{properties.name || feature.id}}</strong><br>` +
+            `${{feature.id}}<br>${{status}}<br>Network tier: ` +
+            `${{tierLabels[properties.network_tier] || 'not in KRN'}}<br>Reason: ${{properties.reason}}`);
+        }}
+      }});
+      overlays[definition.label] = layer;
+      if (definition.default_visible) layer.addTo(map);
+    }}
+    L.control.layers(null, overlays, {{collapsed: true, position: 'topright'}}).addTo(map);
+    const bounds = L.geoJSON(data).getBounds();
+    if (bounds.isValid()) map.fitBounds(bounds.pad(.08)); else map.setView([51.45,-2.6], 10);
   </script>
 </body>
 </html>
@@ -168,6 +287,7 @@ def _compile(area_path: Path, output: Path) -> None:
         decision, reason = _decision(feature["properties"])
         feature["properties"]["decision"] = decision
         feature["properties"]["reason"] = reason
+        feature["properties"]["network_tier"] = _network_tier(feature["properties"], decision)
         features.append(feature)
     network = {
         "type": "FeatureCollection",
@@ -191,7 +311,7 @@ def _compile(area_path: Path, output: Path) -> None:
         },
         "evidence": {
             "captured_at": snapshot["captured_at"],
-            "service_date": snapshot["service_date"],
+            "evidence_date": snapshot.get("evidence_date", snapshot.get("service_date")),
             "sources": snapshot["sources"],
             "method": snapshot.get("method"),
         },

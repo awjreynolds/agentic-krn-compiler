@@ -4,10 +4,10 @@ An experimental, independent Python compiler for producing an inspectable **Revi
 from a governed Area Definition and an immutable local Evidence Snapshot. It does not import or
 run SATN.
 
-The rule includes non-Strategic Road Network A-road sections and B-road sections with route
-geometry evidencing a Scheduled Local Bus Service. It excludes the SRN, C roads and unclassified
-roads. Missing classification, trunk status, or required B-road route geometry is an explicit
-Evidence Gap—not an assumed exclusion.
+The rule includes every non-Strategic Road Network A-road, B-road and C-road section. For this
+POC, OS Open Roads `Classified Unnumbered` is the available C-road proxy; `Unclassified` and
+`Not Classified` roads stay out. Bus-route evidence is not required. Missing classification or
+governed SRN status is an explicit Evidence Gap—not an assumed exclusion.
 
 ## WECA Demonstrator
 
@@ -16,20 +16,27 @@ The checked-in demonstrator covers exactly Bath and North East Somerset (`E06000
 [interactive review map](https://awjreynolds.github.io/agentic-krn-compiler/) or browse the
 generated files in [`docs/`](docs/).
 
-This first demonstrator bootstraps road geometry/classification from the local SATN project's
-pinned OS Open Roads extract. Because that extract has no trunk flag, an OSM motorway/trunk
-spatial match is used as a clearly labelled provisional SRN approximation. The pinned OSM bus
-relation response contains 289 attributable relation records but **no route-member geometry**;
-therefore it cannot evidence traversal and every otherwise eligible B-road section remains an
-Evidence Gap. It is not BODS evidence. Replacing that adapter with a pinned BODS TransXChange
-Track or GTFS shapes snapshot is the intended reversible next step.
+This demonstrator bootstraps road geometry and classification from the local SATN project's
+pinned OS Open Roads extract. SRN exclusion uses the checked-in
+[`weca-srn-policy.json`](examples/weca/source/weca-srn-policy.json): every `Motorway` feature plus
+A36 and A46. It does not use OSM `highway=trunk` as SRN authority. National Highways identifies
+A36/A46 as the existing SRN corridor and parts of A37 as MRN in its
+[M4 to Dorset Coast study](https://nationalhighways.co.uk/media/qvqj0eda/m4-to-dorset-coast-strategic-study-v3.pdf);
+its [roads-we-manage page](https://nationalhighways.co.uk/roads-and-travel/road-projects/roads-we-manage/)
+provides the wider authoritative context.
 
-The demonstrator is not an adopted KRN, engineering design, safety audit, legal finding, service
-plan, prioritisation exercise, or investment case. OS Open Roads is generalised centreline data;
-the 40 m OSM match is an inference, not survey-grade proof.
+The map gives included MRN, other A, B and C roads distinct colours and independently selectable
+layers. SRN is a fifth default-visible layer labelled **Excluded from KRN**; other exclusions and
+Evidence Gaps are optional review layers. Because the cited study says only *parts* of A37 are
+MRN, the map's `mrn` tier for every in-area A37 section is explicitly a provisional road-number
+proxy, not an authoritative section-level designation.
+
+The demonstrator is not an adopted KRN, definitive SRN/MRN dataset, engineering design, safety
+audit, legal finding, service plan, prioritisation exercise, or investment case. OS Open Roads is
+generalised centreline data, and the bounded SRN/MRN policy must be reviewed before reuse.
 
 Source acknowledgements: Contains OS data © Crown copyright and database right 2026.
-© OpenStreetMap contributors, data available under the Open Database Licence.
+The review map basemap is © OpenStreetMap contributors.
 
 ## Install and compile
 
@@ -59,8 +66,7 @@ pinned inputs. It does not import SATN code.
 uv run python scripts/build_weca_snapshot.py \
   --open-roads ../banes-satn/data/governed/weca-os-open-roads-2026-04-07.geojson \
   --boundaries ../banes-satn/data/snapshots/weca-osm-current/boundary.geojson \
-  --osm-roads ../banes-satn/data/snapshots/weca-osm-current/network.geojson \
-  --osm-bus-relations examples/weca/source/osm-bus-relations-2026-08-11.json \
+  --srn-policy examples/weca/source/weca-srn-policy.json \
   --output examples/weca/evidence
 uv run krn compile examples/weca/evidence/area.json --output docs
 ```
@@ -78,6 +84,7 @@ Then visit <http://localhost:8000/>.
 ```sh
 uv run pytest -q
 uv run ruff check .
+uv run ruff format --check .
 uv build
 ```
 

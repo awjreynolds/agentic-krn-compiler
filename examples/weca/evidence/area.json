@@ -18,7 +18,7 @@
   ],
   "evidence_snapshot": {
     "path": "snapshot.json",
-    "sha256": "8057ae35315f66159aa5bad0b298ad72da5c76c93835fc5a868dcbea1a235c4b"
+    "sha256": "b79ae138189e25628d317d1e34e812005f0c3ba41e0f43767e3df5bf0b6aa8ad"
   },
-  "disclaimer": "Experimental WECA Demonstrator \u2014 not an adopted KRN. OSM bus and trunk matching is provisional, incomplete, and is not governed BODS evidence."
+  "disclaimer": "Experimental WECA Demonstrator \u2014 not an adopted KRN. Classified Unnumbered is a C-road proxy; SRN exclusion follows the disclosed bounded policy; and all A37 sections are shown only as a provisional MRN road-number proxy even though the cited study says parts of A37 are MRN."
 }
