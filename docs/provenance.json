@@ -1,0 +1,70 @@
+{
+  "area": {
+    "authorities": [
+      {
+        "code": "E06000022",
+        "name": "Bath and North East Somerset"
+      },
+      {
+        "code": "E06000023",
+        "name": "Bristol"
+      },
+      {
+        "code": "E06000025",
+        "name": "South Gloucestershire"
+      }
+    ],
+    "id": "west-of-england-combined-authority",
+    "name": "WECA Demonstrator — Bath and North East Somerset, Bristol, and South Gloucestershire"
+  },
+  "artifacts": {
+    "network.geojson": "bd7d7b96dcbc437a3f707b8df56922aa0698faf4f07f1ce62d702139c1595b9a"
+  },
+  "compiler": {
+    "name": "agentic-krn-compiler",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "captured_at": "2026-08-11T00:00:00Z",
+    "method": {
+      "bus_adapter": "No usable route-member geometry in the pinned OSM relation snapshot; B roads remain Evidence Gaps",
+      "bus_route_geometry_point_count": 0,
+      "trunk_adapter": "OSM motorway/trunk geometry within 40 metres of an OS road section",
+      "unmatched_b_road_result": "evidence_gap",
+      "warning": "The adapters are reversible approximations and are not governed BODS or definitive SRN evidence."
+    },
+    "service_date": "2026-08-11",
+    "sources": [
+      {
+        "id": "os-open-roads-2026-04-07",
+        "licence": "Open Government Licence v3.0",
+        "sha256": "87c944fb4c4f77c949f25913c58b3e7f49df80bbe0bf317606b32feb0653e89c",
+        "title": "OS Open Roads, 7 April 2026 bootstrap snapshot"
+      },
+      {
+        "id": "osm-bus-route-relations-2026-08-11",
+        "licence": "Open Database Licence",
+        "sha256": "166d773b36374c9f357f07f0ed04dd8dec1460e4d562512d1a1916a8212746c6",
+        "title": "Provisional OpenStreetMap bus relation metadata; pinned file has no route-member geometry and is not governed BODS evidence"
+      },
+      {
+        "id": "osm-trunk-road-adapter-2026-07-25",
+        "licence": "Open Database Licence",
+        "sha256": "c30549bb9bd6a50de08f399a07589d4c757a0d2fcf5759beaa656716830b8508",
+        "title": "Provisional OpenStreetMap highway tags for SRN approximation"
+      }
+    ]
+  },
+  "inputs": {
+    "area_definition_sha256": "75a2b01f61610c04e950d4fffd83b1e15977f46690f085ffa78d11ae021ab022",
+    "evidence_snapshot_id": "weca-poc-2026-08-11-v1",
+    "evidence_snapshot_sha256": "8212eca6d7b4b9ffd95b2792d6f5f47adfbde7e14c60c4fc6eb6379879033f7a"
+  },
+  "result_counts": {
+    "evidence_gap": 1754,
+    "excluded": 1645,
+    "included": 2053,
+    "total": 5452
+  },
+  "schema_version": 1
+}

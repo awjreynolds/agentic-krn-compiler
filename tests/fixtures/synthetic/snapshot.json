@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "synthetic-six-case-v1",
+  "captured_at": "2026-08-11T00:00:00Z",
+  "service_date": "2026-08-11",
+  "sources": [
+    {
+      "id": "synthetic-road-source",
+      "title": "Synthetic road classification fixture",
+      "licence": "CC0-1.0"
+    },
+    {
+      "id": "synthetic-bus-source",
+      "title": "Synthetic scheduled bus route fixture",
+      "licence": "CC0-1.0"
+    }
+  ],
+  "road_sections": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "section-a",
+        "properties": {"name": "Alpha Road", "road_classification": "A Road", "trunk_road": false, "bus_evidence": "no_service", "services": []},
+        "geometry": {"type": "LineString", "coordinates": [[-2.61, 51.45], [-2.60, 51.45]]}
+      },
+      {
+        "type": "Feature",
+        "id": "section-b-bus",
+        "properties": {"name": "Bravo Bus Road", "road_classification": "B Road", "trunk_road": false, "bus_evidence": "traversed", "services": ["service-42"]},
+        "geometry": {"type": "LineString", "coordinates": [[-2.60, 51.45], [-2.59, 51.45]]}
+      },
+      {
+        "type": "Feature",
+        "id": "section-b-no-bus",
+        "properties": {"name": "Bravo Quiet Road", "road_classification": "B Road", "trunk_road": false, "bus_evidence": "no_service", "services": []},
+        "geometry": {"type": "LineString", "coordinates": [[-2.59, 51.45], [-2.58, 51.45]]}
+      },
+      {
+        "type": "Feature",
+        "id": "section-c-bus",
+        "properties": {"name": "Charlie Road", "road_classification": "C Road", "trunk_road": false, "bus_evidence": "traversed", "services": ["service-7"]},
+        "geometry": {"type": "LineString", "coordinates": [[-2.58, 51.45], [-2.57, 51.45]]}
+      },
+      {
+        "type": "Feature",
+        "id": "section-srn",
+        "properties": {"name": "Strategic Alpha Road", "road_classification": "A Road", "trunk_road": true, "bus_evidence": "traversed", "services": ["service-9"]},
+        "geometry": {"type": "LineString", "coordinates": [[-2.57, 51.45], [-2.56, 51.45]]}
+      },
+      {
+        "type": "Feature",
+        "id": "section-gap",
+        "properties": {"name": "Unknown Link", "road_classification": null, "trunk_road": null, "bus_evidence": "unknown", "services": []},
+        "geometry": {"type": "LineString", "coordinates": [[-2.56, 51.45], [-2.55, 51.45]]}
+      }
+    ]
+  }
+}

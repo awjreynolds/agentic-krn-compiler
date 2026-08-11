@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "area_id": "synthetic-area",
+  "name": "Synthetic six-case area",
+  "authorities": [
+    {"code": "TEST001", "name": "Test Authority"}
+  ],
+  "evidence_snapshot": {
+    "path": "snapshot.json",
+    "sha256": "3fe19235725fd41a61b819a4e60ac63ed8c26ec36f2afcc413f4dc6fb42d2942"
+  },
+  "disclaimer": "Experimental fixture; not an adopted network."
+}
