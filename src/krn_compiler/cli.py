@@ -72,13 +72,14 @@ def _review_map_html(
         integrity="sha256-p4NxAoJBhIINfQ3ynhHdT68vMcqL4QdNVJrZxZFMH8=" crossorigin="">
   <style>
     :root {{ color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172133; }}
-    * {{ box-sizing: border-box; }} body {{ margin: 0; background: #f4f6f8; }}
+    * {{ box-sizing: border-box; }} html, body {{ height: 100%; }}
+    body {{ margin: 0; background: #f4f6f8; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }}
     header {{ padding: 1rem 1.5rem; background: #172133; color: white; }}
     header h1 {{ margin: 0 0 .25rem; font-size: clamp(1.35rem, 3vw, 2rem); }}
     header p {{ margin: 0; max-width: 75rem; }}
-    main {{ display: grid; grid-template-columns: minmax(19rem, 25rem) 1fr; min-height: 76vh; }}
-    aside {{ padding: 1rem 1.25rem; overflow: auto; background: white; border-right: 1px solid #ccd3dc; }}
-    #map {{ min-height: 76vh; }} h2 {{ font-size: 1.05rem; margin: 1.25rem 0 .4rem; }}
+    main {{ display: grid; grid-template-columns: minmax(19rem, 25rem) 1fr; min-height: 0; }}
+    aside {{ min-height: 0; padding: 1rem 1.25rem; overflow: auto; background: white; border-right: 1px solid #ccd3dc; }}
+    #map {{ min-height: 0; height: 100%; }} h2 {{ font-size: 1.05rem; margin: 1.25rem 0 .4rem; }}
     .counts {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }}
     .count {{ padding: .6rem .3rem; border-radius: .4rem; text-align: center; font-weight: 700; }}
     .included {{ background: #d6f5df; color: #12612c; }} .excluded {{ background: #e7eaee; color: #454d58; }}
@@ -87,7 +88,10 @@ def _review_map_html(
     ul {{ padding-left: 1.2rem; }} .downloads a {{ margin-right: .8rem; }}
     .disclaimer {{ padding: .7rem; border-left: .3rem solid #d29a00; background: #fff8df; }}
     footer {{ padding: .8rem 1.5rem; color: #4a5565; }}
-    @media (max-width: 760px) {{ main {{ grid-template-columns: 1fr; }} #map {{ min-height: 58vh; }} }}
+    @media (max-width: 760px) {{
+      html, body {{ height: auto; }} body {{ display: block; overflow: auto; }}
+      main {{ grid-template-columns: 1fr; }} aside {{ overflow: visible; }} #map {{ min-height: 58vh; height: 58vh; }}
+    }}
   </style>
 </head>
 <body>
