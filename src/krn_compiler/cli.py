@@ -69,7 +69,7 @@ def _review_map_html(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} — Reviewable KRN</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIINfQ3ynhHdT68vMcqL4QdNVJrZxZFMH8=" crossorigin="">
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root {{ color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172133; }}
     * {{ box-sizing: border-box; }} html, body {{ height: 100%; }}
