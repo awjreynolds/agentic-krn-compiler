@@ -13,6 +13,7 @@ from typing import Any
 
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A1, landscape
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
 
 from krn_compiler import __version__
@@ -94,8 +95,66 @@ def _ascii_hyphens(value: str) -> str:
     return value.replace("—", "-").replace("–", "-").replace("‑", "-")
 
 
+def _web_mercator_y(latitude: float) -> float:
+    if not -85.05112878 <= latitude <= 85.05112878:
+        raise ValueError(f"latitude outside Web Mercator bounds: {latitude}")
+    return math.log(math.tan(math.pi / 4 + math.radians(latitude) / 2))
+
+
+def _load_pdf_basemap(area_path: Path, area: dict[str, Any]) -> tuple[dict[str, Any], str, bytes]:
+    reference = area["pdf_basemap"]
+    config_path = area_path.parent / reference["config_path"]
+    config_bytes = config_path.read_bytes()
+    actual_config_sha = _sha256(config_bytes)
+    expected_config_sha = reference["config_sha256"]
+    if actual_config_sha != expected_config_sha:
+        raise ValueError(
+            f"PDF basemap config SHA-256 mismatch: expected {expected_config_sha}, "
+            f"observed {actual_config_sha}"
+        )
+
+    config = json.loads(config_bytes)
+    if config["projection"] != "EPSG:3857":
+        raise ValueError("PDF basemap projection must be EPSG:3857")
+    bounds = config["geographic_bounds_wgs84"]
+    west, south, east, north = (float(bounds[key]) for key in ("west", "south", "east", "north"))
+    if not (-180 <= west < east <= 180 and -85.05112878 <= south < north <= 85.05112878):
+        raise ValueError("PDF basemap has invalid WGS84 bounds")
+
+    image_path = config_path.parent / config["image"]["path"]
+    image_bytes = image_path.read_bytes()
+    actual_image_sha = _sha256(image_bytes)
+    expected_image_sha = config["image"]["sha256"]
+    if actual_image_sha != expected_image_sha:
+        raise ValueError(
+            f"PDF basemap image SHA-256 mismatch: expected {expected_image_sha}, "
+            f"observed {actual_image_sha}"
+        )
+    if len(image_bytes) != config["image"]["byte_size"]:
+        raise ValueError("PDF basemap image byte size does not match its config")
+    observed_dimensions = ImageReader(BytesIO(image_bytes)).getSize()
+    expected_dimensions = (config["image"]["width"], config["image"]["height"])
+    if observed_dimensions != expected_dimensions:
+        raise ValueError(
+            f"PDF basemap image dimensions do not match its config: expected "
+            f"{expected_dimensions[0]}x{expected_dimensions[1]}, observed "
+            f"{observed_dimensions[0]}x{observed_dimensions[1]}"
+        )
+    geographic_aspect = math.radians(east - west) / (
+        _web_mercator_y(north) - _web_mercator_y(south)
+    )
+    image_aspect = observed_dimensions[0] / observed_dimensions[1]
+    if not math.isclose(geographic_aspect, image_aspect, rel_tol=0.002):
+        raise ValueError("PDF basemap image aspect ratio does not match its Web Mercator bounds")
+    return config, actual_config_sha, image_bytes
+
+
 def _review_report_pdf(
-    area: dict[str, Any], snapshot: dict[str, Any], network: dict[str, Any]
+    area: dict[str, Any],
+    snapshot: dict[str, Any],
+    network: dict[str, Any],
+    basemap: dict[str, Any],
+    basemap_image_bytes: bytes,
 ) -> bytes:
     page_width, page_height = landscape(A1)
     buffer = BytesIO()
@@ -107,15 +166,33 @@ def _review_report_pdf(
     )
     canvas.setTitle(_ascii_hyphens(f"{area['name']} - Reviewable KRN map"))
     canvas.setAuthor("agentic-krn-compiler")
-    canvas.setSubject("Deterministic A1 landscape vector map")
+    canvas.setSubject("Deterministic A1 landscape map with pinned raster basemap")
 
     margin = 34.0
-    map_left = margin
-    map_bottom = margin
-    map_width = page_width - 2 * margin
-    map_height = page_height - 2 * margin
+    available_width = page_width - 2 * margin
+    available_height = page_height - 2 * margin
+    image_width = basemap["image"]["width"]
+    image_height = basemap["image"]["height"]
+    map_aspect = image_width / image_height
+    if available_width / available_height > map_aspect:
+        map_height = available_height
+        map_width = map_height * map_aspect
+    else:
+        map_width = available_width
+        map_height = map_width / map_aspect
+    map_left = (page_width - map_width) / 2
+    map_bottom = (page_height - map_height) / 2
     canvas.setFillColor(HexColor("#F4F6F8"))
     canvas.rect(0, 0, page_width, page_height, fill=1, stroke=0)
+    canvas.drawImage(
+        ImageReader(BytesIO(basemap_image_bytes)),
+        map_left,
+        map_bottom,
+        width=map_width,
+        height=map_height,
+        preserveAspectRatio=False,
+        mask=None,
+    )
 
     lines_by_category: dict[str, list[list[list[float]]]] = {
         category: [] for category in MAP_COLOURS
@@ -131,36 +208,42 @@ def _review_report_pdf(
         lines_by_category[category].extend(feature_lines)
         all_points.extend(point for line in feature_lines for point in line)
 
+    bounds = basemap["geographic_bounds_wgs84"]
+    west, south, east, north = (float(bounds[key]) for key in ("west", "south", "east", "north"))
+    south_y = _web_mercator_y(south)
+    north_y = _web_mercator_y(north)
+
     if all_points:
-        mean_latitude = sum(point[1] for point in all_points) / len(all_points)
-        longitude_scale = math.cos(math.radians(mean_latitude))
-        projected = [(point[0] * longitude_scale, point[1]) for point in all_points]
-        minimum_x = min(point[0] for point in projected)
-        maximum_x = max(point[0] for point in projected)
-        minimum_y = min(point[1] for point in projected)
-        maximum_y = max(point[1] for point in projected)
-        data_width = max(maximum_x - minimum_x, 1e-9)
-        data_height = max(maximum_y - minimum_y, 1e-9)
-        scale = min(map_width * 0.96 / data_width, map_height * 0.96 / data_height)
-        offset_x = map_left + (map_width - data_width * scale) / 2
-        offset_y = map_bottom + (map_height - data_height * scale) / 2
+        outside = [
+            point
+            for point in all_points
+            if not west <= point[0] <= east or not south <= point[1] <= north
+        ]
+        if outside:
+            raise ValueError(f"PDF basemap bounds do not cover {len(outside)} network coordinates")
 
         canvas.saveState()
         clipping_path = canvas.beginPath()
         clipping_path.rect(map_left, map_bottom, map_width, map_height)
         canvas.clipPath(clipping_path, stroke=0, fill=0)
-        line_widths = {"c-road": 0.5, "b-road": 0.8, "a-road": 1.15, "mrn": 1.8, "srn": 2.0}
+        line_widths = {"c-road": 1.3, "b-road": 1.7, "a-road": 2.1, "mrn": 2.8, "srn": 3.4}
         for category in ("c-road", "b-road", "a-road", "mrn", "srn"):
             path = canvas.beginPath()
             for line in lines_by_category[category]:
                 if len(line) < 2:
                     continue
-                first_x = (line[0][0] * longitude_scale - minimum_x) * scale + offset_x
-                first_y = (line[0][1] - minimum_y) * scale + offset_y
+                first_x = map_left + (line[0][0] - west) / (east - west) * map_width
+                first_y = (
+                    map_bottom
+                    + (_web_mercator_y(line[0][1]) - south_y) / (north_y - south_y) * map_height
+                )
                 path.moveTo(first_x, first_y)
                 for longitude, latitude in line[1:]:
-                    x = (longitude * longitude_scale - minimum_x) * scale + offset_x
-                    y = (latitude - minimum_y) * scale + offset_y
+                    x = map_left + (longitude - west) / (east - west) * map_width
+                    y = (
+                        map_bottom
+                        + (_web_mercator_y(latitude) - south_y) / (north_y - south_y) * map_height
+                    )
                     path.lineTo(x, y)
             canvas.setStrokeColor(HexColor(MAP_COLOURS[category]))
             canvas.setLineWidth(line_widths[category])
@@ -185,7 +268,7 @@ def _review_report_pdf(
     canvas.drawPath(arrow, fill=1, stroke=0)
 
     legend_width = 560.0
-    legend_height = 326.0
+    legend_height = 350.0
     legend_left = page_width - margin - legend_width
     legend_bottom = page_height - margin - legend_height
     canvas.setFillColor(HexColor("#FFFFFF"))
@@ -232,9 +315,7 @@ def _review_report_pdf(
         "A37 is a provisional MRN road-number proxy; the cited study says only parts are MRN.",
     )
     canvas.drawString(
-        legend_left + 24,
-        row_y - 31,
-        "Experimental demonstrator - not an adopted KRN. No live basemap is used.",
+        legend_left + 24, row_y - 31, "Experimental demonstrator - not an adopted KRN."
     )
     os_attribution = next(
         (
@@ -244,8 +325,18 @@ def _review_report_pdf(
         ),
         "Source attribution: see provenance.json",
     )
-    canvas.setFont("Helvetica", 9)
+    canvas.setFont("Helvetica", 8.5)
     canvas.drawString(legend_left + 24, row_y - 52, _ascii_hyphens(os_attribution))
+    canvas.drawString(
+        legend_left + 24,
+        row_y - 69,
+        _ascii_hyphens(basemap["attribution"]),
+    )
+    canvas.drawString(
+        legend_left + 24,
+        row_y - 86,
+        f"Basemap terms: {basemap['openstreetmap_copyright_url']}",
+    )
 
     canvas.showPage()
     canvas.save()
@@ -460,6 +551,7 @@ def _review_map_html(
 def _compile(area_path: Path, output: Path) -> None:
     area_bytes = area_path.read_bytes()
     area = json.loads(area_bytes)
+    basemap, basemap_config_sha, basemap_image_bytes = _load_pdf_basemap(area_path, area)
     snapshot_path = area_path.parent / area["evidence_snapshot"]["path"]
     snapshot_bytes = snapshot_path.read_bytes()
     actual_snapshot_sha = _sha256(snapshot_bytes)
@@ -493,7 +585,7 @@ def _compile(area_path: Path, output: Path) -> None:
     review_map.mkdir(exist_ok=True)
     network_bytes = _geojson_bytes(network)
     (output / "network.geojson").write_bytes(network_bytes)
-    pdf_bytes = _review_report_pdf(area, snapshot, network)
+    pdf_bytes = _review_report_pdf(area, snapshot, network, basemap, basemap_image_bytes)
     (output / "review-report.pdf").write_bytes(pdf_bytes)
     index = _review_map_html(area, snapshot, network)
     (review_map / "index.html").write_text(index)
@@ -511,10 +603,15 @@ def _compile(area_path: Path, output: Path) -> None:
             "sources": snapshot["sources"],
             "method": snapshot.get("method"),
         },
+        "pdf_basemap": {
+            **basemap,
+            "config_sha256": basemap_config_sha,
+        },
         "inputs": {
             "area_definition_sha256": _sha256(area_bytes),
             "evidence_snapshot_sha256": actual_snapshot_sha,
             "evidence_snapshot_id": snapshot["snapshot_id"],
+            "pdf_basemap_config_sha256": basemap_config_sha,
         },
         "result_counts": {
             "total": len(features),

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -60,6 +61,7 @@ def main() -> None:
     parser.add_argument("--open-roads", type=Path, required=True)
     parser.add_argument("--boundaries", type=Path, required=True)
     parser.add_argument("--srn-policy", type=Path, required=True)
+    parser.add_argument("--pdf-basemap-config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -159,6 +161,16 @@ def main() -> None:
         "road_sections": {"type": "FeatureCollection", "features": features},
     }
     args.output.mkdir(parents=True, exist_ok=True)
+    basemap_config = load(args.pdf_basemap_config)
+    basemap_image = args.pdf_basemap_config.parent / basemap_config["image"]["path"]
+    if digest(basemap_image) != basemap_config["image"]["sha256"]:
+        raise ValueError("PDF basemap image does not match the SHA-256 in its config")
+    output_basemap_config = args.output / args.pdf_basemap_config.name
+    output_basemap_image = args.output / basemap_image.name
+    if args.pdf_basemap_config.resolve() != output_basemap_config.resolve():
+        shutil.copyfile(args.pdf_basemap_config, output_basemap_config)
+    if basemap_image.resolve() != output_basemap_image.resolve():
+        shutil.copyfile(basemap_image, output_basemap_image)
     snapshot_path = args.output / "snapshot.json"
     snapshot_path.write_text(json.dumps(snapshot, separators=(",", ":"), ensure_ascii=False) + "\n")
     area = {
@@ -167,6 +179,10 @@ def main() -> None:
         "name": "WECA Demonstrator — Bath and North East Somerset, Bristol, and South Gloucestershire",
         "authorities": [{"code": code, "name": name} for name, code in AUTHORITY_CODES.items()],
         "evidence_snapshot": {"path": "snapshot.json", "sha256": digest(snapshot_path)},
+        "pdf_basemap": {
+            "config_path": output_basemap_config.name,
+            "config_sha256": digest(output_basemap_config),
+        },
         "disclaimer": "Experimental WECA Demonstrator — not an adopted KRN. Classified Unnumbered is a C-road proxy; SRN exclusion follows the disclosed bounded policy; and all A37 sections are shown only as a provisional MRN road-number proxy even though the cited study says parts of A37 are MRN.",
     }
     (args.output / "area.json").write_text(json.dumps(area, indent=2) + "\n")

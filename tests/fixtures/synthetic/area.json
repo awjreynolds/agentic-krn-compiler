@@ -9,5 +9,9 @@
     "path": "snapshot.json",
     "sha256": "4730e8be973facb5a4d44aa910af52cb06dd090a62c714c9644761303e110270"
   },
+  "pdf_basemap": {
+    "config_path": "pdf-basemap.json",
+    "config_sha256": "dd88bc1644535faa10a46b82d1c05dac3aced825f344f63332cde484ec7b5a0b"
+  },
   "disclaimer": "Experimental fixture; not an adopted network."
 }
