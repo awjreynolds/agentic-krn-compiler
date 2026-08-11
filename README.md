@@ -28,6 +28,9 @@ The demonstrator is not an adopted KRN, engineering design, safety audit, legal 
 plan, prioritisation exercise, or investment case. OS Open Roads is generalised centreline data;
 the 40 m OSM match is an inference, not survey-grade proof.
 
+Source acknowledgements: Contains OS data © Crown copyright and database right 2026.
+© OpenStreetMap contributors, data available under the Open Database Licence.
+
 ## Install and compile
 
 Python 3.12+ and [uv](https://docs.astral.sh/uv/) are required.

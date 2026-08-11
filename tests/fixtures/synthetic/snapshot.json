@@ -7,12 +7,18 @@
     {
       "id": "synthetic-road-source",
       "title": "Synthetic road classification fixture",
-      "licence": "CC0-1.0"
+      "licence": "CC0-1.0",
+      "url": "https://example.test/synthetic-roads.geojson",
+      "byte_size": 123,
+      "attribution": "Contains OS data © Crown copyright and database right 2026"
     },
     {
       "id": "synthetic-bus-source",
       "title": "Synthetic scheduled bus route fixture",
-      "licence": "CC0-1.0"
+      "licence": "CC0-1.0",
+      "url": "https://example.test/synthetic-buses.json",
+      "byte_size": 456,
+      "attribution": "© OpenStreetMap contributors, data available under the Open Database Licence."
     }
   ],
   "road_sections": {

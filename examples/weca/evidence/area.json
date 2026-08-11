@@ -18,7 +18,7 @@
   ],
   "evidence_snapshot": {
     "path": "snapshot.json",
-    "sha256": "8212eca6d7b4b9ffd95b2792d6f5f47adfbde7e14c60c4fc6eb6379879033f7a"
+    "sha256": "8057ae35315f66159aa5bad0b298ad72da5c76c93835fc5a868dcbea1a235c4b"
   },
   "disclaimer": "Experimental WECA Demonstrator \u2014 not an adopted KRN. OSM bus and trunk matching is provisional, incomplete, and is not governed BODS evidence."
 }

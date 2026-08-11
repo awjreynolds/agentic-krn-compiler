@@ -54,7 +54,9 @@ def _review_map_html(
         counts[feature["properties"]["decision"]] += 1
     sources = "".join(
         f"<li><strong>{html.escape(source['title'])}</strong> — "
-        f"{html.escape(source.get('licence', 'licence not stated'))}</li>"
+        f"{html.escape(source.get('licence', 'licence not stated'))}; "
+        f'<a href="{html.escape(source["url"], quote=True)}">source</a> '
+        f"({source['byte_size']} bytes). {html.escape(source['attribution'])}</li>"
         for source in snapshot["sources"]
     )
     data = json.dumps(network, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")

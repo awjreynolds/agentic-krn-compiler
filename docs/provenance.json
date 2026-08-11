@@ -36,29 +36,38 @@
     "service_date": "2026-08-11",
     "sources": [
       {
+        "attribution": "Contains OS data © Crown copyright and database right 2026",
+        "byte_size": 30452575,
         "id": "os-open-roads-2026-04-07",
         "licence": "Open Government Licence v3.0",
         "sha256": "87c944fb4c4f77c949f25913c58b3e7f49df80bbe0bf317606b32feb0653e89c",
-        "title": "OS Open Roads, 7 April 2026 bootstrap snapshot"
+        "title": "OS Open Roads, 7 April 2026 bootstrap snapshot",
+        "url": "https://www.ordnancesurvey.co.uk/products/os-open-roads"
       },
       {
+        "attribution": "© OpenStreetMap contributors, data available under the Open Database Licence.",
+        "byte_size": 180143,
         "id": "osm-bus-route-relations-2026-08-11",
         "licence": "Open Database Licence",
         "sha256": "166d773b36374c9f357f07f0ed04dd8dec1460e4d562512d1a1916a8212746c6",
-        "title": "Provisional OpenStreetMap bus relation metadata; pinned file has no route-member geometry and is not governed BODS evidence"
+        "title": "Provisional OpenStreetMap bus relation metadata; pinned file has no route-member geometry and is not governed BODS evidence",
+        "url": "https://overpass-api.de/api/interpreter"
       },
       {
+        "attribution": "© OpenStreetMap contributors, data available under the Open Database Licence.",
+        "byte_size": 145921435,
         "id": "osm-trunk-road-adapter-2026-07-25",
         "licence": "Open Database Licence",
         "sha256": "c30549bb9bd6a50de08f399a07589d4c757a0d2fcf5759beaa656716830b8508",
-        "title": "Provisional OpenStreetMap highway tags for SRN approximation"
+        "title": "Provisional OpenStreetMap highway tags for SRN approximation",
+        "url": "https://www.openstreetmap.org/"
       }
     ]
   },
   "inputs": {
-    "area_definition_sha256": "75a2b01f61610c04e950d4fffd83b1e15977f46690f085ffa78d11ae021ab022",
+    "area_definition_sha256": "e9d8d133438de0857839ed204ac089d2e214bf553cfddee943d487e876ca8d5f",
     "evidence_snapshot_id": "weca-poc-2026-08-11-v1",
-    "evidence_snapshot_sha256": "8212eca6d7b4b9ffd95b2792d6f5f47adfbde7e14c60c4fc6eb6379879033f7a"
+    "evidence_snapshot_sha256": "8057ae35315f66159aa5bad0b298ad72da5c76c93835fc5a868dcbea1a235c4b"
   },
   "result_counts": {
     "evidence_gap": 1754,

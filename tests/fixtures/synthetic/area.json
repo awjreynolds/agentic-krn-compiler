@@ -7,7 +7,7 @@
   ],
   "evidence_snapshot": {
     "path": "snapshot.json",
-    "sha256": "3fe19235725fd41a61b819a4e60ac63ed8c26ec36f2afcc413f4dc6fb42d2942"
+    "sha256": "f621869b8eb034e7d79d331473b579b5cd7324cce0ae9e79c034bac115516081"
   },
   "disclaimer": "Experimental fixture; not an adopted network."
 }

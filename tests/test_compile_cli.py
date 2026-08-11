@@ -55,9 +55,9 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
 
     provenance = json.loads((first_output / "provenance.json").read_text())
     assert provenance["inputs"] == {
-        "area_definition_sha256": "c20e7af28473a010adc36eb3105ada8e29541f88858dba66108bfaeb8ae4bc98",
+        "area_definition_sha256": "fb7326e08e9f5300b6a45eb4d24ec7ff3ffaa53b12e0caa0073d16e00248ae21",
         "evidence_snapshot_id": "synthetic-six-case-v1",
-        "evidence_snapshot_sha256": "3fe19235725fd41a61b819a4e60ac63ed8c26ec36f2afcc413f4dc6fb42d2942",
+        "evidence_snapshot_sha256": "f621869b8eb034e7d79d331473b579b5cd7324cce0ae9e79c034bac115516081",
     }
     assert provenance["result_counts"] == {
         "total": 6,
@@ -99,3 +99,30 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
         "section-b-bus",
     ):
         assert expected in page
+
+
+def test_compile_retains_publishable_source_attribution(tmp_path: Path) -> None:
+    output = tmp_path / "reviewable-krn"
+    result = subprocess.run(
+        ["krn", "compile", str(FIXTURE / "area.json"), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+    page = (output / "review-map" / "index.html").read_text()
+    for expected in (
+        "Contains OS data © Crown copyright and database right 2026",
+        "© OpenStreetMap contributors, data available under the Open Database Licence.",
+        'href="https://example.test/synthetic-roads.geojson"',
+        "123 bytes",
+    ):
+        assert expected in page
+
+    sources = json.loads((output / "provenance.json").read_text())["evidence"]["sources"]
+    assert sources[0]["attribution"] == (
+        "Contains OS data © Crown copyright and database right 2026"
+    )
+    assert sources[0]["url"] == "https://example.test/synthetic-roads.geojson"
+    assert sources[0]["byte_size"] == 123
