@@ -1,12 +1,12 @@
 # Agentic KRN Compiler
 
-This context defines the language for an inspectable compiler that derives a Key Route Network from governed highway and scheduled bus-service evidence.
+This context defines the language for an inspectable compiler that derives a Key Route Network from governed highway evidence.
 
 ## Language
 
 **Key Route Network (KRN)**:
-The selected network of in-scope A-road sections and B-road sections evidenced as carrying a Scheduled Local Bus Service, excluding the Strategic Road Network.
-_Avoid_: all bus roads, major-road inventory, adopted network
+The selected network of in-scope A-road, B-road and C-road sections, excluding the Strategic Road Network.
+_Avoid_: all roads, major-road inventory, adopted network
 
 **KRN Section**:
 A continuous classified-road section with one inclusion result and the evidence supporting that result.
@@ -16,9 +16,17 @@ _Avoid_: route, scheme, corridor design
 A publicly registered or published local bus service whose evidenced line of route traverses a road section.
 _Avoid_: bus stop proximity, coach service, inferred bus route
 
+**C Road**:
+A locally classified, nationally unnumbered road admitted to the KRN. It is distinct from an Unclassified Road.
+_Avoid_: unclassified road, every minor road
+
 **Strategic Road Network (SRN)**:
 The nationally managed road network excluded from the KRN compiler's remit, including its motorways and designated trunk roads.
 _Avoid_: every A road, major-road network
+
+**Major Road Network (MRN)**:
+The nationally recognised network of economically important local-authority roads. An MRN section remains eligible for the KRN when it is not part of the SRN.
+_Avoid_: Strategic Road Network, every A road
 
 **Area Definition**:
 The governed geographic scope and evidence configuration for one compilation.
