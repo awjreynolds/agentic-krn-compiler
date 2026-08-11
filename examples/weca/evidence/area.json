@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "area_id": "west-of-england-combined-authority",
+  "name": "WECA Demonstrator \u2014 Bath and North East Somerset, Bristol, and South Gloucestershire",
+  "authorities": [
+    {
+      "code": "E06000022",
+      "name": "Bath and North East Somerset"
+    },
+    {
+      "code": "E06000023",
+      "name": "Bristol"
+    },
+    {
+      "code": "E06000025",
+      "name": "South Gloucestershire"
+    }
+  ],
+  "evidence_snapshot": {
+    "path": "snapshot.json",
+    "sha256": "8057ae35315f66159aa5bad0b298ad72da5c76c93835fc5a868dcbea1a235c4b"
+  },
+  "disclaimer": "Experimental WECA Demonstrator \u2014 not an adopted KRN. OSM bus and trunk matching is provisional, incomplete, and is not governed BODS evidence."
+}

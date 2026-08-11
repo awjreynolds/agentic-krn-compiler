@@ -1,0 +1,32 @@
+[project]
+name = "agentic-krn-compiler"
+version = "0.1.0"
+description = "Compile inspectable Key Route Networks from immutable evidence snapshots"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Andrew Reynolds" }]
+dependencies = []
+
+[project.scripts]
+krn = "krn_compiler.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/krn_compiler"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4.1",
+  "ruff>=0.12.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

@@ -1,0 +1,6774 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-08-11T16:12:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 79492,
+  "bounds": {
+    "minlat": 51.5380470,
+    "minlon": -2.4408355,
+    "maxlat": 51.6391269,
+    "maxlon": -2.3047843
+  },
+  "tags": {
+    "name": "Y8: Yate - Wotton-under-Edge clockwise",
+    "note:1": "Renumbered from 627 to 84 in Sept 2010. Renumbered from 84/85 to Y8 in autumn 2025 after hiatus",
+    "old_ref": "84",
+    "operator": "The Big Lemon",
+    "public_transport:version": "2",
+    "ref": "Y8",
+    "roundtrip": "yes",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 81619,
+  "bounds": {
+    "minlat": 51.3080508,
+    "minlon": -2.7332384,
+    "maxlat": 51.4292474,
+    "maxlon": -2.5929701
+  },
+  "tags": {
+    "name": "672: Bristol - Blagdon",
+    "operator": "CT Coaches",
+    "ref": "672",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 100372,
+  "bounds": {
+    "minlat": 51.6049324,
+    "minlon": -2.5260742,
+    "maxlat": 51.6130531,
+    "maxlon": -2.5136205
+  },
+  "tags": {
+    "ref": "615",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 158248,
+  "bounds": {
+    "minlat": 51.5253880,
+    "minlon": -2.6101841,
+    "maxlat": 51.6079119,
+    "maxlon": -2.4096281
+  },
+  "tags": {
+    "from": "Yate (Shopping Centre)",
+    "name": "Bus Y2C: Yate → Thornbury → Cribbs Causeway",
+    "operator": "Kempsford Transport",
+    "public_transport:version": "2",
+    "ref": "Y2C",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Engine Common;Rangeworthy;Tytherington;Thornbury;Alveston;Old Down;Olveston;Tockington;Almondsbury"
+  }
+},
+{
+  "type": "relation",
+  "id": 168190,
+  "bounds": {
+    "minlat": 51.4484140,
+    "minlon": -2.6271251,
+    "maxlat": 51.4660711,
+    "maxlon": -2.5811392
+  },
+  "tags": {
+    "colour": "#016f45",
+    "from": "Temple Meads (Station)",
+    "name": "Bus 8: Temple Meads ↔ City Centre ↔ Clifton",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "8",
+    "roundtrip": "yes",
+    "route": "bus",
+    "to": "Temple Meads (Station)",
+    "type": "route",
+    "via": "Redcliffe;Cabot Circus;Broadmead;Bristol City Centre;Tyndall's Park;Clifton Village;Clifton"
+  }
+},
+{
+  "type": "relation",
+  "id": 192078,
+  "bounds": {
+    "minlat": 51.6049324,
+    "minlon": -2.5266268,
+    "maxlat": 51.8059374,
+    "maxlon": -2.2892063
+  },
+  "tags": {
+    "fixme": "need route into Gloucester; check route in Berkeley",
+    "ref": "207",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 192111,
+  "bounds": {
+    "minlat": 51.5038604,
+    "minlon": -2.4103492,
+    "maxlat": 51.5901202,
+    "maxlon": -2.0964206
+  },
+  "tags": {
+    "from": "Yate (Shopping Centre)",
+    "name": "Bus 41: Yate → Malmesbury",
+    "network": "Coachstyle",
+    "operator": "Coachstyle",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Malmesbury (Cross Hayes)",
+    "type": "route",
+    "via": "Chipping Sodbury;Old Sodbury;Tormarton;Acton Turville;Badminton;Luckington;Sherston;Easton Grey"
+  }
+},
+{
+  "type": "relation",
+  "id": 197559,
+  "bounds": {
+    "minlat": 51.6819215,
+    "minlon": -2.3724790,
+    "maxlat": 51.7544830,
+    "maxlon": -2.2217980
+  },
+  "tags": {
+    "operator": "Stagecoach",
+    "ref": "21",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 273819,
+  "bounds": {
+    "minlat": 51.6387424,
+    "minlon": -2.3503530,
+    "maxlat": 51.7469099,
+    "maxlon": -2.2114349
+  },
+  "tags": {
+    "name": "40: Wotton-under-Edge - Stroud",
+    "operator": "Cotswold Green",
+    "public_transport:version": "2",
+    "ref": "40",
+    "roundtrip": "no",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 279278,
+  "bounds": {
+    "minlat": 51.6949382,
+    "minlon": -2.2456889,
+    "maxlat": 51.8653379,
+    "maxlon": -2.2173993
+  },
+  "tags": {
+    "duration": "01:02",
+    "from": "Gloucester",
+    "interval": "01:00",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "opening_hours": "Mo-Fr 07:05-08:10,14:00-20:40; Sa 08:00-09:00,14:00-18:05; Su 10:00-17:45",
+    "operator": "Stagecoach",
+    "public_transport:version": "2",
+    "ref": "63",
+    "route": "bus",
+    "to": "Forest Green",
+    "type": "route",
+    "via": "Stroud"
+  }
+},
+{
+  "type": "relation",
+  "id": 287076,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6818267,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5906111
+  },
+  "tags": {
+    "colour": "#5b2e91",
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus 4: Cribbs Causeway → Shirehampton → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "4",
+    "route": "bus",
+    "to": "Bristol City Centre (Broadmead, Union Street)",
+    "type": "route",
+    "via": "Henbury;Lawrence Weston;Shirehampton;Sea Mills;Stoke Bishop;Sneyd Park;Clifton;Tyndall's Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 287401,
+  "bounds": {
+    "minlat": 51.4102642,
+    "minlon": -2.6225288,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5401644
+  },
+  "tags": {
+    "colour": "#fbb033",
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus 2: Cribbs Causeway → City Centre → Stockwood",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "2",
+    "route": "bus",
+    "to": "Stockwood (The Coots)",
+    "type": "route",
+    "via": "Brentry;Southmead;Henleaze;Westbury Park;Clifton;Tyndall's Park;Bristol City Centre;Broadmead;Redcliffe;Temple Meads;Totterdown;Knowle"
+  }
+},
+{
+  "type": "relation",
+  "id": 288027,
+  "bounds": {
+    "minlat": 51.3902421,
+    "minlon": -2.5972573,
+    "maxlat": 51.4632508,
+    "maxlon": -2.4632276
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Keynsham (Burnett Business Park)",
+    "name": "Bus 43: Keynsham → Bristol City Centre → North Common",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "43",
+    "route": "bus",
+    "to": "North Common (Millers Drive)",
+    "type": "route",
+    "via": "Brislington;Temple Meads;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George;Kingswood;Warmley"
+  }
+},
+{
+  "type": "relation",
+  "id": 301715,
+  "bounds": {
+    "minlat": 51.6369597,
+    "minlon": -2.2217980,
+    "maxlat": 51.7470130,
+    "maxlon": -2.1594044
+  },
+  "tags": {
+    "name": "29",
+    "network": "Gloucestershire",
+    "operator": "Cotswold Green",
+    "ref": "29",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 365412,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6818267,
+    "maxlat": 51.5292602,
+    "maxlon": -2.5911461
+  },
+  "tags": {
+    "colour": "#5b2e91",
+    "from": "Bristol City Centre (Broadmead, Union Street)",
+    "name": "Bus 3: City Centre → Shirehampton → Cribbs Causeway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "3",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Tyndall's Park;Clifton;Westbury Park;Stoke Bishop;Coombe Dingle;Sea Mills;Shirehampton;Lawrence Weston;Henbury;Brentry"
+  }
+},
+{
+  "type": "relation",
+  "id": 554079,
+  "bounds": {
+    "minlat": 51.3802122,
+    "minlon": -2.4062600,
+    "maxlat": 51.3905204,
+    "maxlon": -2.3621159
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Newbridge Park & Ride",
+    "name": "21: Newbridge Park & Ride - Bath City Centre",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "21",
+    "route": "bus",
+    "to": "Bath City Centre",
+    "type": "route",
+    "via": "Upper Bristol Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 554080,
+  "bounds": {
+    "minlat": 51.3518702,
+    "minlon": -2.3844769,
+    "maxlat": 51.3785091,
+    "maxlon": -2.3595911
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Southgate",
+    "name": "41: Bath City Centre – Odd Down Park & Ride",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Odd Down Park & Ride",
+    "type": "route",
+    "via": "Wells Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 554081,
+  "bounds": {
+    "minlat": 51.3833472,
+    "minlon": -2.3871902,
+    "maxlat": 51.4114490,
+    "maxlon": -2.3607605
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Lansdown Park & Ride",
+    "name": "31: Lansdown Park & Ride – Bath City Centre",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "31",
+    "route": "bus",
+    "to": "Milsom Street",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 956095,
+  "bounds": {
+    "minlat": 51.4608005,
+    "minlon": -2.5122302,
+    "maxlat": 51.5417724,
+    "maxlon": -2.4096281
+  },
+  "tags": {
+    "from": "Yate (Shopping Centre)",
+    "name": "Bus 86: Yate → Kingswood",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "86",
+    "route": "bus",
+    "to": "Kingswood (Kings Chase Centre)",
+    "type": "route",
+    "via": "Coalpit Heath;Ram Hill;Henfield;Lyde Green;Emersons Green;Mangotsfield;New Cheltenham"
+  }
+},
+{
+  "type": "relation",
+  "id": 962989,
+  "bounds": {
+    "minlat": 51.3166659,
+    "minlon": -2.2039555,
+    "maxlat": 51.5626275,
+    "maxlon": -1.7768933
+  },
+  "tags": {
+    "colour": "#0070c0",
+    "from": "Swindon (Fleming Way)",
+    "name": "Bus 49: Swindon → Devizes → Trowbridge",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "opening_hours": "Mo-Fr 05:43-19:13; Sa 05:43-18:28; Su,PH 07:55-17:50",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Trowbridge (Tesco)",
+    "type": "route",
+    "via": "Old Town;Croft;North Wroughton;Wroughton;Broad Hinton;Winterbourne Bassett;Berwick Bassett;Winterbourne Monkton;Avebury;Beckhampton;Bishops Cannings;Devizes;Seend;Seend Cleeve;Semington"
+  }
+},
+{
+  "type": "relation",
+  "id": 2105098,
+  "bounds": {
+    "minlat": 51.4039486,
+    "minlon": -5.0180788,
+    "maxlat": 51.8558904,
+    "maxlon": -0.1478040
+  },
+  "tags": {
+    "from": "London Victoria",
+    "name": "National Express 508: London Victoria → Haverfordwest",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "508",
+    "route": "bus",
+    "to": "Haverfordwest",
+    "type": "route",
+    "via": "Swansea",
+    "website": "https://timetables.nationalexpress.com/routes/NX/508/London-Haverfordwest/O"
+  }
+},
+{
+  "type": "relation",
+  "id": 2111605,
+  "bounds": {
+    "minlat": 51.4116810,
+    "minlon": -3.9475845,
+    "maxlat": 51.6303766,
+    "maxlon": -0.4431777
+  },
+  "tags": {
+    "from": "London Heathrow",
+    "name": "National Express 202: London Heathrow → Swansea",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "202",
+    "route": "bus",
+    "to": "Swansea",
+    "type": "route",
+    "via": "Bristol"
+  }
+},
+{
+  "type": "relation",
+  "id": 2111606,
+  "bounds": {
+    "minlat": 51.1565418,
+    "minlon": -3.9475845,
+    "maxlat": 51.6407344,
+    "maxlon": -0.1157266
+  },
+  "tags": {
+    "from": "Gatwick Airport",
+    "name": "National Express 201: Gatwick Airport → Swansea",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "201",
+    "route": "bus",
+    "to": "Swansea",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2129287,
+  "bounds": {
+    "minlat": 51.1550072,
+    "minlon": -2.5938384,
+    "maxlat": 51.5594942,
+    "maxlon": -0.1154806
+  },
+  "tags": {
+    "name": "National Express 200 Airport",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "operator": "National Express",
+    "ref": "200",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2427803,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.5023709,
+    "maxlon": -2.4674649
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 49x: City Centre → Lyde Green",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "49x",
+    "route": "bus",
+    "to": "Lyde Green (Science Park)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Eastville;Fishponds;Staple Hill;Mangotsfield;Blackhorse;Emersons Green"
+  }
+},
+{
+  "type": "relation",
+  "id": 2550639,
+  "bounds": {
+    "minlat": 51.3501333,
+    "minlon": -2.3603383,
+    "maxlat": 51.4059117,
+    "maxlon": -1.9954466
+  },
+  "tags": {
+    "name": "X72",
+    "operator": "Faresaver",
+    "ref": "X72",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2658594,
+  "bounds": {
+    "minlat": 51.3552326,
+    "minlon": -2.3726682,
+    "maxlat": 51.4121428,
+    "maxlon": -2.3155187
+  },
+  "tags": {
+    "colour": "pink",
+    "from": "Stambridge",
+    "name": "13: Elmhurst – Bath City Centre – Foxhill",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "13",
+    "route": "bus",
+    "to": "Kewstoke Road",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 2721352,
+  "bounds": {
+    "minlat": 51.4484140,
+    "minlon": -2.5971697,
+    "maxlat": 51.5080695,
+    "maxlon": -2.5456461
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "Bristol Temple Meads Rail Station",
+    "name": "Bus 70: Temple Meads → City Centre → UWE Frenchay Campus",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "70",
+    "route": "bus",
+    "to": "UWE Frenchay Campus",
+    "type": "route",
+    "via": "Redcliffe;City Centre;Broadmead;Montpelier;St Andrew's;Ashley Down;Horfield;Filton Avenue;Abbey Wood;Cheswick"
+  }
+},
+{
+  "type": "relation",
+  "id": 2721380,
+  "bounds": {
+    "minlat": 51.4183469,
+    "minlon": -2.6008530,
+    "maxlat": 51.5482286,
+    "maxlon": -2.5435663
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "Hengrove Depot",
+    "name": "Bus 74: Hengrove → City Centre → Bradley Stoke",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 05:05-00:13; Sa 06:00-00:17; Su,PH 07:15-22:34",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "74",
+    "route": "bus",
+    "to": "Bradley Stoke (Great Park Road)",
+    "type": "route",
+    "via": "Knowle;Knowle West;Bedminster;Redcliffe;City Centre;Broadmead;Montpelier;Bishopston;Horfield;Filton Avenue;Filton;Bristol Parkway;Stoke Gifford;Little Stoke;Bradley Stoke Centre"
+  }
+},
+{
+  "type": "relation",
+  "id": 2721402,
+  "bounds": {
+    "minlat": 51.4064372,
+    "minlon": -2.6234820,
+    "maxlat": 51.5109267,
+    "maxlon": -2.5808069
+  },
+  "tags": {
+    "colour": "#007ec5",
+    "from": "Henbury (Crow Lane Lay-by)",
+    "name": "Bus 76: Henbury → City Centre → Hengrove",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 04:35-23:19; Sa 09:59-21:58; Su,PH 09:51-19:28",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "76",
+    "route": "bus",
+    "to": "Hengrove (Depot)",
+    "type": "route",
+    "via": "Brentry;Southmead;Southmead Hospital;Horfield;Bishopston;Montpelier;Broadmead;Bristol City Centre;Redcliffe;Bedminster;Headley Park;Bishopsworth;Hartcliffe;Hengrove Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 2721403,
+  "bounds": {
+    "minlat": 51.4035988,
+    "minlon": -2.6289677,
+    "maxlat": 51.5378384,
+    "maxlon": -2.5696400
+  },
+  "tags": {
+    "colour": "#007ec5",
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus 75: Cribbs Causeway → City Centre → Hengrove",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "24/7",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "75",
+    "route": "bus",
+    "to": "Hengrove (Depot)",
+    "type": "route",
+    "via": "Patchway;Charlton Hayes;Filton;Horfield;Bishopston;Montpelier;Broadmead;Bristol City Centre;Redcliffe;Bedminster;Bedminster Down;Bishopsworth;Withywood;Hartcliffe;Hengrove Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 2721412,
+  "bounds": {
+    "minlat": 51.4289265,
+    "minlon": -2.6286528,
+    "maxlat": 51.4973694,
+    "maxlon": -2.5600448
+  },
+  "tags": {
+    "colour": "#a6ce39",
+    "from": "Southmead Hospital",
+    "name": "Bus 24: Southmead Hospital → City Centre → Ashton Vale",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 05:06-00:45; Sa 06:01-00:44; Su,PH 07:31-00:30",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "24",
+    "route": "bus",
+    "to": "Ashton Vale (Langley Crescent)",
+    "type": "route",
+    "via": "Horfield;Lockleaze;Eastville;Easton;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Redcliffe;Bedminster;Southville;Ashton Gate"
+  }
+},
+{
+  "type": "relation",
+  "id": 2722103,
+  "bounds": {
+    "minlat": 51.3855073,
+    "minlon": -2.7097718,
+    "maxlat": 51.4592558,
+    "maxlon": -2.5819155
+  },
+  "tags": {
+    "colour": "#07589b",
+    "from": "Bristol (Bus Station)",
+    "name": "Bus A1: Bristol City Centre → Bristol Airport",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "A1",
+    "route": "bus",
+    "to": "Bristol Airport (Public Transport Interchange)",
+    "type": "route",
+    "via": "Temple Meads;Bedminster;Bedminster Down"
+  }
+},
+{
+  "type": "relation",
+  "id": 2724299,
+  "bounds": {
+    "minlat": 51.4367477,
+    "minlon": -2.6311829,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5320491
+  },
+  "tags": {
+    "colour": "#fbb033",
+    "from": "Broomhill (Whitmore Avenue)",
+    "name": "Bus 1: Broomhill → City Centre → Cribbs Causeway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "1",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Brislington;Temple Meads;Redcliffe;Broadmead;Bristol City Centre;Tyndall's Park;Clifton;Westbury Park;Westbury on Trym;Brentry;Henbury"
+  }
+},
+{
+  "type": "relation",
+  "id": 2725316,
+  "bounds": {
+    "minlat": 51.3902421,
+    "minlon": -2.5971697,
+    "maxlat": 51.4632425,
+    "maxlon": -2.4713019
+  },
+  "tags": {
+    "colour": "#e35aa1",
+    "from": "Keynsham (Burnett Business Park)",
+    "name": "Bus 42: Keynsham → Kingswood → Bristol City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "42",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Willsbridge;Cherry Gardens;Oldland Common;Cadbury Heath;Kingswood;St George;Redfield;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 2725573,
+  "bounds": {
+    "minlat": 51.4035694,
+    "minlon": -2.6293765,
+    "maxlat": 51.4538206,
+    "maxlon": -2.5385568
+  },
+  "tags": {
+    "colour": "#ee1d23",
+    "from": "St Anne's (Wootton Crescent)",
+    "name": "Bus 36: St Anne's → Highridge",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "36",
+    "route": "bus",
+    "to": "Highridge (Kings Head Lane)",
+    "type": "route",
+    "via": "Brislington;Knowle;Knowle West;Imperial Park;Hengrove Park;Hartcliffe;Withywood;Bishopsworth"
+  }
+},
+{
+  "type": "relation",
+  "id": 2725699,
+  "bounds": {
+    "minlat": 51.4139114,
+    "minlon": -2.5952654,
+    "maxlat": 51.4588345,
+    "maxlon": -2.5665476
+  },
+  "tags": {
+    "name": "51: Hengrove Depot - Centre",
+    "operator": "First Bristol",
+    "ref": "51",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2725750,
+  "bounds": {
+    "minlat": 51.4137711,
+    "minlon": -2.6176611,
+    "maxlat": 51.4605226,
+    "maxlon": -2.4829398
+  },
+  "tags": {
+    "colour": "#8b0304",
+    "from": "Cadbury Heath (Newton Road Shops)",
+    "name": "Bus 44: Cadbury Heath → City Centre → Imperial Park",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "44",
+    "route": "bus",
+    "to": "Imperial Park",
+    "type": "route",
+    "via": "Longwell Green;Hanham;Hanham Common;St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Redcliffe;Temple Meads;Bedminster;Bedminster Down;Bishopsworth"
+  }
+},
+{
+  "type": "relation",
+  "id": 2725751,
+  "bounds": {
+    "minlat": 51.4065833,
+    "minlon": -2.5971697,
+    "maxlat": 51.4605226,
+    "maxlon": -2.4723466
+  },
+  "tags": {
+    "colour": "#8b0304",
+    "from": "Cherry Gardens",
+    "name": "Bus 45: Cherry Gardens → City Centre → Hengrove",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "45",
+    "route": "bus",
+    "to": "Hengrove (Depot)",
+    "type": "route",
+    "via": "Willsbridge;Longwell Green;Hanham;St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Redcliffe;Temple Meads;Totterdown;Knowle;Whitchurch"
+  }
+},
+{
+  "type": "relation",
+  "id": 2725773,
+  "bounds": {
+    "minlat": 51.4553422,
+    "minlon": -2.5964032,
+    "maxlat": 51.4894916,
+    "maxlon": -2.5030064
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Downend (The Horseshoe)",
+    "name": "Bus 48: Downend → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "48",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Fishponds;Eastville;Easton;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 2727491,
+  "bounds": {
+    "minlat": 51.3776877,
+    "minlon": -2.5971697,
+    "maxlat": 51.4594474,
+    "maxlon": -2.3587475
+  },
+  "tags": {
+    "colour": "#00a8ad",
+    "from": "Bristol (Bus Station)",
+    "name": "Bus X39: Bristol → Bath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "X39",
+    "route": "bus",
+    "to": "Bath (Bus Station)",
+    "type": "route",
+    "via": "Redcliffe;Temple Meads;Brislington;Saltford;Newbridge;Lower Weston;Kingsmead",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 2727492,
+  "bounds": {
+    "minlat": 51.3776877,
+    "minlon": -2.5971697,
+    "maxlat": 51.4594086,
+    "maxlon": -2.3587475
+  },
+  "tags": {
+    "colour": "#00a8ad",
+    "from": "Bristol (Bus Station)",
+    "name": "Bus 39: Bristol → Bath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "39",
+    "route": "bus",
+    "to": "Bath (Bus Station)",
+    "type": "route",
+    "via": "Redcliffe;Temple Meads;Brislington;Keynsham;Saltford;Newbridge;Lower Weston;Kingsmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728199,
+  "bounds": {
+    "minlat": 51.2063801,
+    "minlon": -2.6525441,
+    "maxlat": 51.4603133,
+    "maxlon": -2.5322081
+  },
+  "tags": {
+    "name": "376: Wells - Bristol",
+    "operator": "First Somerset & Avon",
+    "ref": "376",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728372,
+  "bounds": {
+    "minlat": 51.4406438,
+    "minlon": -2.8053508,
+    "maxlat": 51.4869672,
+    "maxlon": -2.5912945
+  },
+  "tags": {
+    "name": "X4: Portishead - Bristol",
+    "operator": "First Bus",
+    "ref": "X4",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728463,
+  "bounds": {
+    "minlat": 51.4270719,
+    "minlon": -2.8694824,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5912945
+  },
+  "tags": {
+    "name": "X6: Clevedon - Bristol",
+    "operator": "First Somerset & Avon",
+    "ref": "X6",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728464,
+  "bounds": {
+    "minlat": 51.4139951,
+    "minlon": -2.8694929,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5912945
+  },
+  "tags": {
+    "name": "X7: Clevedon - Bristol",
+    "operator": "First Somerset & Avon",
+    "ref": "X7",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728501,
+  "bounds": {
+    "minlat": 51.3303165,
+    "minlon": -2.9812563,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5912945
+  },
+  "tags": {
+    "name": "X1: Weston-super-Mare - Bristol",
+    "operator": "First Somerset & Avon",
+    "ref": "X1",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728502,
+  "bounds": {
+    "minlat": 51.3303165,
+    "minlon": -2.9812563,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5912945
+  },
+  "tags": {
+    "name": "X1s: Weston-super-Mare - Bristol",
+    "operator": "First Somerset & Avon",
+    "ref": "X1s",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728504,
+  "bounds": {
+    "minlat": 51.4230686,
+    "minlon": -2.7765390,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5912945
+  },
+  "tags": {
+    "name": "X9: Nailsea - Bristol",
+    "operator": "First Somerset & Avon",
+    "ref": "X9",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728622,
+  "bounds": {
+    "minlat": 51.4541522,
+    "minlon": -2.5970303,
+    "maxlat": 51.6078224,
+    "maxlon": -2.5236885
+  },
+  "tags": {
+    "colour": "#20728f",
+    "from": "Bristol City Centre",
+    "name": "Bus T1: Bristol → Thornbury",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "T1",
+    "route": "bus",
+    "to": "Thornbury",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Stoke Gifford;Bradley Stoke;Almondsbury;Rudgeway;Alveston"
+  }
+},
+{
+  "type": "relation",
+  "id": 2728623,
+  "bounds": {
+    "minlat": 51.4534895,
+    "minlon": -2.5971354,
+    "maxlat": 51.6193337,
+    "maxlon": -2.5045089
+  },
+  "tags": {
+    "colour": "#20728f",
+    "from": "Thornbury",
+    "name": "Bus T1: Thornbury → Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "T1",
+    "route": "bus",
+    "to": "Bristol City Centre",
+    "type": "route",
+    "via": "Alveston;Rudgeway;Almondsbury;Bradley Stoke;Stoke Gifford;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 2732187,
+  "bounds": {
+    "minlat": 51.3776873,
+    "minlon": -2.5461854,
+    "maxlat": 51.5173757,
+    "maxlon": -2.3586235
+  },
+  "tags": {
+    "colour": "#2b5341",
+    "from": "Bristol Parkway Railway Station",
+    "name": "Bus 19: Bristol Parkway → Bath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "19",
+    "route": "bus",
+    "to": "Bath Bus Station",
+    "type": "route",
+    "via": "Stoke Gifford;UWE (Frenchay Campus);Stoke Park;Frenchay;Bromley Heath;Downend;Staple Hill;Soundwell;Kingswood;Warmley;Cadbury Heath;Oldland Common;Bitton;Swineford;Kelston;Newbridge;Lower Weston;Kingsmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 2733350,
+  "bounds": {
+    "minlat": 51.4355306,
+    "minlon": -2.6372466,
+    "maxlat": 51.4967170,
+    "maxlon": -2.5832364
+  },
+  "tags": {
+    "from": "Long Ashton Park & Ride",
+    "name": "Bus 505: Long Ashton Park & Ride → Southmead Hospital",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "505",
+    "route": "bus",
+    "to": "Southmead Hospital",
+    "type": "route",
+    "via": "Bower Ashton;Hotwells;Tyndall's Park;Clifton Village;Clifton;Westbury Park;Golden Hill;Horfield"
+  }
+},
+{
+  "type": "relation",
+  "id": 2735140,
+  "bounds": {
+    "minlat": 51.4077456,
+    "minlon": -2.6016025,
+    "maxlat": 51.4263020,
+    "maxlon": -2.5401644
+  },
+  "tags": {
+    "colour": "#efd500",
+    "from": "Stockwood (The Coots)",
+    "name": "Bus 515: Stockwood → Imperial Park",
+    "network": "The Big Lemon",
+    "network:conditional": "First West of England @ (Mo-Sa 19:00-21:25)",
+    "network:wikidata:conditional": "Q5453803 @ (Mo-Sa 19:00-21:25)",
+    "operator": "The Big Lemon",
+    "operator:conditional": "First West of England @ (Mo-Sa 19:00-21:25)",
+    "operator:wikidata:conditional": "Q5453803 @ (Mo-Sa 19:00-21:25)",
+    "public_transport:version": "2",
+    "ref": "515",
+    "route": "bus",
+    "to": "Imperial Park",
+    "type": "route",
+    "via": "Hengrove;Hengrove Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 2774952,
+  "bounds": {
+    "minlat": 51.2063801,
+    "minlon": -2.9812563,
+    "maxlat": 51.3506413,
+    "maxlon": -2.6458362
+  },
+  "tags": {
+    "name": "126: Weston-super-Mare - Wells",
+    "operator": "First Somerset and Avon",
+    "ref": "126",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2792011,
+  "bounds": {
+    "minlat": 51.3756835,
+    "minlon": -2.4373109,
+    "maxlat": 51.3886397,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "purple",
+    "from": "Bath Spa University",
+    "name": "U5: Bath Spa University – Bath City Centre",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "U5",
+    "route": "bus",
+    "to": "Dorchester Street",
+    "type": "route",
+    "via": "Twerton Bridge",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 3118340,
+  "bounds": {
+    "minlat": 51.4567823,
+    "minlon": -2.1673549,
+    "maxlat": 51.5839554,
+    "maxlon": -2.0936419
+  },
+  "tags": {
+    "name": "92",
+    "network": "Wiltshire",
+    "operator": "Coachstyle",
+    "ref": "92",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3149965,
+  "bounds": {
+    "minlat": 51.2524710,
+    "minlon": -2.2026510,
+    "maxlat": 51.2637102,
+    "maxlon": -2.1829186
+  },
+  "tags": {
+    "name": "58A morning service",
+    "network": "Westbury Weaver",
+    "operator": "Frome Minibuses",
+    "ref": "58A",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3150002,
+  "bounds": {
+    "minlat": 51.2569886,
+    "minlon": -2.1969807,
+    "maxlat": 51.2688546,
+    "maxlon": -2.1729737
+  },
+  "tags": {
+    "name": "58B morning service",
+    "network": "Westbury Weaver",
+    "operator": "Frome Minibuses",
+    "ref": "58B",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3189714,
+  "bounds": {
+    "minlat": 51.2455980,
+    "minlon": -2.2333214,
+    "maxlat": 51.2610748,
+    "maxlon": -2.1829186
+  },
+  "tags": {
+    "name": "Westbury Weaver 58C",
+    "operator": "Frome Minibuses",
+    "ref": "58C",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3189807,
+  "bounds": {
+    "minlat": 51.2286090,
+    "minlon": -2.3213409,
+    "maxlat": 51.2610748,
+    "maxlon": -2.1829186
+  },
+  "tags": {
+    "name": "47 - Frome - Dilton Marsh - Westbury",
+    "operator": "FromeBus",
+    "ref": "47",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3202776,
+  "bounds": {
+    "minlat": 51.1696547,
+    "minlon": -2.3598596,
+    "maxlat": 51.3921330,
+    "maxlon": -2.0764239
+  },
+  "tags": {
+    "name": "265A",
+    "operator": "First Group plc",
+    "ref": "265A",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3202777,
+  "bounds": {
+    "minlat": 51.1974353,
+    "minlon": -2.3598596,
+    "maxlat": 51.3921330,
+    "maxlon": -2.1559781
+  },
+  "tags": {
+    "name": "265 Monday to Saturday daytime",
+    "operator": "First Group plc",
+    "ref": "265",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3232802,
+  "bounds": {
+    "minlat": 51.2524710,
+    "minlon": -2.2026510,
+    "maxlat": 51.2688546,
+    "maxlon": -2.1729737
+  },
+  "tags": {
+    "name": "58A/B afternoon service",
+    "network": "Westbury Weaver",
+    "operator": "Frome Minibuses",
+    "ref": "58A/B",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3241432,
+  "bounds": {
+    "minlat": 51.1974353,
+    "minlon": -2.3598596,
+    "maxlat": 51.3955014,
+    "maxlon": -2.1559781
+  },
+  "tags": {
+    "name": "265 evenings and Sundays",
+    "operator": "First Group plc",
+    "ref": "265",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4152924,
+  "bounds": {
+    "minlat": 51.2071514,
+    "minlon": -2.6525441,
+    "maxlat": 51.3788841,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "name": "173: Wells -> Bath",
+    "network": "Somerset",
+    "operator": "First Bristol, Bath & the West",
+    "ref": "173",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5326343,
+  "bounds": {
+    "minlat": 51.3600337,
+    "minlon": -2.3603837,
+    "maxlat": 51.3809324,
+    "maxlon": -2.3449997
+  },
+  "tags": {
+    "colour": "orange",
+    "from": "Kewstoke Road",
+    "name": "2: Foxhill – Bath City Centre",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "2",
+    "route": "bus",
+    "to": "Dorchester Street Bh",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 6778795,
+  "bounds": {
+    "minlat": 51.5380470,
+    "minlon": -2.4408355,
+    "maxlat": 51.6391269,
+    "maxlon": -2.3047843
+  },
+  "tags": {
+    "name": "Y8: Yate - Wotton-under-Edge anticlockwise",
+    "old_ref": "85",
+    "operator": "The Big Lemon",
+    "public_transport:version": "2",
+    "ref": "Y8",
+    "roundtrip": "yes",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 9127470,
+  "bounds": {
+    "minlat": 50.3699348,
+    "minlon": -4.1450995,
+    "maxlat": 51.4593409,
+    "maxlon": -2.5872243
+  },
+  "tags": {
+    "coach": "yes",
+    "colour": "#f3ff52",
+    "from": "Bristol Cabot Circus",
+    "name": "Bus Falcon: Bristol => Plymouth",
+    "network": "Stagecoach South West",
+    "network:wikidata": "Q7596866",
+    "operator": "Stagecoach South West",
+    "operator:wikidata": "Q7596866",
+    "public_transport:version": "2",
+    "ref": "Falcon",
+    "route": "bus",
+    "to": "Plymoth City Centre",
+    "type": "route",
+    "via": "Bristol Airport;Bridgwater;Taunton;Wellington;Cullompton;Exeter"
+  }
+},
+{
+  "type": "relation",
+  "id": 9420425,
+  "bounds": {
+    "minlat": 51.4116810,
+    "minlon": -4.1577460,
+    "maxlat": 51.6859735,
+    "maxlon": -0.1478040
+  },
+  "tags": {
+    "from": "London Victoria",
+    "name": "National Express 507: London Victoria → Llanelli",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "507",
+    "route": "bus",
+    "to": "Llanelli",
+    "type": "route",
+    "via": "Chepstow;Cardiff",
+    "website": "https://timetables.nationalexpress.com/routes/NX/507/London-Llanelli/O"
+  }
+},
+{
+  "type": "relation",
+  "id": 9420426,
+  "bounds": {
+    "minlat": 51.4118147,
+    "minlon": -4.1572802,
+    "maxlat": 51.6859735,
+    "maxlon": -0.1467818
+  },
+  "tags": {
+    "from": "Llanelli",
+    "name": "National Express 507: Llanelli → London Victoria",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "507",
+    "route": "bus",
+    "to": "London Victoria",
+    "type": "route",
+    "via": "Cardiff;Chepstow",
+    "website": "https://timetables.nationalexpress.com/routes/NX/507/Llanelli-London/I"
+  }
+},
+{
+  "type": "relation",
+  "id": 9420430,
+  "bounds": {
+    "minlat": 51.4039486,
+    "minlon": -5.0180788,
+    "maxlat": 51.8558904,
+    "maxlon": -0.1467818
+  },
+  "tags": {
+    "from": "Haverfordwest",
+    "name": "National Express 508: Haverfordwest → London Victoria",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "508",
+    "route": "bus",
+    "to": "London Victoria",
+    "type": "route",
+    "via": "Swansea",
+    "website": "https://timetables.nationalexpress.com/routes/NX/508/Haverfordwest-London/I"
+  }
+},
+{
+  "type": "relation",
+  "id": 9420432,
+  "bounds": {
+    "minlat": 51.4118147,
+    "minlon": -3.9467665,
+    "maxlat": 51.6334057,
+    "maxlon": -0.4431777
+  },
+  "tags": {
+    "from": "Swansea",
+    "name": "National Express 202: Swansea → London Heathrow",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "202",
+    "route": "bus",
+    "to": "London Heathrow",
+    "type": "route",
+    "via": "Bristol"
+  }
+},
+{
+  "type": "relation",
+  "id": 9420433,
+  "bounds": {
+    "minlat": 51.1550072,
+    "minlon": -3.9467665,
+    "maxlat": 51.6407344,
+    "maxlon": -0.1154806
+  },
+  "tags": {
+    "from": "Swansea",
+    "name": "National Express 201: Swansea → Gatwick Airport",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "201",
+    "route": "bus",
+    "to": "Gatwick Airport",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 9421847,
+  "bounds": {
+    "minlat": 51.4116810,
+    "minlon": -3.1979668,
+    "maxlat": 51.6407344,
+    "maxlon": -0.1478040
+  },
+  "tags": {
+    "from": "London Victoria",
+    "name": "National Express 509: London Victoria → Cardiff",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "509",
+    "route": "bus",
+    "to": "Cardiff",
+    "type": "route",
+    "via": "Chepstow;Newport",
+    "website": "https://timetables.nationalexpress.com/routes/NX/509/London-Cardiff/O"
+  }
+},
+{
+  "type": "relation",
+  "id": 9421848,
+  "bounds": {
+    "minlat": 51.4118147,
+    "minlon": -3.1990293,
+    "maxlat": 51.6407344,
+    "maxlon": -0.1467818
+  },
+  "tags": {
+    "from": "Cardiff",
+    "name": "National Express 509: Cardiff → London Victoria",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "network:wikipedia": "en:National Express",
+    "note": "Intricate relation - do not auto-sort.",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "509",
+    "route": "bus",
+    "to": "London Victoria",
+    "type": "route",
+    "via": "Newport;Chepstow;Bristol",
+    "website": "https://timetables.nationalexpress.com/routes/NX/509/Cardiff-London/I"
+  }
+},
+{
+  "type": "relation",
+  "id": 9786588,
+  "bounds": {
+    "minlat": 51.4496305,
+    "minlon": -2.5098486,
+    "maxlat": 51.4642390,
+    "maxlon": -2.3100275
+  },
+  "tags": {
+    "from": "Kingswood (Kings Chase Centre)",
+    "name": "Bus 35: Kingswood → Marshfield",
+    "network": "Faresaver",
+    "operator": "Faresaver",
+    "public_transport:version": "2",
+    "ref": "35",
+    "route": "bus",
+    "to": "Marshfield (Withymead Road)",
+    "type": "route",
+    "via": "Warmley;Bridge Yate;Wick;Cold Ashton"
+  }
+},
+{
+  "type": "relation",
+  "id": 9964465,
+  "bounds": {
+    "minlat": 50.3701836,
+    "minlon": -4.1455431,
+    "maxlat": 51.4598411,
+    "maxlon": -2.5872066
+  },
+  "tags": {
+    "coach": "yes",
+    "colour": "#f3ff52",
+    "from": "Plymouth City Centre",
+    "name": "Bus Falcon: Plymouth => Bristol",
+    "network": "Stagecoach South West",
+    "network:wikidata": "Q7596866",
+    "operator": "Stagecoach South West",
+    "operator:wikidata": "Q7596866",
+    "public_transport:version": "2",
+    "ref": "Falcon",
+    "route": "bus",
+    "to": "Bristol Cabot Circus",
+    "type": "route",
+    "via": "Exeter;Cullompton;Wellington;Taunton;Bridgwater;Bristol Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 10071091,
+  "bounds": {
+    "minlat": 51.4335468,
+    "minlon": -2.6366625,
+    "maxlat": 51.4498115,
+    "maxlon": -2.5843883
+  },
+  "tags": {
+    "colour": "orange",
+    "from": "Long Ashton Park & Ride",
+    "name": "Bus m2: Long Ashton Park & Ride → City Centre",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "opening_hours": "Mo-Su 06:00-21:30",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m2",
+    "route": "bus",
+    "to": "Bristol City Centre",
+    "type": "route",
+    "via": "Ashton Vale;Ashton Gate;Spike Island;Wapping Wharf;Redcliffe;Temple Meads;Cabot Circus;Broadmead",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 10399606,
+  "bounds": {
+    "minlat": 51.3778197,
+    "minlon": -2.7138829,
+    "maxlat": 51.3878049,
+    "maxlon": -2.7002674
+  },
+  "tags": {
+    "colour": "Silver, Dark Blue, Green",
+    "from": "Silver Zone Car Park",
+    "name": "Silver Zone Staff Bus",
+    "operator": "Bristol Airport",
+    "route": "bus",
+    "to": "Bristol Airport",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 10846384,
+  "bounds": {
+    "minlat": 51.0097434,
+    "minlon": -3.1026603,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5322081
+  },
+  "tags": {
+    "charge": "2.40 GBP;3.00 GBP",
+    "colour": "#265797",
+    "fare_zone": "Taunton;Somerset",
+    "fee": "yes",
+    "from": "Taunton",
+    "name": "374 Taunton to Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "not:network:wikidata": "Q16997681",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "374",
+    "route": "bus",
+    "to": "Bristol",
+    "type": "route",
+    "via": "Street;Glastonbury;Wells"
+  }
+},
+{
+  "type": "relation",
+  "id": 10846773,
+  "bounds": {
+    "minlat": 51.0095620,
+    "minlon": -3.1024591,
+    "maxlat": 51.4590904,
+    "maxlon": -2.5322081
+  },
+  "tags": {
+    "charge": "2.40 GBP;3.00 GBP",
+    "colour": "#265797",
+    "fare_zone": "Taunton;Somerset",
+    "fee": "yes",
+    "from": "Bristol",
+    "name": "374 Bristol to Taunton",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "not:network:wikidata": "Q16997681",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "374",
+    "route": "bus",
+    "to": "Taunton",
+    "type": "route",
+    "via": "Wells;Glastonbury;Street"
+  }
+},
+{
+  "type": "relation",
+  "id": 12807985,
+  "bounds": {
+    "minlat": 51.1868474,
+    "minlon": -2.6512903,
+    "maxlat": 51.3780312,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "from": "Bath Bus Station",
+    "name": "Bus 174: Bath -> Wells",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "174",
+    "route": "bus",
+    "to": "Wells Bus Station",
+    "type": "route",
+    "via": "Shepton Mallet"
+  }
+},
+{
+  "type": "relation",
+  "id": 12808008,
+  "bounds": {
+    "minlat": 51.1868474,
+    "minlon": -2.6525441,
+    "maxlat": 51.3788841,
+    "maxlon": -2.3588599
+  },
+  "tags": {
+    "from": "Bath Bus Station",
+    "name": "Bus 174: Wells -> Bath",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "174",
+    "route": "bus",
+    "to": "Wells Bus Station",
+    "type": "route",
+    "via": "Shepton Mallet"
+  }
+},
+{
+  "type": "relation",
+  "id": 12808681,
+  "bounds": {
+    "minlat": 51.2063801,
+    "minlon": -2.6512903,
+    "maxlat": 51.3780312,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "name": "173: Bath -> Wells",
+    "network": "Somerset",
+    "operator": "First Bristol, Bath & the West",
+    "ref": "173",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12811628,
+  "bounds": {
+    "minlat": 51.2782180,
+    "minlon": -2.5337615,
+    "maxlat": 51.3780312,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "name": "171: Bath -> Paulton",
+    "network": "Somerset",
+    "operator": "First Bristol, Bath & the West",
+    "ref": "171",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12811635,
+  "bounds": {
+    "minlat": 51.2782180,
+    "minlon": -2.5337615,
+    "maxlat": 51.3788841,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "name": "171: Farrington Gurney -> Bath",
+    "network": "Somerset",
+    "operator": "First Bristol, Bath & the West",
+    "ref": "171",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12811666,
+  "bounds": {
+    "minlat": 51.2782180,
+    "minlon": -2.5337615,
+    "maxlat": 51.3788841,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "name": "172: Paulton -> Bath",
+    "network": "Somerset",
+    "operator": "First Bristol, Bath & the West",
+    "ref": "172",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12811667,
+  "bounds": {
+    "minlat": 51.2782180,
+    "minlon": -2.5337615,
+    "maxlat": 51.3780312,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "name": "172: Bath -> Farrington Gurney",
+    "network": "Somerset",
+    "operator": "First Bristol, Bath & the West",
+    "ref": "172",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12813645,
+  "bounds": {
+    "minlat": 51.3518136,
+    "minlon": -2.3849075,
+    "maxlat": 51.3788841,
+    "maxlon": -2.3597807
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Odd Down Park & Ride",
+    "name": "41: Odd Down Park & Ride – Bath City Centre",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Southgate",
+    "type": "route",
+    "via": "Wells Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 13395614,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6168203,
+    "maxlat": 51.5424178,
+    "maxlon": -2.3829815
+  },
+  "tags": {
+    "colour": "#efc644",
+    "from": "Chipping Sodbury",
+    "name": "Bus Y6: Chipping Sodbury → Cribbs Causeway → Southmead Hospital → Bristol City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 06:22-21:45; Sa 07:12-21:49; Su,PH 09:13-20:26",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "Y6",
+    "route": "bus",
+    "to": "Bristol City Centre",
+    "type": "route",
+    "via": "Yate Shopping Centre;Coalpit Heath;Frampton Cotterell;Winterbourne;Bristol Parkway Rail Station;Stoke Gifford;Little Stoke;Patchway;Cribbs Causeway;Charlton Hayes;Filton;Southmead Hospital;Henleaze;Westbury Park;Clifton Down;Tyndall's Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 14189686,
+  "bounds": {
+    "minlat": 51.3659410,
+    "minlon": -2.3961402,
+    "maxlat": 51.3815600,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "#D8232A",
+    "duration": "00:40",
+    "from": "Bath Bus Station",
+    "interval": "00:11",
+    "opening_hours": "Mo-Fr 05:26-00:16; Sa 06:37-00:16; Su 07:42-00:16",
+    "operator": "First Bus",
+    "public_transport:version": "2",
+    "ref": "1",
+    "roundtrip": "yes",
+    "route": "bus",
+    "to": "Bath Bus Station",
+    "type": "route",
+    "via": "Southdown",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 14411359,
+  "bounds": {
+    "minlat": 51.4118147,
+    "minlon": -3.1990293,
+    "maxlat": 51.6051001,
+    "maxlon": -0.1455017
+  },
+  "tags": {
+    "from": "Cardiff",
+    "name": "Megabus M10: Cardiff => London",
+    "network": "Megabus",
+    "network:wikidata": "Q3853911",
+    "operator": "Stagecoach Group",
+    "operator:wikidata": "Q660261",
+    "public_transport:version": "2",
+    "ref": "M10",
+    "route": "bus",
+    "to": "London Victoria Coach Station",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 14554462,
+  "bounds": {
+    "minlat": 51.4567823,
+    "minlon": -2.1673549,
+    "maxlat": 51.5970738,
+    "maxlon": -1.7827311
+  },
+  "tags": {
+    "colour": "#5c5c5d",
+    "from": "Swindon (Fleming Way)",
+    "name": "Bus 99: Swindon → Malmesbury → Chippenham",
+    "network": "Coachstyle",
+    "operator": "Coachstyle",
+    "public_transport:version": "2",
+    "ref": "99",
+    "route": "bus",
+    "to": "Chippenham (Bus Station)",
+    "type": "route",
+    "via": "Outlet Village;Churchward;Mannington;Blagrove;Woodshaw;Royal Wootton Bassett;Brinkworth;Little Somerford;Lea;Milbourne;Dyson;Malmesbury School;Burton Hill;Corston;Hullavington;Stanton St Quintin"
+  }
+},
+{
+  "type": "relation",
+  "id": 15535178,
+  "bounds": {
+    "minlat": 51.3446688,
+    "minlon": -2.9762937,
+    "maxlat": 51.3976172,
+    "maxlon": -2.7004672
+  },
+  "tags": {
+    "name": "A3 Airport Flyer",
+    "operator": "First",
+    "ref": "A3",
+    "route": "bus",
+    "route_master": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 16660167,
+  "bounds": {
+    "minlat": 51.3735584,
+    "minlon": -2.3900327,
+    "maxlat": 51.4403058,
+    "maxlon": -1.7315408
+  },
+  "tags": {
+    "colour": "#6C7476",
+    "from": "Marlborough (Ladbrokes)",
+    "name": "Bus X76: Marlborough → Bath",
+    "network": "Swindon's Bus Company",
+    "opening_hours": "Mo-Fr 09:10-10:46; Sa-Su,PH off",
+    "operator": "Swindon's Bus Company",
+    "public_transport:version": "2",
+    "ref": "X76",
+    "route": "bus",
+    "to": "Bath (Royal United Hospital)",
+    "type": "route",
+    "via": "Barton Park;Fyfield;West Kennett;Beckhampton;Cherhill;Quemerford;Calne;Derry Hill;Bromham;Melksham Forest;Melksham;Shaw;Atworth;Bathford;Grosvenor;Walcot;Bath City Centre;Lower Weston;Combe Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 16714115,
+  "bounds": {
+    "minlat": 51.0176111,
+    "minlon": -3.0660838,
+    "maxlat": 51.4772467,
+    "maxlon": -2.7129403
+  },
+  "tags": {
+    "colour": "#25f221",
+    "from": "Taunton",
+    "name": "Taunton to Newcastle upon Tyne",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "operator": "Berrys Coaches",
+    "operator:wikidata": "Q28121432",
+    "ref": "078",
+    "route": "bus",
+    "to": "Newcastle upon Tyne",
+    "type": "route",
+    "via": "Bristol;Birmingham;Sheffield;Leeds"
+  }
+},
+{
+  "type": "relation",
+  "id": 16778999,
+  "bounds": {
+    "minlat": 51.2165823,
+    "minlon": -2.3726682,
+    "maxlat": 51.3780312,
+    "maxlon": -2.2752055
+  },
+  "tags": {
+    "colour": "#b34013",
+    "from": "Bath (Bus Station)",
+    "name": "Bus D2: Bath → Frome",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "D2",
+    "route": "bus",
+    "to": "Frome (Sainsbury's Superstore)",
+    "type": "route",
+    "via": "Bear Flat;Odd Down;Midford;Hinton Charterhouse;Norton St Philip;Woolverton;Rode;Beckington;Oldford;Stonebridge;Frome Town Centre;Critchill"
+  }
+},
+{
+  "type": "relation",
+  "id": 16787238,
+  "bounds": {
+    "minlat": 51.2313065,
+    "minlon": -2.3211473,
+    "maxlat": 51.4622782,
+    "maxlon": -2.1137733
+  },
+  "tags": {
+    "name": "X34 - Frome - Trowbridge - Chippenham",
+    "operator": "Faresaver",
+    "ref": "X34",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 16787239,
+  "bounds": {
+    "minlat": 51.2165823,
+    "minlon": -2.3726682,
+    "maxlat": 51.3780312,
+    "maxlon": -2.2756599
+  },
+  "tags": {
+    "colour": "#b34013",
+    "from": "Bath (Bus Station)",
+    "name": "Bus D2x: Bath → Frome",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "D2x",
+    "route": "bus",
+    "to": "Frome (Sainsbury's Superstore)",
+    "type": "route",
+    "via": "Bear Flat;Odd Down;Midford;Hinton Charterhouse;Norton St Philip;Oldford;Fromefield;Frome Town Centre;The Butts"
+  }
+},
+{
+  "type": "relation",
+  "id": 16789086,
+  "bounds": {
+    "minlat": 51.2288451,
+    "minlon": -2.4880205,
+    "maxlat": 51.2927626,
+    "maxlon": -2.3214445
+  },
+  "tags": {
+    "name": "424 - Frome - Midsomer Norton",
+    "ref": "424",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 16789087,
+  "bounds": {
+    "minlat": 51.2288451,
+    "minlon": -2.4827008,
+    "maxlat": 51.2918888,
+    "maxlon": -2.3117176
+  },
+  "tags": {
+    "name": "414 - Frome - Westfield - Midsomer Norton",
+    "operator": "FromeBus",
+    "ref": "414",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 16789088,
+  "bounds": {
+    "minlat": 51.2313065,
+    "minlon": -2.4984283,
+    "maxlat": 51.2934423,
+    "maxlon": -2.3182409
+  },
+  "tags": {
+    "name": "184 - Frome - Stratton-on-the-Fosse - Midsomer Norton",
+    "ref": "184",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 17403775,
+  "bounds": {
+    "minlat": 51.6949382,
+    "minlon": -2.2457083,
+    "maxlat": 51.8652242,
+    "maxlon": -2.2176506
+  },
+  "tags": {
+    "duration": "01:07",
+    "from": "Forest Green",
+    "interval": "01:00",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "opening_hours": "Mo-Fr 06:50-19:25; Sa 07:00-19:25; Su 09:05-16:10",
+    "operator": "Stagecoach",
+    "public_transport:version": "2",
+    "ref": "63",
+    "route": "bus",
+    "to": "Gloucester",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 17403776,
+  "bounds": {
+    "minlat": 51.6949382,
+    "minlon": -2.2456889,
+    "maxlat": 51.8653379,
+    "maxlon": -2.2173993
+  },
+  "tags": {
+    "duration": "01:02",
+    "from": "Gloucester",
+    "interval": "01:00",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "opening_hours": "Mo-Fr 07:50-14:00; Sa 09:00-14:00",
+    "operator": "Stagecoach",
+    "public_transport:version": "2",
+    "ref": "63",
+    "route": "bus",
+    "to": "Forest Green",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 17541633,
+  "bounds": {
+    "minlat": 51.3907357,
+    "minlon": -2.8694929,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5706203
+  },
+  "tags": {
+    "from": "Yatton Station",
+    "name": "Bus X10: Yatton Station → Southmead Hospital",
+    "operator": "The Big Lemon",
+    "public_transport:version": "2",
+    "ref": "X10",
+    "route": "bus",
+    "to": "Southmead Hospital",
+    "type": "route",
+    "via": "Clevedon;Portishead;Cribbs Causeway"
+  }
+},
+{
+  "type": "relation",
+  "id": 17614341,
+  "bounds": {
+    "minlat": 51.4541522,
+    "minlon": -2.5970303,
+    "maxlat": 51.5064031,
+    "maxlon": -2.4674649
+  },
+  "tags": {
+    "colour": "yellowgreen",
+    "from": "Bristol City Centre",
+    "name": "Bus m3: City Centre → Emersons Green",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m3",
+    "route": "bus",
+    "to": "Emersons Green",
+    "type": "route",
+    "via": "Stoke Park;UWE (Frenchay Campus);Lyde Green"
+  }
+},
+{
+  "type": "relation",
+  "id": 17618841,
+  "bounds": {
+    "minlat": 51.4534895,
+    "minlon": -2.5971354,
+    "maxlat": 51.5052525,
+    "maxlon": -2.4674649
+  },
+  "tags": {
+    "colour": "yellowgreen",
+    "from": "Emersons Green",
+    "name": "Bus m3x: Emersons Green → City Centre",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m3x",
+    "route": "bus",
+    "to": "Bristol City Centre",
+    "type": "route",
+    "via": "Lyde Green"
+  }
+},
+{
+  "type": "relation",
+  "id": 17618876,
+  "bounds": {
+    "minlat": 51.4541522,
+    "minlon": -2.5970303,
+    "maxlat": 51.5273394,
+    "maxlon": -2.5283816
+  },
+  "tags": {
+    "colour": "dodgerblue",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus m4: City Centre → Bristol Parkway → Cribbs Causeway",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m4",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Stoke Park;UWE (Frenchay Campus);Stoke Gifford;Bristol Parkway;Little Stoke;Filton;Brabazon"
+  }
+},
+{
+  "type": "relation",
+  "id": 17619171,
+  "bounds": {
+    "minlat": 51.4077456,
+    "minlon": -2.6082026,
+    "maxlat": 51.5431784,
+    "maxlon": -2.5283816
+  },
+  "tags": {
+    "colour": "deeppink",
+    "from": "Hengrove Park",
+    "name": "Bus m1: Hengrove Park → City Centre → Bradley Stoke → Cribbs Causeway",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m1",
+    "route": "bus",
+    "to": "Cribbs Causeway",
+    "type": "route",
+    "via": "Hengrove;Filwood;Bedminster;Redcliffe;Bristol City Centre;Broadmead;Stoke Park;UWE (Frenchay Campus);Stoke Gifford;Bradley Stoke;Patchway"
+  }
+},
+{
+  "type": "relation",
+  "id": 17624242,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.4818736,
+    "maxlon": -2.5257977
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 47x: City Centre → Oldbury Court",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "47x",
+    "route": "bus",
+    "to": "Fishponds (Straits Parade)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Eastville;Fishponds"
+  }
+},
+{
+  "type": "relation",
+  "id": 17830230,
+  "bounds": {
+    "minlat": 51.3855073,
+    "minlon": -3.9468203,
+    "maxlat": 51.6334057,
+    "maxlon": -2.6216141
+  },
+  "tags": {
+    "colour": "#73d700",
+    "from": "Swansea",
+    "name": "FlixBus 910: Swansea-Cardiff-Bristol Airport",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "operator": "Flixbus",
+    "public_transport:version": "2",
+    "ref": "910",
+    "route": "bus",
+    "to": "Bristol Airport",
+    "type": "route",
+    "via": "Cardiff"
+  }
+},
+{
+  "type": "relation",
+  "id": 17852455,
+  "bounds": {
+    "minlat": 51.4626103,
+    "minlon": -2.5098486,
+    "maxlat": 51.4628164,
+    "maxlon": -2.5085485
+  },
+  "tags": {
+    "from": "Avonmouth",
+    "interval": "30 mins",
+    "operator": "First Bus",
+    "ref": "41",
+    "route": "bus",
+    "to": "Kingswood",
+    "type": "route",
+    "via": "Bristol"
+  }
+},
+{
+  "type": "relation",
+  "id": 17968657,
+  "bounds": {
+    "minlat": 50.9413749,
+    "minlon": -2.7497903,
+    "maxlat": 51.4590904,
+    "maxlon": -2.5322081
+  },
+  "tags": {
+    "colour": "#38f0d1",
+    "from": "Bristol",
+    "name": "376 Bristol to Yeovil",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "not:network:wikidata": "Q16997681",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "ref": "376",
+    "route": "bus",
+    "to": "Yeovil",
+    "type": "route",
+    "via": "Wells;Glastonbury;Street;Somerton;Ilchester"
+  }
+},
+{
+  "type": "relation",
+  "id": 17968658,
+  "bounds": {
+    "minlat": 50.9418111,
+    "minlon": -2.7497903,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5322081
+  },
+  "tags": {
+    "colour": "#38f0d1",
+    "from": "Yeovil",
+    "name": "376 Yeovil to Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "not:network:wikidata": "Q16997681",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "ref": "376",
+    "route": "bus",
+    "to": "Bristol",
+    "type": "route",
+    "via": "Ilchester;Somerton;Street;Glastonbury;Wells"
+  }
+},
+{
+  "type": "relation",
+  "id": 17970232,
+  "bounds": {
+    "minlat": 51.3162273,
+    "minlon": -2.2126032,
+    "maxlat": 51.5651775,
+    "maxlon": -1.7768933
+  },
+  "tags": {
+    "colour": "#0070c0",
+    "from": "Trowbridge (Tesco)",
+    "name": "Bus 49: Trowbridge → Devizes → Swindon",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "opening_hours": "Mo-Fr 06:27-21:13; Sa 07:32-20:13; Su,PH 08:07-19:32",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Swindon (Fleming Way)",
+    "type": "route",
+    "via": "Semington;Seend Cleeve;Seend;Devizes;Bishops Cannings;Beckhampton;Avebury;Winterbourne Monkton;Berwick Bassett;Winterbourne Bassett;Broad Hinton;Wroughton;North Wroughton;Croft;Old Town"
+  }
+},
+{
+  "type": "relation",
+  "id": 17972705,
+  "bounds": {
+    "minlat": 51.1205889,
+    "minlon": -2.9774421,
+    "maxlat": 51.4590904,
+    "maxlon": -2.5322081
+  },
+  "tags": {
+    "colour": "#9c9fec",
+    "from": "Bristol",
+    "name": "375 Bristol to Bridgwater",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "not:network:wikidata": "Q16997681",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "ref": "375",
+    "route": "bus",
+    "to": "Bridgwater",
+    "type": "route",
+    "via": "Wells;Glastonbury;Street"
+  }
+},
+{
+  "type": "relation",
+  "id": 17972706,
+  "bounds": {
+    "minlat": 51.1205889,
+    "minlon": -2.9774421,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5322081
+  },
+  "tags": {
+    "colour": "#9c9fec",
+    "from": "Bridgwater",
+    "name": "375 Bridgwater to Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "not:network:wikidata": "Q16997681",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "ref": "375",
+    "route": "bus",
+    "to": "Bristol",
+    "type": "route",
+    "via": "Street;Glastonbury;Wells"
+  }
+},
+{
+  "type": "relation",
+  "id": 18130502,
+  "bounds": {
+    "minlat": 50.9797383,
+    "minlon": -3.2271031,
+    "maxlat": 51.5516869,
+    "maxlon": -2.5129590
+  },
+  "tags": {
+    "colour": "#f7b72b",
+    "from": "Wellington",
+    "name": "London Superfast 1 to London",
+    "network": "Berrys Coaches",
+    "network:wikidata": "Q28121432",
+    "operator": "Berrys Coaches",
+    "operator:wikidata": "Q28121432",
+    "ref": "SF1",
+    "route": "bus",
+    "to": "London Hammersmith",
+    "type": "route",
+    "via": "Taunton;North Petherton;Bridgwater"
+  }
+},
+{
+  "type": "relation",
+  "id": 18130503,
+  "bounds": {
+    "minlat": 50.9797383,
+    "minlon": -3.2271031,
+    "maxlat": 51.5502696,
+    "maxlon": -2.5132066
+  },
+  "tags": {
+    "colour": "#f7b72b",
+    "from": "London Hammersmith",
+    "name": "London Superfast 1 from London",
+    "network": "Berrys Coaches",
+    "network:wikidata": "Q28121432",
+    "operator": "Berrys Coaches",
+    "operator:wikidata": "Q28121432",
+    "ref": "SF1",
+    "route": "bus",
+    "to": "Wellington",
+    "type": "route",
+    "via": "Bridgwater;North Petherton;Taunton"
+  }
+},
+{
+  "type": "relation",
+  "id": 18184537,
+  "bounds": {
+    "minlat": 51.4568027,
+    "minlon": -2.1673549,
+    "maxlat": 51.5972301,
+    "maxlon": -1.7801626
+  },
+  "tags": {
+    "colour": "#5c5c5d",
+    "from": "Chippenham (Bus Station)",
+    "name": "Bus 99: Chippenham → Malmesbury → Swindon",
+    "network": "Coachstyle",
+    "operator": "Coachstyle",
+    "public_transport:version": "2",
+    "ref": "99",
+    "route": "bus",
+    "to": "Swindon (Fleming Way)",
+    "type": "route",
+    "via": "Stanton St Quintin;Hullavington;Corston;Burton Hill;Malmesbury School;Dyson;Milbourne;Lea;Little Somerford;Brinkworth;Royal Wootton Bassett;Woodshaw;Blagrove;Mannington;Churchward;Outlet Village"
+  }
+},
+{
+  "type": "relation",
+  "id": 18291886,
+  "bounds": {
+    "minlat": 51.3776892,
+    "minlon": -2.3598596,
+    "maxlat": 51.5593600,
+    "maxlon": -0.1454761
+  },
+  "tags": {
+    "bus": "coach",
+    "from": "London Victoria Coach Station",
+    "name": "National Express 403: London Victoria Coach Station => Bath (via Heathrow Airport)",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "403",
+    "route": "bus",
+    "to": "Bath Bus Station",
+    "type": "route",
+    "via": "Heathrow Airport;Chippenham;Corsham;Rudloe;Box"
+  }
+},
+{
+  "type": "relation",
+  "id": 18291887,
+  "bounds": {
+    "minlat": 51.3776870,
+    "minlon": -2.3607658,
+    "maxlat": 51.5594942,
+    "maxlon": -0.1467818
+  },
+  "tags": {
+    "bus": "coach",
+    "from": "Bath Bus Station",
+    "name": "National Express 403: Bath => London Victoria Coach Station (via Heathrow)",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "403",
+    "route": "bus",
+    "to": "London Victoria Coach Station",
+    "type": "route",
+    "via": "Box;Rudloe;Corsham;Chippenham;Heathrow Airport;Earl's Court"
+  }
+},
+{
+  "type": "relation",
+  "id": 18464692,
+  "bounds": {
+    "minlat": 51.3830417,
+    "minlon": -2.3871902,
+    "maxlat": 51.4114490,
+    "maxlon": -2.3594983
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Milsom Street Sg",
+    "name": "31: Bath City Centre – Lansdown Park & Ride",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "31",
+    "route": "bus",
+    "to": "Lansdown Park & Ride",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18467742,
+  "bounds": {
+    "minlat": 51.3737046,
+    "minlon": -2.3766618,
+    "maxlat": 51.3841940,
+    "maxlon": -2.3243362
+  },
+  "tags": {
+    "colour": "magenta",
+    "from": "University of Bath",
+    "name": "U2: University of Bath - Oldfield Park",
+    "note": "Off peak variant",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "U2",
+    "roundtrip": "yes",
+    "route": "bus",
+    "school": "yes",
+    "to": "University of Bath",
+    "type": "route",
+    "via": "Oldfield Park",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18467743,
+  "bounds": {
+    "minlat": 51.3737046,
+    "minlon": -2.3730253,
+    "maxlat": 51.3841940,
+    "maxlon": -2.3243362
+  },
+  "tags": {
+    "colour": "magenta",
+    "from": "University of Bath",
+    "name": "U2: University of Bath – St James Cemetery",
+    "note": "Peak variant skips oldfield park",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "U2",
+    "roundtrip": "yes",
+    "route": "bus",
+    "school": "yes",
+    "to": "University of Bath",
+    "type": "route",
+    "via": "St James Cemetery",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18467744,
+  "bounds": {
+    "minlat": 51.3737046,
+    "minlon": -2.3663503,
+    "maxlat": 51.3841940,
+    "maxlon": -2.3243362
+  },
+  "tags": {
+    "colour": "purple",
+    "name": "U1: University of Bath – City Centre",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "U1",
+    "roundtrip": "yes",
+    "route": "bus",
+    "school": "yes",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468181,
+  "bounds": {
+    "minlat": 51.3587889,
+    "minlon": -2.3604966,
+    "maxlat": 51.3780312,
+    "maxlon": -2.3449628
+  },
+  "tags": {
+    "colour": "orange",
+    "from": "Dorchester Street Bh",
+    "name": "2: Bath City Centre – Foxhill",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "2",
+    "route": "bus",
+    "to": "Kewstoke Road",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468284,
+  "bounds": {
+    "minlat": 51.3778459,
+    "minlon": -2.3941547,
+    "maxlat": 51.4059117,
+    "maxlon": -2.2982884
+  },
+  "tags": {
+    "colour": "pink",
+    "from": "Bathford School",
+    "name": "3: Bathford – Bath City Centre – RUH – Weston",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "3",
+    "route": "bus",
+    "to": "Haviland Park",
+    "type": "route",
+    "via": "Walcot;Batheaston",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468285,
+  "bounds": {
+    "minlat": 51.3776870,
+    "minlon": -2.4024563,
+    "maxlat": 51.4059384,
+    "maxlon": -2.2982884
+  },
+  "tags": {
+    "colour": "pink",
+    "from": "Haviland Park",
+    "name": "3: Weston – RUH – Bath City Centre – Bathford",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "3",
+    "route": "bus",
+    "to": "Bathford School",
+    "type": "route",
+    "via": "Walcot;Batheaston",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468384,
+  "bounds": {
+    "minlat": 51.3518136,
+    "minlon": -2.3941547,
+    "maxlat": 51.4015284,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "yellow",
+    "from": "Odd Down Park & Ride",
+    "name": "4: Odd Down – Bath City Centre – RUH – Weston",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "4",
+    "route": "bus",
+    "to": "Haviland Park",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468385,
+  "bounds": {
+    "minlat": 51.3518136,
+    "minlon": -2.4024563,
+    "maxlat": 51.4059384,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "yellow",
+    "from": "Haviland Park",
+    "name": "4: Weston – RUH – Bath City Centre – Odd Down",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "4",
+    "route": "bus",
+    "to": "Odd Down Park & Ride",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468517,
+  "bounds": {
+    "minlat": 51.3569183,
+    "minlon": -2.3729067,
+    "maxlat": 51.4059117,
+    "maxlon": -2.3167634
+  },
+  "tags": {
+    "colour": "pink",
+    "from": "Kewstoke Road",
+    "name": "13: Foxhill – Bath City Centre – Elmhurst",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "13",
+    "route": "bus",
+    "to": "Stambridge",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468581,
+  "bounds": {
+    "minlat": 51.3645926,
+    "minlon": -2.3903349,
+    "maxlat": 51.3780312,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Bath Bus Station",
+    "name": "8: City Centre – Kingsway",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "8",
+    "route": "bus",
+    "to": "Ambleside Road",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18468582,
+  "bounds": {
+    "minlat": 51.3646622,
+    "minlon": -2.3903349,
+    "maxlat": 51.3788841,
+    "maxlon": -2.3592942
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Ambleside Road",
+    "name": "8: Kingsway – City Centre",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "8",
+    "route": "bus",
+    "to": "Bath Bus Station",
+    "type": "route",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 18484476,
+  "bounds": {
+    "minlat": 51.1974353,
+    "minlon": -2.3598596,
+    "maxlat": 51.3921330,
+    "maxlon": -2.1559781
+  },
+  "tags": {
+    "colour": "#b34014",
+    "from": "Warminster (Market Place)",
+    "name": "Bus D1: Warminster → Trowbridge → Bath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "D1",
+    "route": "bus",
+    "to": "Bath (Bus Station)",
+    "type": "route",
+    "via": "Chalford;Westbury;North Bradley;Trowbridge;Bradford-on-Avon;Winsley;Bathampton;Bathwick"
+  }
+},
+{
+  "type": "relation",
+  "id": 18484477,
+  "bounds": {
+    "minlat": 51.2045015,
+    "minlon": -2.3591898,
+    "maxlat": 51.3921488,
+    "maxlon": -2.1789204
+  },
+  "tags": {
+    "colour": "#b34014",
+    "from": "Bath (Bus Station)",
+    "name": "Bus D1: Bath → Trowbridge → Warminster",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "D1",
+    "route": "bus",
+    "to": "Warminster (Market Place)",
+    "type": "route",
+    "via": "Bathwick;Bathampton;Winsley;Bradford-on-Avon;Trowbridge;North Bradley;Westbury;Chalford"
+  }
+},
+{
+  "type": "relation",
+  "id": 18485638,
+  "bounds": {
+    "minlat": 51.3776887,
+    "minlon": -2.3598596,
+    "maxlat": 51.4583984,
+    "maxlon": -2.1136951
+  },
+  "tags": {
+    "colour": "#df9ec6",
+    "from": "Chippenham (Bus Station)",
+    "name": "Bus X31: Chippenham → Bath",
+    "operator": "Faresaver",
+    "public_transport:version": "2",
+    "ref": "X31",
+    "route": "bus",
+    "to": "Bath (Bus Station)",
+    "type": "route",
+    "via": "Corsham;Box"
+  }
+},
+{
+  "type": "relation",
+  "id": 18485639,
+  "bounds": {
+    "minlat": 51.3776870,
+    "minlon": -2.3603383,
+    "maxlat": 51.4593472,
+    "maxlon": -2.1136951
+  },
+  "tags": {
+    "colour": "#df9ec6",
+    "from": "Bath (Bus Station)",
+    "name": "Bus X31: Bath → Chippenham",
+    "operator": "Faresaver",
+    "public_transport:version": "2",
+    "ref": "X31",
+    "route": "bus",
+    "to": "Chippenham (Bus Station)",
+    "type": "route",
+    "via": "Box;Corsham"
+  }
+},
+{
+  "type": "relation",
+  "id": 18546696,
+  "bounds": {
+    "minlat": 51.4526633,
+    "minlon": -2.5971697,
+    "maxlat": 51.4770567,
+    "maxlon": -2.4908237
+  },
+  "tags": {
+    "colour": "#c64945",
+    "from": "Kingswood (Cecil Road)",
+    "name": "Bus 6: Kingswood → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "6",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "New Cheltenham;Soundwell;Hillfields;Speedwell;Whitehall;Lawrence Hill;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 18546697,
+  "bounds": {
+    "minlat": 51.4519123,
+    "minlon": -2.5971697,
+    "maxlat": 51.4833716,
+    "maxlon": -2.4872226
+  },
+  "tags": {
+    "colour": "#c64945",
+    "from": "Staple Hill (Teewell Hill)",
+    "name": "Bus 7: Staple Hill → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "7",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Soundwell;New Cheltenham;Speedwell;Whitehall;Lawrence Hill;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 18546701,
+  "bounds": {
+    "minlat": 51.4519123,
+    "minlon": -2.5972573,
+    "maxlat": 51.4811593,
+    "maxlon": -2.4875214
+  },
+  "tags": {
+    "colour": "#c64945",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 7: City Centre → Staple Hill",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "7",
+    "route": "bus",
+    "to": "Staple Hill (Teewell Hill)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Lawrence Hill;Whitehall;Speedwell;New Cheltenham;Soundwell"
+  }
+},
+{
+  "type": "relation",
+  "id": 18546702,
+  "bounds": {
+    "minlat": 51.4519123,
+    "minlon": -2.5972573,
+    "maxlat": 51.4770567,
+    "maxlon": -2.4908237
+  },
+  "tags": {
+    "colour": "#c64945",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 6: City Centre → Kingswood",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "6",
+    "route": "bus",
+    "to": "Kingswood (Cecil Road)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Lawrence Hill;Whitehall;Speedwell;Hillfields;Soundwell;New Cheltenham"
+  }
+},
+{
+  "type": "relation",
+  "id": 18546788,
+  "bounds": {
+    "minlat": 51.4485814,
+    "minlon": -2.5971697,
+    "maxlat": 51.5079830,
+    "maxlon": -2.5436279
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "UWE Frenchay Campus",
+    "name": "Bus 70: UWE Frenchay Campus → City Centre → Temple Meads",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "70",
+    "route": "bus",
+    "to": "Bristol Temple Meads Rail Station",
+    "type": "route",
+    "via": "Cheswick;Abbey Wood;Filton Avenue;Horfield;Ashley Down;St Andrew's;Montpelier;Broadmead;City Centre;Redcliffe"
+  }
+},
+{
+  "type": "relation",
+  "id": 18561313,
+  "bounds": {
+    "minlat": 51.4485814,
+    "minlon": -2.6085084,
+    "maxlat": 51.5006393,
+    "maxlon": -2.5436279
+  },
+  "tags": {
+    "colour": "#13b27b",
+    "from": "UWE Frenchay Campus",
+    "name": "Bus 72: UWE Frenchay Campus → City Centre → Temple Meads",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "72",
+    "route": "bus",
+    "to": "Bristol Temple Meads Rail Station",
+    "type": "route",
+    "via": "Cheswick;Lockleaze;Horfield;Bishopston;Redland Rail Station;Cotham;Tyndall's Park;City Centre;Redcliffe"
+  }
+},
+{
+  "type": "relation",
+  "id": 18561314,
+  "bounds": {
+    "minlat": 51.4484140,
+    "minlon": -2.6091598,
+    "maxlat": 51.5003352,
+    "maxlon": -2.5456461
+  },
+  "tags": {
+    "colour": "#13b27b",
+    "from": "Bristol Temple Meads Rail Station",
+    "name": "Bus 72: Temple Meads → City Centre → UWE Frenchay Campus",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "72",
+    "route": "bus",
+    "to": "UWE Frenchay Campus",
+    "type": "route",
+    "via": "Temple Quarter;Broadmead;City Centre;Tyndall's Park;Cotham;Redland Rail Station;Bishopston;Horfield;Lockleaze;Cheswick"
+  }
+},
+{
+  "type": "relation",
+  "id": 18565557,
+  "bounds": {
+    "minlat": 51.4354256,
+    "minlon": -2.6366625,
+    "maxlat": 51.4973694,
+    "maxlon": -2.5832364
+  },
+  "tags": {
+    "from": "Southmead Hospital",
+    "name": "Bus 505: Southmead Hospital → Long Ashton Park & Ride",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "505",
+    "route": "bus",
+    "to": "Long Ashton Park & Ride",
+    "type": "route",
+    "via": "Horfield;Golden Hill;Westbury Park;Clifton;Clifton Village;Tyndall's Park;Hotwells;Bower Ashton"
+  }
+},
+{
+  "type": "relation",
+  "id": 18585320,
+  "bounds": {
+    "minlat": 51.4377154,
+    "minlon": -2.6171014,
+    "maxlat": 51.4756893,
+    "maxlon": -2.5628856
+  },
+  "tags": {
+    "colour": "#922283",
+    "from": "Eastgate (Centre)",
+    "name": "Bus 25: Eastgate → City Centre → Ashton Gate",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "25",
+    "route": "bus",
+    "to": "Ashton Gate (Durnford Street)",
+    "type": "route",
+    "via": "St Werburgh's;St Paul's;Broadmead;Bristol City Centre;Redcliffe;Bedminster;Southville"
+  }
+},
+{
+  "type": "relation",
+  "id": 18585321,
+  "bounds": {
+    "minlat": 51.4401719,
+    "minlon": -2.6196151,
+    "maxlat": 51.4748029,
+    "maxlon": -2.5634627
+  },
+  "tags": {
+    "colour": "#922283",
+    "from": "Ashton Gate (Durnford Street)",
+    "name": "Bus 25: Ashton Gate → City Centre → Eastgate",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "25",
+    "route": "bus",
+    "to": "Eastgate (Centre)",
+    "type": "route",
+    "via": "Southville;Bedminster;Redcliffe;Bristol City Centre;Broadmead;St Paul's;St Werburgh's"
+  }
+},
+{
+  "type": "relation",
+  "id": 18586382,
+  "bounds": {
+    "minlat": 51.4567170,
+    "minlon": -2.5950100,
+    "maxlat": 51.4898135,
+    "maxlon": -2.5091696
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Fishponds (Straits Parade)",
+    "name": "Bus 47x: Oldbury Court → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "47x",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Fishponds;Eastville;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 18777442,
+  "bounds": {
+    "minlat": 51.3902421,
+    "minlon": -2.5923092,
+    "maxlat": 51.4973694,
+    "maxlon": -2.4779489
+  },
+  "tags": {
+    "colour": "#b10059",
+    "from": "Southmead Hospital",
+    "name": "Bus 17: Southmead Hospital → Keynsham",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "17",
+    "route": "bus",
+    "to": "Keynsham (Burnett Business Park)",
+    "type": "route",
+    "via": "Horfield;Eastville;Fishponds;Staple Hill;Soundwell;Kingswood;Hanham;Longwell Green;Willsbridge"
+  }
+},
+{
+  "type": "relation",
+  "id": 18777444,
+  "bounds": {
+    "minlat": 51.3902421,
+    "minlon": -2.5919308,
+    "maxlat": 51.4967250,
+    "maxlon": -2.4779339
+  },
+  "tags": {
+    "colour": "#b10059",
+    "from": "Keynsham (Burnett Business Park)",
+    "name": "Bus 17: Keynsham → Southmead Hospital",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "17",
+    "route": "bus",
+    "to": "Southmead Hospital",
+    "type": "route",
+    "via": "Willsbridge;Longwell Green;Hanham;Kingswood;Soundwell;Staple Hill;Fishponds;Eastville;Horfield"
+  }
+},
+{
+  "type": "relation",
+  "id": 18797045,
+  "bounds": {
+    "minlat": 51.4276154,
+    "minlon": -2.6885546,
+    "maxlat": 51.4899413,
+    "maxlon": -2.5371739
+  },
+  "tags": {
+    "from": "Brislington Park & Ride",
+    "name": "Bus 9: Brislington Park & Ride → City Centre → Portway Park & Ride",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "9",
+    "route": "bus",
+    "to": "Portway Park & Ride",
+    "type": "route",
+    "via": "Hotwells;Canon's Marsh;Bristol City Centre;Broadmead;Cabot Circus;Temple Meads"
+  }
+},
+{
+  "type": "relation",
+  "id": 18797046,
+  "bounds": {
+    "minlat": 51.4278178,
+    "minlon": -2.6885816,
+    "maxlat": 51.4900955,
+    "maxlon": -2.5372685
+  },
+  "tags": {
+    "from": "Portway Park & Ride",
+    "name": "Bus 9: Portway Park & Ride → City Centre → Brislington Park & Ride",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "9",
+    "route": "bus",
+    "to": "Brislington Park & Ride",
+    "type": "route",
+    "via": "Temple Meads;Cabot Circus;Broadmead;Bristol City Centre;Canon's Marsh;Hotwells"
+  }
+},
+{
+  "type": "relation",
+  "id": 18822619,
+  "bounds": {
+    "minlat": 51.4077456,
+    "minlon": -2.6002219,
+    "maxlat": 51.4263528,
+    "maxlon": -2.5401644
+  },
+  "tags": {
+    "colour": "#efd500",
+    "from": "Imperial Park",
+    "name": "Bus 515: Imperial Park → Stockwood",
+    "network": "The Big Lemon",
+    "network:conditional": "First West of England @ (Mo-Sa 19:30-20:55)",
+    "network:wikidata:conditional": "Q5453803 @ (Mo-Sa 19:30-20:55)",
+    "not:network:wikidata": "Q5453803",
+    "operator": "The Big Lemon",
+    "operator:conditional": "First West of England @ (Mo-Sa 19:30-20:55)",
+    "operator:wikidata:conditional": "Q5453803 @ (Mo-Sa 19:30-20:55)",
+    "public_transport:version": "2",
+    "ref": "515",
+    "route": "bus",
+    "to": "Stockwood (The Coots)",
+    "type": "route",
+    "via": "Hengrove Park;Hengrove"
+  }
+},
+{
+  "type": "relation",
+  "id": 18823598,
+  "bounds": {
+    "minlat": 51.3735584,
+    "minlon": -2.3904777,
+    "maxlat": 51.4403058,
+    "maxlon": -1.7313055
+  },
+  "tags": {
+    "colour": "#6C7476",
+    "from": "Bath (Royal United Hospital)",
+    "name": "Bus X76: Bath → Marlborough",
+    "network": "Swindon's Bus Company",
+    "opening_hours": "Mo-Fr 13:05-14:50; Sa-Su,PH off",
+    "operator": "Swindon's Bus Company",
+    "public_transport:version": "2",
+    "ref": "X76",
+    "route": "bus",
+    "to": "Marlborough (Ladbrokes)",
+    "type": "route",
+    "via": "Combe Park;Lower Weston;Bath City Centre;Walcot;Grosvenor;Bathford;Atworth;Shaw;Melksham;Melksham Forest;Bromham;Derry Hill;Calne;Quemerford;Cherhill;Beckhampton;West Kennett;Fyfield;Barton Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 18892969,
+  "bounds": {
+    "minlat": 51.3856761,
+    "minlon": -2.7106145,
+    "maxlat": 51.4596979,
+    "maxlon": -2.5819155
+  },
+  "tags": {
+    "colour": "#07589b",
+    "from": "Bristol Airport (Public Transport Interchange)",
+    "name": "Bus A1: Bristol Airport → Bristol City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "A1",
+    "route": "bus",
+    "to": "Bristol (Bus Station)",
+    "type": "route",
+    "via": "Bedminster Down;Bedminster;Temple Meads"
+  }
+},
+{
+  "type": "relation",
+  "id": 18990852,
+  "bounds": {
+    "minlat": 51.4553711,
+    "minlon": -2.5964032,
+    "maxlat": 51.5003770,
+    "maxlon": -2.4712598
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Emersons Green (Sainsbury's)",
+    "name": "Bus 48x: Emersons Green → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "48x",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Blackhorse;Downend;Fishponds;Eastville;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 18990853,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.5003770,
+    "maxlon": -2.4715695
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 48x: City Centre → Emersons Green",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "48x",
+    "route": "bus",
+    "to": "Emersons Green (Sainsbury's)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Eastville;Fishponds;Downend;Blackhorse"
+  }
+},
+{
+  "type": "relation",
+  "id": 18990854,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.4894916,
+    "maxlon": -2.5003487
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 48: City Centre → Downend",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "48",
+    "route": "bus",
+    "to": "Downend (The Horseshoe)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Easton;Eastville;Fishponds"
+  }
+},
+{
+  "type": "relation",
+  "id": 18994448,
+  "bounds": {
+    "minlat": 51.4553422,
+    "minlon": -2.5964032,
+    "maxlat": 51.4898135,
+    "maxlon": -2.5091696
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Fishponds (Straits Parade)",
+    "name": "Bus 47: Oldbury Court → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "47",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Fishponds;Eastville;Easton;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 18994449,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.4818736,
+    "maxlon": -2.5257977
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 47: City Centre → Oldbury Court",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "47",
+    "route": "bus",
+    "to": "Fishponds (Straits Parade)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Easton;Eastville;Fishponds"
+  }
+},
+{
+  "type": "relation",
+  "id": 18994616,
+  "bounds": {
+    "minlat": 51.4553422,
+    "minlon": -2.5964032,
+    "maxlat": 51.5006393,
+    "maxlon": -2.5280176
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "UWE Frenchay Campus",
+    "name": "Bus 46: UWE Frenchay Campus → Fishponds → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "46",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Stoke Park;Stapleton;Fishponds;Eastville;Easton;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 18994617,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.5003352,
+    "maxlon": -2.5280176
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 46: City Centre → Fishponds → UWE Frenchay Campus",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "46",
+    "route": "bus",
+    "to": "UWE Frenchay Campus",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Easton;Eastville;Fishponds;Stapleton;Stoke Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 19009110,
+  "bounds": {
+    "minlat": 51.6059277,
+    "minlon": -2.2203664,
+    "maxlat": 51.6100638,
+    "maxlon": -2.2152779
+  },
+  "tags": {
+    "bicycle": "no",
+    "from": "Welcome Building",
+    "interval": "00:30:00",
+    "name": "Westonbirt Arboretum Shuttle Bus",
+    "note": "Shuttle bus only in operation during peak season. Timetable is variable depending on demand and volunteer availability.",
+    "opening_hours": "\"7 days a week during peak season, subject to volunteer availability. 10:30-16:00\"",
+    "operator": "Forestry England",
+    "operator:wikidata": "Q16981179",
+    "roundtrip": "yes",
+    "route": "bus",
+    "type": "route",
+    "via": "Pool Gate;Duke's Cut Gate;Spring Gate;Restaurant"
+  }
+},
+{
+  "type": "relation",
+  "id": 19012448,
+  "bounds": {
+    "minlat": 51.4800677,
+    "minlon": -2.4769833,
+    "maxlat": 51.5590992,
+    "maxlon": -2.4019162
+  },
+  "tags": {
+    "from": "Yate (Cranleigh Court Road Shops)",
+    "name": "Bus 525: Yate → Emersons Green",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "Intricate relation - do not auto-sort",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "525",
+    "route": "bus",
+    "to": "Emersons Green (Sainsbury's)",
+    "type": "route",
+    "via": "Yate Shopping Centre;Rodford Way;Westerleigh;Pucklechurch"
+  }
+},
+{
+  "type": "relation",
+  "id": 19012449,
+  "bounds": {
+    "minlat": 51.4553422,
+    "minlon": -2.5964032,
+    "maxlat": 51.4833716,
+    "maxlon": -2.4959083
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Staple Hill (Hill House Road)",
+    "name": "Bus 49: Staple Hill → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Fishponds;Eastville;Easton;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 19012450,
+  "bounds": {
+    "minlat": 51.4553711,
+    "minlon": -2.5964032,
+    "maxlat": 51.5023709,
+    "maxlon": -2.4674649
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Lyde Green (Science Park)",
+    "name": "Bus 49x: Lyde Green → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "49x",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Emersons Green;Blackhorse;Mangotsfield;Staple Hill;Fishponds;Eastville;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 19012451,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.4833716,
+    "maxlon": -2.4959083
+  },
+  "tags": {
+    "colour": "#00b3e6",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 49: City Centre → Staple Hill",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Staple Hill (Hill House Road)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Easton;Eastville;Fishponds"
+  }
+},
+{
+  "type": "relation",
+  "id": 19012452,
+  "bounds": {
+    "minlat": 51.4800677,
+    "minlon": -2.4769833,
+    "maxlat": 51.5421292,
+    "maxlon": -2.4022842
+  },
+  "tags": {
+    "from": "Emersons Green (Sainsbury's)",
+    "name": "Bus 525: Emersons Green → Yate",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "Intricate relation - do not auto-sort",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "525",
+    "route": "bus",
+    "to": "Yate (Cranleigh Court Road Shops)",
+    "type": "route",
+    "via": "Pucklechurch;Westerleigh;Rodford Way;Yate Shopping Centre"
+  }
+},
+{
+  "type": "relation",
+  "id": 19058399,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6255645,
+    "maxlat": 51.4889322,
+    "maxlon": -2.5846558
+  },
+  "tags": {
+    "colour": "#0075bf",
+    "from": "Horfield (Muller Road Top)",
+    "name": "Bus 77: Horfield → City Centre → Stoke Bishop",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "77",
+    "roundtrip": "no",
+    "route": "bus",
+    "to": "Stoke Bishop (Transport Hub)",
+    "type": "route",
+    "via": "Bishopston;Montpelier;Broadmead;Bristol City Centre;Tyndall's Park;Clifton Village;Clifton;Westbury Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 19063201,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6255645,
+    "maxlat": 51.4894393,
+    "maxlon": -2.5822806
+  },
+  "tags": {
+    "colour": "#0075bf",
+    "from": "Stoke Bishop (Transport Hub)",
+    "name": "Bus 77: Stoke Bishop → City Centre → Horfield",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "77",
+    "roundtrip": "no",
+    "route": "bus",
+    "to": "Horfield (Muller Road Top)",
+    "type": "route",
+    "via": "Westbury Park;Clifton;Clifton Village;Tyndall's Park;Bristol City Centre;Broadmead;Montpelier;Bishopston"
+  }
+},
+{
+  "type": "relation",
+  "id": 19063230,
+  "bounds": {
+    "minlat": 51.3455957,
+    "minlon": -2.9759129,
+    "maxlat": 51.5008211,
+    "maxlon": -2.5926917
+  },
+  "tags": {
+    "from": "Bristol",
+    "name": "X14: Bristol to Weston-super-Mare",
+    "operator": "First Bus",
+    "ref": "X14",
+    "route": "bus",
+    "to": "Weston-super-Mare",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19063403,
+  "bounds": {
+    "minlat": 51.4476080,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.5413890
+  },
+  "tags": {
+    "colour": "#312783",
+    "from": "St Anne's (Chapel Way)",
+    "name": "Bus 5: St Anne's → City Centre → Stoke Bishop",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "5",
+    "route": "bus",
+    "to": "Stoke Bishop (Transport Hub)",
+    "type": "route",
+    "via": "Redfield;Barton Hill;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Clifton Village;Clifton;Westbury Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 19063492,
+  "bounds": {
+    "minlat": 51.4510833,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.5468011
+  },
+  "tags": {
+    "colour": "#312783",
+    "from": "Stoke Bishop (Transport Hub)",
+    "name": "Bus 5: Stoke Bishop → City Centre → St Anne's",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "5",
+    "route": "bus",
+    "to": "St Anne's (Chapel Way)",
+    "type": "route",
+    "via": "Westbury Park;Clifton;Clifton Village;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Lawrence Hill;Barton Hill;Redfield"
+  }
+},
+{
+  "type": "relation",
+  "id": 19093088,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6818267,
+    "maxlat": 51.5292602,
+    "maxlon": -2.5911461
+  },
+  "tags": {
+    "colour": "#5b2e91",
+    "from": "Bristol City Centre (Broadmead, Union Street)",
+    "name": "Bus 4: City Centre → Shirehampton → Cribbs Causeway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "4",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Tyndall's Park;Clifton;Sneyd Park;Stoke Bishop;Sea Mills;Shirehampton;Lawrence Weston;Henbury"
+  }
+},
+{
+  "type": "relation",
+  "id": 19104042,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6818267,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5906111
+  },
+  "tags": {
+    "colour": "#5b2e91",
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus 3: Cribbs Causeway → Shirehampton → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "3",
+    "route": "bus",
+    "to": "Bristol City Centre (Broadmead, Union Street)",
+    "type": "route",
+    "via": "Brentry;Henbury;Lawrence Weston;Shirehampton;Sea Mills;Coombe Dingle;Stoke Bishop;Westbury Park;Clifton;Tyndall's Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 19252207,
+  "bounds": {
+    "minlat": 51.3703570,
+    "minlon": -2.4112166,
+    "maxlat": 51.3821596,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "navy",
+    "from": "Bath Bus Station",
+    "name": "5: City Centre – Whiteway",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "5",
+    "route": "bus",
+    "to": "Whiteway",
+    "type": "route",
+    "via": "Twerton",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19252208,
+  "bounds": {
+    "minlat": 51.3723096,
+    "minlon": -2.4050896,
+    "maxlat": 51.3821596,
+    "maxlon": -2.3585610
+  },
+  "tags": {
+    "colour": "navy",
+    "from": "Whiteway",
+    "name": "5: Whiteway – City Centre",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "5",
+    "route": "bus",
+    "to": "Bath Bus Station",
+    "type": "route",
+    "via": "Twerton",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19257215,
+  "bounds": {
+    "minlat": 51.3565047,
+    "minlon": -2.3941020,
+    "maxlat": 51.3782965,
+    "maxlon": -2.3177070
+  },
+  "tags": {
+    "colour": "purple",
+    "from": "University of Bath",
+    "name": "22: University of Bath – Southdown",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "22",
+    "route": "bus",
+    "to": "Southdown",
+    "type": "route",
+    "via": "Odd Down",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19257216,
+  "bounds": {
+    "minlat": 51.3565047,
+    "minlon": -2.3961402,
+    "maxlat": 51.3788962,
+    "maxlon": -2.3177070
+  },
+  "tags": {
+    "colour": "purple",
+    "from": "Southdown",
+    "name": "22: Southdown – University of Bath",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "22",
+    "route": "bus",
+    "to": "University of Bath",
+    "type": "route",
+    "via": "Odd Down",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19257288,
+  "bounds": {
+    "minlat": 51.3811670,
+    "minlon": -2.4062600,
+    "maxlat": 51.3904610,
+    "maxlon": -2.3624709
+  },
+  "tags": {
+    "colour": "cyan",
+    "from": "Bath City Centre",
+    "name": "21: Bath City Centre - Newbridge Park & Ride",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "21",
+    "route": "bus",
+    "to": "Newbridge Park & Ride",
+    "type": "route",
+    "via": "Upper Bristol Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19258481,
+  "bounds": {
+    "minlat": 51.3825127,
+    "minlon": -2.3620883,
+    "maxlat": 51.3995906,
+    "maxlon": -2.3500399
+  },
+  "tags": {
+    "colour": "lime",
+    "from": "Whitewells Road",
+    "name": "6: Fairfield Park – Bath City Centre",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "6",
+    "route": "bus",
+    "to": "Grand Parade",
+    "type": "route",
+    "via": "Claremont Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19258482,
+  "bounds": {
+    "minlat": 51.3815107,
+    "minlon": -2.3620883,
+    "maxlat": 51.3997171,
+    "maxlon": -2.3525271
+  },
+  "tags": {
+    "colour": "lime",
+    "from": "Grand Parade",
+    "name": "6: Bath City Centre – Fairfield Park",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "6",
+    "route": "bus",
+    "to": "Whitewells Road",
+    "type": "route",
+    "via": "Claremont Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19258506,
+  "bounds": {
+    "minlat": 51.3825127,
+    "minlon": -2.3620883,
+    "maxlat": 51.3974012,
+    "maxlon": -2.3451288
+  },
+  "tags": {
+    "colour": "green",
+    "from": "Larkhall Square",
+    "name": "7: Larkhall – Bath City Centre",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "7",
+    "route": "bus",
+    "to": "Grand Parade",
+    "type": "route",
+    "via": "Claremont Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19258507,
+  "bounds": {
+    "minlat": 51.3815107,
+    "minlon": -2.3620883,
+    "maxlat": 51.4019913,
+    "maxlon": -2.3437857
+  },
+  "tags": {
+    "colour": "green",
+    "from": "Grand Parade",
+    "name": "7: Bath City Centre – Larkhall",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "7",
+    "route": "bus",
+    "to": "Larkhall Square",
+    "type": "route",
+    "via": "Claremont Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19258529,
+  "bounds": {
+    "minlat": 51.3778459,
+    "minlon": -2.3620883,
+    "maxlat": 51.3974012,
+    "maxlon": -2.3451288
+  },
+  "tags": {
+    "colour": "lime",
+    "from": "Larkhall Square",
+    "name": "6a: Larkhall – Fairfield Park – Bath City Centre",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "6a",
+    "route": "bus",
+    "to": "Bath City Centre",
+    "type": "route",
+    "via": "Claremont Road;Whitewells Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19258530,
+  "bounds": {
+    "minlat": 51.3779126,
+    "minlon": -2.3620883,
+    "maxlat": 51.4019913,
+    "maxlon": -2.3437857
+  },
+  "tags": {
+    "colour": "lime",
+    "from": "Grand Parade",
+    "name": "6a: Bath City Centre – Fairfield Park – Larkhall",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "6a",
+    "route": "bus",
+    "to": "Larkhall Square",
+    "type": "route",
+    "via": "Claremont Road;Whitewells Road",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19260143,
+  "bounds": {
+    "minlat": 51.3748271,
+    "minlon": -2.4384236,
+    "maxlat": 51.3885584,
+    "maxlon": -2.3587578
+  },
+  "tags": {
+    "colour": "purple",
+    "from": "Dorchester Street",
+    "name": "U5: Bath City Centre – Bath Spa University",
+    "network": "Bristol, Bath & the West",
+    "operator": "First Bristol, Bath & the West",
+    "public_transport:version": "2",
+    "ref": "U5",
+    "route": "bus",
+    "to": "Bath Spa University",
+    "type": "route",
+    "via": "Twerton Bridge",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19271800,
+  "bounds": {
+    "minlat": 51.3776870,
+    "minlon": -2.5971697,
+    "maxlat": 51.4596979,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "#00a8ad",
+    "from": "Bath (Bus Station)",
+    "name": "Bus X39: Bath → Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "X39",
+    "route": "bus",
+    "to": "Bristol (Bus Station)",
+    "type": "route",
+    "via": "Kingsmead;Lower Weston;Newbridge;Saltford;Brislington;Temple Meads;Redcliffe",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 19272026,
+  "bounds": {
+    "minlat": 51.4102642,
+    "minlon": -2.6229117,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5401644
+  },
+  "tags": {
+    "colour": "#fbb033",
+    "from": "Stockwood (The Coots)",
+    "name": "Bus 2: Stockwood → City Centre → Cribbs Causeway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "2",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Knowle;Totterdown;Temple Meads;Redcliffe;Broadmead;Bristol City Centre;Tyndall's Park;Clifton;Westbury Park;Henleaze;Southmead;Brentry"
+  }
+},
+{
+  "type": "relation",
+  "id": 19283657,
+  "bounds": {
+    "minlat": 51.4102642,
+    "minlon": -2.6168203,
+    "maxlat": 51.5155302,
+    "maxlon": -2.5401644
+  },
+  "tags": {
+    "colour": "#fbb033",
+    "from": "Brentry (Charlton Road)",
+    "name": "Bus 2a: Brentry → City Centre → Stockwood",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "2a",
+    "route": "bus",
+    "to": "Stockwood (The Coots)",
+    "type": "route",
+    "via": "Southmead;Henleaze;Westbury Park;Clifton;Tyndall's Park;Bristol City Centre;Broadmead;Redcliffe;Temple Meads;Totterdown;Knowle"
+  }
+},
+{
+  "type": "relation",
+  "id": 19283694,
+  "bounds": {
+    "minlat": 51.4102642,
+    "minlon": -2.6170179,
+    "maxlat": 51.5166580,
+    "maxlon": -2.5401644
+  },
+  "tags": {
+    "colour": "#fbb033",
+    "from": "Stockwood (The Coots)",
+    "name": "Bus 2a: Stockwood → City Centre → Brentry",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "2a",
+    "route": "bus",
+    "to": "Brentry (Charlton Road)",
+    "type": "route",
+    "via": "Knowle;Totterdown;Temple Meads;Redcliffe;Broadmead;Bristol City Centre;Tyndall's Park;Clifton;Westbury Park;Henleaze;Southmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 19287727,
+  "bounds": {
+    "minlat": 51.4367613,
+    "minlon": -2.6311048,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5318039
+  },
+  "tags": {
+    "colour": "#fbb033",
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus 1: Cribbs Causeway → City Centre → Broomhill",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "1",
+    "route": "bus",
+    "to": "Broomhill (Whitmore Avenue)",
+    "type": "route",
+    "via": "Henbury;Brentry;Westbury on Trym;Westbury Park;Clifton;Tyndall's Park;Bristol City Centre;Broadmead;Cabot Circus;Redcliffe;Temple Meads;Brislington"
+  }
+},
+{
+  "type": "relation",
+  "id": 19324492,
+  "bounds": {
+    "minlat": 51.4485814,
+    "minlon": -2.6153829,
+    "maxlat": 51.5440023,
+    "maxlon": -2.5305051
+  },
+  "tags": {
+    "from": "Bristol Parkway (Stn, B)",
+    "name": "Bus 71: Bristol Parkway → Aztec West → City Centre → Temple Meads",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "71",
+    "route": "bus",
+    "to": "Temple Meads (Stn, T6)",
+    "type": "route",
+    "via": "Bradley Stoke;Aztec West;Patchway;Filton;Horfield;Bishopston;Redland;Clifton;Tyndall's Park;Bristol City Centre;Broadmead;Redcliffe"
+  }
+},
+{
+  "type": "relation",
+  "id": 19324493,
+  "bounds": {
+    "minlat": 51.4484140,
+    "minlon": -2.6163516,
+    "maxlat": 51.5440023,
+    "maxlon": -2.5299009
+  },
+  "tags": {
+    "from": "Temple Meads (Stn, T6)",
+    "name": "Bus 71: Temple Meads → City Centre → Aztec West → Bristol Parkway",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "Intricate relation - do not auto-sort",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "71",
+    "route": "bus",
+    "to": "Bristol Parkway (Stn, B)",
+    "type": "route",
+    "via": "Redcliffe;Broadmead;Bristol City Centre;Tyndall's Park;Clifton;Redland;Bishopston;Horfield;Filton;Patchway;Aztec West;Bradley Stoke"
+  }
+},
+{
+  "type": "relation",
+  "id": 19351340,
+  "bounds": {
+    "minlat": 51.3776892,
+    "minlon": -2.3598596,
+    "maxlat": 51.5593600,
+    "maxlon": -0.1454761
+  },
+  "tags": {
+    "bus": "coach",
+    "from": "London Victoria Coach Station",
+    "name": "National Express 403: London Victoria Coach Station => Bath (via Reading)",
+    "network": "National Express",
+    "network:wikidata": "Q60188",
+    "operator": "National Express",
+    "public_transport:version": "2",
+    "ref": "403",
+    "route": "bus",
+    "to": "Bath Bus Station",
+    "type": "route",
+    "via": "Reading;Chippenham;Corsham;Rudloe;Box"
+  }
+},
+{
+  "type": "relation",
+  "id": 19410456,
+  "bounds": {
+    "minlat": 51.4035988,
+    "minlon": -2.6295925,
+    "maxlat": 51.4538206,
+    "maxlon": -2.5386682
+  },
+  "tags": {
+    "colour": "#ee1d23",
+    "from": "Highridge (Kings Head Lane)",
+    "name": "Bus 36: Highridge → St Anne's",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "36",
+    "route": "bus",
+    "to": "St Anne's (Wootton Crescent)",
+    "type": "route",
+    "via": "Bishopsworth;Withywood;Hartcliffe;Hengrove Park;Imperial Park;Knowle West;Knowle;Brislington"
+  }
+},
+{
+  "type": "relation",
+  "id": 19411952,
+  "bounds": {
+    "minlat": 51.4006760,
+    "minlon": -2.5997598,
+    "maxlat": 51.4874512,
+    "maxlon": -2.5054959
+  },
+  "tags": {
+    "colour": "#f7941e",
+    "from": "Fishponds (Cross Hands)",
+    "name": "Bus 16: Fishponds → Kingswood → City Centre → Whitchurch",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "16",
+    "route": "bus",
+    "to": "Whitchurch (Belland Drive)",
+    "type": "route",
+    "via": "Hillfields;Kingswood;St George;Barton Hill;The Dings;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Redcliffe;Temple Meads;Totterdown;Windmill Hill;Knowle;Knowle West;Hengrove Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 19411953,
+  "bounds": {
+    "minlat": 51.4006760,
+    "minlon": -2.5999793,
+    "maxlat": 51.4817669,
+    "maxlon": -2.5054959
+  },
+  "tags": {
+    "colour": "#f7941e",
+    "from": "Whitchurch (Belland Drive)",
+    "name": "Bus 16: Whitchurch → City Centre → Kingswood → Fishponds",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "16",
+    "route": "bus",
+    "to": "Fishponds (Cross Hands)",
+    "type": "route",
+    "via": "Hengrove Park;Knowle West;Knowle;Windmill Hill;Totterdown;Temple Meads;Redcliffe;Bristol City Centre;Broadmead;Cabot Circus;Old Market;The Dings;Barton Hill;St George;Kingswood;Hillfields"
+  }
+},
+{
+  "type": "relation",
+  "id": 19482501,
+  "bounds": {
+    "minlat": 51.5257980,
+    "minlon": -2.4103492,
+    "maxlat": 51.7131841,
+    "maxlon": -1.9836102
+  },
+  "tags": {
+    "access": "students",
+    "colour": "#6C7476",
+    "from": "Yate (Shopping Centre)",
+    "name": "Bus C62: Yate → Cirencester College",
+    "network": "Swindon's Bus Company",
+    "opening_hours": "Mo-Fr 07:09-08:45; Sa-Su off; PH off",
+    "operator": "Swindon's Bus Company",
+    "public_transport:version": "2",
+    "ref": "C62",
+    "route": "bus",
+    "to": "Cirencester College",
+    "type": "route",
+    "via": "Chipping Sodbury;Old Sodbury;Acton Turville;Luckington;Sherston;Easton Grey;Malmesbury;Lea;Milbourne;Crudwell;Kemble"
+  }
+},
+{
+  "type": "relation",
+  "id": 19482503,
+  "bounds": {
+    "minlat": 51.5257980,
+    "minlon": -2.4100782,
+    "maxlat": 51.7131855,
+    "maxlon": -1.9827610
+  },
+  "tags": {
+    "access": "students",
+    "colour": "#6C7476",
+    "from": "Cirencester College",
+    "name": "Bus C62: Cirencester College → Yate",
+    "network": "Swindon's Bus Company",
+    "opening_hours": "Mo-Fr 16:10-17:37; Sa-Su off; PH off",
+    "operator": "Swindon's Bus Company",
+    "public_transport:version": "2",
+    "ref": "C62",
+    "route": "bus",
+    "to": "Yate (Shopping Centre)",
+    "type": "route",
+    "via": "Kemble;Crudwell;Milbourne;Lea;Malmesbury;Easton Grey;Sherston;Luckington;Acton Turville;Old Sodbury;Chipping Sodbury"
+  }
+},
+{
+  "type": "relation",
+  "id": 19613114,
+  "bounds": {
+    "minlat": 51.4182568,
+    "minlon": -2.6000879,
+    "maxlat": 51.5486372,
+    "maxlon": -2.5435663
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "Bradley Stoke (Great Park Road)",
+    "name": "Bus 74: Bradley Stoke → City Centre → Hengrove",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 05:15-00:23; Sa 06:00-00:20; Su,PH 07:07-23:29",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "74",
+    "route": "bus",
+    "to": "Hengrove Depot",
+    "type": "route",
+    "via": "Bradley Stoke Centre;Little Stoke;Stoke Gifford;Bristol Parkway;Filton;Filton Avenue;Horfield;Bishopston;Montpelier;Broadmead;City Centre;Redcliffe;Bedminster;Knowle West;Knowle"
+  }
+},
+{
+  "type": "relation",
+  "id": 19629318,
+  "bounds": {
+    "minlat": 51.5935604,
+    "minlon": -2.4205971,
+    "maxlat": 51.7167516,
+    "maxlon": -1.9623697
+  },
+  "tags": {
+    "colour": "#6C7476",
+    "from": "Cirencester (The Forum)",
+    "name": "Bus C60: Cirencester → Dursley → Wotton-under-Edge → Wickwar",
+    "opening_hours": "Mo-Fr 12:30-17:45; Sa-Su off; PH off",
+    "operator": "Pulhams Coaches",
+    "public_transport:version": "2",
+    "ref": "C60",
+    "route": "bus",
+    "to": "Wickwar (High Street)",
+    "type": "route",
+    "via": "Kemble;Culkerton;Tetbury;Beverston;Woodmancote;Dursley;Stinchcombe;North Nibley;Wotton-under-Edge;Kingswood;Charfield"
+  }
+},
+{
+  "type": "relation",
+  "id": 19629319,
+  "bounds": {
+    "minlat": 51.5935604,
+    "minlon": -2.4205971,
+    "maxlat": 51.7172025,
+    "maxlon": -1.9623697
+  },
+  "tags": {
+    "colour": "#6C7476",
+    "from": "Wickwar (High Street)",
+    "name": "Bus C60: Wickwar → Wotton-under-Edge → Dursley → Cirencester",
+    "opening_hours": "Mo-Fr 07:05-12:30; Sa-Su off; PH off",
+    "operator": "Pulhams Coaches",
+    "public_transport:version": "2",
+    "ref": "C60",
+    "route": "bus",
+    "to": "Cirencester (The Forum)",
+    "type": "route",
+    "via": "Charfield;Kingswood;Wotton-under-Edge;North Nibley;Stinchcombe;Dursley;Woodmancote;Beverston;Tetbury;Culkerton;Kemble"
+  }
+},
+{
+  "type": "relation",
+  "id": 19638181,
+  "bounds": {
+    "minlat": 51.6949382,
+    "minlon": -2.2408804,
+    "maxlat": 51.7469640,
+    "maxlon": -1.9829860
+  },
+  "tags": {
+    "colour": "#6C7476",
+    "from": "Cirencester College",
+    "name": "Bus C63: Cirencester College → Nailsworth → Stroud",
+    "opening_hours": "Mo-Fr 16:10-17:10; Sa-Su off; PH off",
+    "operator": "Pulhams Coaches",
+    "public_transport:version": "2",
+    "ref": "C63",
+    "route": "bus",
+    "to": "Stroud (Merrywalks)",
+    "type": "route",
+    "via": "Minchinhampton;Box;Nailsworth;South Woodchester;North Woodchester;Rodborough;Dudbridge;Cainscross"
+  }
+},
+{
+  "type": "relation",
+  "id": 19638182,
+  "bounds": {
+    "minlat": 51.6949382,
+    "minlon": -2.2404082,
+    "maxlat": 51.7466802,
+    "maxlon": -1.9838011
+  },
+  "tags": {
+    "colour": "#6C7476",
+    "from": "Cirencester College",
+    "name": "Bus C63: Stroud → Nailsworth → Cirencester College",
+    "opening_hours": "Mo-Fr 07:50-08:45; Sa-Su off; PH off",
+    "operator": "Pulhams Coaches",
+    "public_transport:version": "2",
+    "ref": "C63",
+    "route": "bus",
+    "to": "Stroud (Merrywalks)",
+    "type": "route",
+    "via": "Cainscross;Dudbridge;Rodborough;North Woodchester;South Woodchester;Nailsworth;Box;Minchinhampton"
+  }
+},
+{
+  "type": "relation",
+  "id": 19640631,
+  "bounds": {
+    "minlat": 51.3907357,
+    "minlon": -2.8694824,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5710319
+  },
+  "tags": {
+    "from": "Southmead Hospital",
+    "name": "Bus X10: Southmead Hospital → Yatton Station",
+    "operator": "The Big Lemon",
+    "public_transport:version": "2",
+    "ref": "X10",
+    "route": "bus",
+    "to": "Yatton Station",
+    "type": "route",
+    "via": "Cribbs Causeway;Portishead;Clevedon"
+  }
+},
+{
+  "type": "relation",
+  "id": 19643977,
+  "bounds": {
+    "minlat": 51.4289265,
+    "minlon": -2.6286528,
+    "maxlat": 51.4969525,
+    "maxlon": -2.5565196
+  },
+  "tags": {
+    "colour": "#a6ce39",
+    "from": "Ashton Vale (Langley Crescent)",
+    "name": "Bus 24: Ashton Vale → City Centre → Southmead Hospital",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 05:20-00:30; Sa 05:35-00:30; Su,PH 08:00-00:01",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "24",
+    "route": "bus",
+    "to": "Southmead Hospital",
+    "type": "route",
+    "via": "Ashton Gate;Southville;Bedminster;Redcliffe;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Easton;Eastville;Lockleaze;Horfield"
+  }
+},
+{
+  "type": "relation",
+  "id": 19838556,
+  "bounds": {
+    "minlat": 51.6369597,
+    "minlon": -2.2256687,
+    "maxlat": 51.7470031,
+    "maxlon": -1.9836102
+  },
+  "tags": {
+    "access": "students",
+    "colour": "#6C7476",
+    "from": "Stroud Town Centre",
+    "name": "Bus C69: Stroud → Tetbury → Cirencester College",
+    "opening_hours": "Mo-Fr 07:30-08:45; Sa-Su off; PH off",
+    "operator": "Pulhams Coaches",
+    "public_transport:version": "2",
+    "ref": "C69",
+    "route": "bus",
+    "to": "Cirencester College",
+    "type": "route",
+    "via": "Rodborough;Minchinampton;Avening;Tetbury Upton;Tetbury;Culkerton;Kemble"
+  }
+},
+{
+  "type": "relation",
+  "id": 19838557,
+  "bounds": {
+    "minlat": 51.6369597,
+    "minlon": -2.2256687,
+    "maxlat": 51.7467514,
+    "maxlon": -1.9827610
+  },
+  "tags": {
+    "access": "students",
+    "colour": "#6C7476",
+    "from": "Cirencester College",
+    "name": "Bus C69: Cirencester College → Tetbury → Stroud",
+    "opening_hours": "Mo-Fr 16:10-17:22; Sa-Su off; PH off",
+    "operator": "Pulhams Coaches",
+    "public_transport:version": "2",
+    "ref": "C69",
+    "route": "bus",
+    "to": "Stroud Town Centre",
+    "type": "route",
+    "via": "Kemble;Culkerton;Tetbury;Tetbury Upton;Avening;Minchinampton;Rodborough"
+  }
+},
+{
+  "type": "relation",
+  "id": 19869349,
+  "bounds": {
+    "minlat": 51.6385711,
+    "minlon": -2.3498183,
+    "maxlat": 51.7469099,
+    "maxlon": -2.2114349
+  },
+  "tags": {
+    "name": "40: Stroud - Wotton-under-Edge",
+    "operator": "Cotswold Green",
+    "public_transport:version": "2",
+    "ref": "40",
+    "roundtrip": "no",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19884956,
+  "bounds": {
+    "minlat": 51.6078099,
+    "minlon": -2.5304035,
+    "maxlat": 51.6967909,
+    "maxlon": -2.3497156
+  },
+  "tags": {
+    "colour": "#000e31",
+    "from": "Thornbury (Rock Street)",
+    "name": "Bus 60: Thornbury → Dursley",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "60",
+    "route": "bus",
+    "to": "Dursley (May Lane Bus Station)",
+    "type": "route",
+    "via": "Falfield;Charfield;Kingswood;Wotton-under-Edge;North Nibley;Cam"
+  }
+},
+{
+  "type": "relation",
+  "id": 19884957,
+  "bounds": {
+    "minlat": 51.6047597,
+    "minlon": -2.5304035,
+    "maxlat": 51.6967909,
+    "maxlon": -2.3497156
+  },
+  "tags": {
+    "colour": "#000e31",
+    "from": "Dursley (May Lane Bus Station)",
+    "name": "Bus 60: Dursley → Thornbury",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "60",
+    "route": "bus",
+    "to": "Thornbury (Rock Street)",
+    "type": "route",
+    "via": "Cam;North Nibley;Wotton-under-Edge;Kingswood;Charfield;Falfield"
+  }
+},
+{
+  "type": "relation",
+  "id": 19886278,
+  "bounds": {
+    "minlat": 51.3776892,
+    "minlon": -2.4356770,
+    "maxlat": 51.5407527,
+    "maxlon": -2.3411742
+  },
+  "tags": {
+    "description": "Bus 620/69 often forms a continuous service from Bath to Stroud and back again, but changes numbers at The Cross Hands in Old Sodbury. Passengers can purchase a through-ticket and remain seated. See timetable for details",
+    "name": "620: Old Sodbury - Bath",
+    "operator": "Stagecoach",
+    "public_transport:version": "2",
+    "ref": "620",
+    "roundtrip": "no",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19886279,
+  "bounds": {
+    "minlat": 51.5287344,
+    "minlon": -2.3438368,
+    "maxlat": 51.7469099,
+    "maxlon": -2.1511558
+  },
+  "tags": {
+    "description": "Bus 620/69 often forms a continuous service from Bath to Stroud and back again, but changes numbers at The Cross Hands in Old Sodbury. Passengers can purchase a through-ticket and remain seated. See timetable for details",
+    "name": "69: Stroud - Old Sodbury",
+    "operator": "Stagecoach",
+    "public_transport:version": "2",
+    "ref": "69",
+    "roundtrip": "no",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19886280,
+  "bounds": {
+    "minlat": 51.5280161,
+    "minlon": -2.3438368,
+    "maxlat": 51.7469099,
+    "maxlon": -2.1511558
+  },
+  "tags": {
+    "description": "Bus 620/69 often forms a continuous service from Bath to Stroud and back again, but changes numbers at The Cross Hands in Old Sodbury. Passengers can purchase a through-ticket and remain seated. See timetable for details",
+    "name": "69: Old Sodbury - Stroud",
+    "operator": "Stagecoach",
+    "public_transport:version": "2",
+    "ref": "69",
+    "roundtrip": "no",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19886281,
+  "bounds": {
+    "minlat": 51.3779126,
+    "minlon": -2.4356770,
+    "maxlat": 51.5409093,
+    "maxlon": -2.3422675
+  },
+  "tags": {
+    "description": "Bus 620/69 often forms a continuous service from Bath to Stroud and back again, but changes numbers at The Cross Hands in Old Sodbury. Passengers can purchase a through-ticket and remain seated. See timetable for details",
+    "name": "620: Bath - Old Sodbury",
+    "operator": "Stagecoach",
+    "public_transport:version": "2",
+    "ref": "620",
+    "roundtrip": "no",
+    "route": "bus",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19956351,
+  "bounds": {
+    "minlat": 51.4035694,
+    "minlon": -2.6290309,
+    "maxlat": 51.5377932,
+    "maxlon": -2.5702892
+  },
+  "tags": {
+    "colour": "#007ec5",
+    "from": "Hengrove (Depot)",
+    "name": "Bus 75: Hengrove → City Centre → Cribbs Causeway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "24/7",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "75",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Hengrove Park;Hartcliffe;Withywood;Bishopsworth;Bedminster Down;Bedminster;Redcliffe;Bristol City Centre;Broadmead;Montpelier;Bishopston;Horfield;Filton;Charlton Hayes;Patchway"
+  }
+},
+{
+  "type": "relation",
+  "id": 19956486,
+  "bounds": {
+    "minlat": 51.4064372,
+    "minlon": -2.6234820,
+    "maxlat": 51.5108504,
+    "maxlon": -2.5809157
+  },
+  "tags": {
+    "colour": "#007ec5",
+    "from": "Hengrove (Depot)",
+    "name": "Bus 76: Hengrove → City Centre → Henbury",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 04:47-21:35; Sa 09:26-20:08; Su,PH 08:05-19:50",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "76",
+    "route": "bus",
+    "to": "Henbury (Crow Lane Lay-by)",
+    "type": "route",
+    "via": "Hengrove Park;Hartcliffe;Bishopsworth;Headley Park;Bedminster;Redcliffe;Bristol City Centre;Broadmead;Montpelier;Bishopston;Horfield;Southmead Hospital;Southmead;Brentry"
+  }
+},
+{
+  "type": "relation",
+  "id": 19956693,
+  "bounds": {
+    "minlat": 51.4550851,
+    "minlon": -2.5967642,
+    "maxlat": 51.5417724,
+    "maxlon": -2.4095393
+  },
+  "tags": {
+    "colour": "#ffdd00",
+    "from": "Bristol City Centre",
+    "name": "Bus Y1: Bristol → Yate",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 05:25-00:39; Sa 06:00-00:41; Su 07:00-00:35; PH 07:00-00:35",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "Y1",
+    "route": "bus",
+    "to": "Yate (Shire Way)",
+    "type": "route",
+    "via": "Broadmead;Hambrook;Winterbourne;Frampton Cotterell;Yate Park & Ride;Yate Shopping Centre"
+  }
+},
+{
+  "type": "relation",
+  "id": 19956694,
+  "bounds": {
+    "minlat": 51.4553711,
+    "minlon": -2.5964032,
+    "maxlat": 51.5417724,
+    "maxlon": -2.4095393
+  },
+  "tags": {
+    "colour": "#ffdd00",
+    "from": "Yate (Shire Way)",
+    "name": "Bus Y1: Yate → Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 04:45-23:13; Sa 05:26-23:12; Su 07:34-23:34; PH 07:34-23:34",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "Y1",
+    "route": "bus",
+    "to": "Bristol City Centre",
+    "type": "route",
+    "via": "Yate Shopping Centre;Yate Park & Ride;Frampton Cotterell;Winterbourne;Hambrook;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 19956914,
+  "bounds": {
+    "minlat": 51.4550851,
+    "minlon": -2.5967642,
+    "maxlat": 51.5590992,
+    "maxlon": -2.4093648
+  },
+  "tags": {
+    "colour": "#ffdd00",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus Y2: Bristol → Ladden Garden Village",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 05:47-23:32; Sa 06:20-23:34; Su,PH 08:39-23:20",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "Y2",
+    "route": "bus",
+    "to": "Ladden Garden Village (Burr Road)",
+    "type": "route",
+    "via": "Broadmead;Coalpit Heath;Yate Park & Ride;Yate Shopping Centre"
+  }
+},
+{
+  "type": "relation",
+  "id": 19956915,
+  "bounds": {
+    "minlat": 51.4553711,
+    "minlon": -2.5964032,
+    "maxlat": 51.5634011,
+    "maxlon": -2.4093648
+  },
+  "tags": {
+    "colour": "#ffdd00",
+    "from": "Ladden Garden Village (Burr Road)",
+    "name": "Bus Y2: Ladden Garden Village → Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 05:50-23:47; Sa 06:10-23:49; Su,PH 08:23-00:07",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "Y2",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Yate Shopping Centre;Yate Park & Ride;Coalpit Heath;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 19961010,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6170179,
+    "maxlat": 51.5417724,
+    "maxlon": -2.3879075
+  },
+  "tags": {
+    "colour": "#efc644",
+    "from": "Bristol City Centre",
+    "name": "Bus Y6: Bristol City Centre → Southmead Hospital → Cribbs Causeway → Chipping Sodbury",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 06:05-22:31; Sa 08:27-22:34; Su,PH 08:00-19:12",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "Y6",
+    "route": "bus",
+    "to": "Chipping Sodbury",
+    "type": "route",
+    "via": "Yate Shopping Centre;Coalpit Heath;Frampton Cotterell;Winterbourne;Bristol Parkway Rail Station;Stoke Gifford;Little Stoke;Patchway;Cribbs Causeway;Charlton Hayes;Filton;Southmead Hospital;Henleaze;Westbury Park;Clifton Down;Tyndall's Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 20126949,
+  "bounds": {
+    "minlat": 51.3776870,
+    "minlon": -2.5461265,
+    "maxlat": 51.5169741,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "#2b5341",
+    "from": "Bath Bus Station",
+    "name": "Bus 19: Bath → Bristol Parkway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "19",
+    "route": "bus",
+    "to": "Bristol Parkway Railway Station",
+    "type": "route",
+    "via": "Kingsmead;Lower Weston;Newbridge;Kelston;Swineford;Bitton;Oldland Common;Cadbury Heath;Warmley;Kingswood;Soundwell;Staple Hill;Downend;Bromley Heath;Frenchay;Stoke Park;UWE (Frenchay Campus);Stoke Gifford"
+  }
+},
+{
+  "type": "relation",
+  "id": 20132870,
+  "bounds": {
+    "minlat": 51.4077456,
+    "minlon": -2.6082026,
+    "maxlat": 51.5436908,
+    "maxlon": -2.5283816
+  },
+  "tags": {
+    "colour": "deeppink",
+    "from": "Cribbs Causeway",
+    "name": "Bus m1: Cribbs Causeway → Bradley Stoke → City Centre → Hengrove Park",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m1",
+    "route": "bus",
+    "to": "Hengrove Park",
+    "type": "route",
+    "via": "Patchway;Bradley Stoke;Stoke Gifford;UWE (Frenchay Campus);Stoke Park;Broadmead;Bristol City Centre;Redcliffe;Bedminster;Filwood;Hengrove"
+  }
+},
+{
+  "type": "relation",
+  "id": 20133054,
+  "bounds": {
+    "minlat": 51.4534895,
+    "minlon": -2.5971354,
+    "maxlat": 51.5062392,
+    "maxlon": -2.4674649
+  },
+  "tags": {
+    "colour": "yellowgreen",
+    "from": "Emersons Green",
+    "name": "Bus m3: Emersons Green → City Centre",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m3",
+    "route": "bus",
+    "to": "Bristol City Centre",
+    "type": "route",
+    "via": "Lyde Green;UWE (Frenchay Campus);Stoke Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 20133055,
+  "bounds": {
+    "minlat": 51.4541522,
+    "minlon": -2.5970303,
+    "maxlat": 51.5058447,
+    "maxlon": -2.4674649
+  },
+  "tags": {
+    "colour": "yellowgreen",
+    "from": "Bristol City Centre",
+    "name": "Bus m3x: City Centre → Emersons Green",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m3x",
+    "route": "bus",
+    "to": "Emersons Green",
+    "type": "route",
+    "via": "Lyde Green"
+  }
+},
+{
+  "type": "relation",
+  "id": 20133057,
+  "bounds": {
+    "minlat": 51.4534895,
+    "minlon": -2.5971354,
+    "maxlat": 51.5275040,
+    "maxlon": -2.5283816
+  },
+  "tags": {
+    "colour": "dodgerblue",
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus m4: Cribbs Causeway → Bristol Parkway → City Centre",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m4",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Brabazon;Filton;Little Stoke;Bristol Parkway;Stoke Gifford;UWE (Frenchay Campus);Stoke Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 20290489,
+  "bounds": {
+    "minlat": 51.5141984,
+    "minlon": -2.6549347,
+    "maxlat": 51.5649025,
+    "maxlon": -2.5441620
+  },
+  "tags": {
+    "from": "Bristol Parkway",
+    "name": "Bus 12: Bristol Parkway → Severn Beach",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "12",
+    "route": "bus",
+    "to": "Severn Beach",
+    "type": "route",
+    "via": "Stoke Gifford;Little Stoke;Aztec West;Patchway;Cribbs Causeway;Easter Compton;Marsh Common;Pilning"
+  }
+},
+{
+  "type": "relation",
+  "id": 20290490,
+  "bounds": {
+    "minlat": 51.5141984,
+    "minlon": -2.6682743,
+    "maxlat": 51.5689348,
+    "maxlon": -2.5435663
+  },
+  "tags": {
+    "from": "Severn Beach",
+    "name": "Bus 12: Severn Beach → Bristol Parkway",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "12",
+    "route": "bus",
+    "to": "Bristol Parkway",
+    "type": "route",
+    "via": "Pilning;Marsh Common;Easter Compton;Cribbs Causeway;Patchway;Aztec West;Little Stoke;Stoke Gifford"
+  }
+},
+{
+  "type": "relation",
+  "id": 20291074,
+  "bounds": {
+    "minlat": 51.4914940,
+    "minlon": -2.6989852,
+    "maxlat": 51.5146491,
+    "maxlon": -2.5441620
+  },
+  "tags": {
+    "from": "Bristol Parkway",
+    "name": "Bus 10: Bristol Parkway → Avonmouth",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "10",
+    "route": "bus",
+    "to": "Avonmouth",
+    "type": "route",
+    "via": "Stoke Gifford;Filton;Southmead;Southmead Hospital;Henleaze;Westbury on Trym;Coombe Dingle;Lawrence Weston"
+  }
+},
+{
+  "type": "relation",
+  "id": 20291075,
+  "bounds": {
+    "minlat": 51.4914940,
+    "minlon": -2.6992358,
+    "maxlat": 51.5146491,
+    "maxlon": -2.5435663
+  },
+  "tags": {
+    "from": "Avonmouth",
+    "name": "Bus 10: Avonmouth → Bristol Parkway",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "10",
+    "route": "bus",
+    "to": "Bristol Parkway",
+    "type": "route",
+    "via": "Lawrence Weston;Coombe Dingle;Westbury on Trym;Henleaze;Southmead Hospital;Southmead;Filton;Stoke Gifford"
+  }
+},
+{
+  "type": "relation",
+  "id": 20291361,
+  "bounds": {
+    "minlat": 51.4887247,
+    "minlon": -2.6989852,
+    "maxlat": 51.5146491,
+    "maxlon": -2.5441620
+  },
+  "tags": {
+    "from": "Bristol Parkway",
+    "name": "Bus 11: Bristol Parkway → Avonmouth",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "11",
+    "route": "bus",
+    "to": "Avonmouth",
+    "type": "route",
+    "via": "Stoke Gifford;Filton;Southmead;Southmead Hospital;Henleaze;Westbury on Trym;Coombe Dingle;Shirehampton"
+  }
+},
+{
+  "type": "relation",
+  "id": 20291362,
+  "bounds": {
+    "minlat": 51.4887247,
+    "minlon": -2.6992358,
+    "maxlat": 51.5146491,
+    "maxlon": -2.5435663
+  },
+  "tags": {
+    "from": "Avonmouth",
+    "name": "Bus 11: Avonmouth → Bristol Parkway",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "11",
+    "route": "bus",
+    "to": "Bristol Parkway",
+    "type": "route",
+    "via": "Shirehampton;Coombe Dingle;Westbury on Trym;Henleaze;Southmead Hospital;Southmead;Filton;Stoke Gifford"
+  }
+},
+{
+  "type": "relation",
+  "id": 20360270,
+  "bounds": {
+    "minlat": 51.4183469,
+    "minlon": -2.6008530,
+    "maxlat": 51.5146491,
+    "maxlon": -2.5435663
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "Hengrove Depot",
+    "name": "Bus 74: Hengrove → City Centre → Bristol Parkway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 06:35-20:07; Sa 09:45-20:15; Su,PH 21:40-22:37",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "74",
+    "route": "bus",
+    "to": "Bristol Parkway Railway Station",
+    "type": "route",
+    "via": "Knowle;Knowle West;Bedminster;Redcliffe;City Centre;Broadmead;Montpelier;Bishopston;Horfield;Filton Avenue;Filton;Stoke Gifford"
+  }
+},
+{
+  "type": "relation",
+  "id": 20360271,
+  "bounds": {
+    "minlat": 51.4182568,
+    "minlon": -2.6000879,
+    "maxlat": 51.5146491,
+    "maxlon": -2.5441620
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "Bristol Parkway Railway Station",
+    "name": "Bus 74: Bristol Parkway → City Centre → Hengrove",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 06:36-20:12; Sa 10:20-20:48, Su,PH off",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "74",
+    "route": "bus",
+    "to": "Hengrove Depot",
+    "type": "route",
+    "via": "Stoke Gifford;Filton;Filton Avenue;Horfield;Bishopston;Montpelier;Broadmead;City Centre;Redcliffe;Bedminster;Knowle West;Knowle"
+  }
+},
+{
+  "type": "relation",
+  "id": 20360384,
+  "bounds": {
+    "minlat": 51.4183469,
+    "minlon": -2.6008530,
+    "maxlat": 51.4591700,
+    "maxlon": -2.5736293
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "Hengrove Depot",
+    "name": "Bus 74: Hengrove → City Centre (Night Service)",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "note": "Friday and Saturday night service – terminates at Broadmead and does not continue to Bristol Parkway or Bradley Stoke.",
+    "opening_hours": "Mo-Th,Su,PH off; Fr 24:10-28:35; Sa 24:10-28:40",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "74",
+    "route": "bus",
+    "to": "Broadmead",
+    "type": "route",
+    "via": "Knowle;Knowle West;Bedminster;Redcliffe"
+  }
+},
+{
+  "type": "relation",
+  "id": 20360385,
+  "bounds": {
+    "minlat": 51.4182568,
+    "minlon": -2.6000879,
+    "maxlat": 51.4582843,
+    "maxlon": -2.5745547
+  },
+  "tags": {
+    "colour": "#d70b8c",
+    "from": "Broadmead",
+    "name": "Bus 74: City Centre → Hengrove (Night Service)",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "note": "Friday and Saturday night service – operates between Broadmead and Hengrove only.",
+    "opening_hours": "Mo-Th,Su,PH off; Fr 24:36-29:09; Sa 24:36-29:14",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "74",
+    "route": "bus",
+    "to": "Hengrove Depot",
+    "type": "route",
+    "via": "Redcliffe;Bedminster;Knowle West;Knowle"
+  }
+},
+{
+  "type": "relation",
+  "id": 20365899,
+  "bounds": {
+    "minlat": 51.3776887,
+    "minlon": -2.3598596,
+    "maxlat": 51.4636862,
+    "maxlon": -2.1136951
+  },
+  "tags": {
+    "from": "Chippenham (Bus Station)",
+    "name": "Bus 231: Chippenham → Bath",
+    "operator": "Faresaver",
+    "public_transport:version": "2",
+    "ref": "231",
+    "route": "bus",
+    "to": "Bath (Bus Station)",
+    "type": "route",
+    "via": "Corsham;Rudloe;Box;Batheaston;Grosvenor;Walcot"
+  }
+},
+{
+  "type": "relation",
+  "id": 20365900,
+  "bounds": {
+    "minlat": 51.3776870,
+    "minlon": -2.3603383,
+    "maxlat": 51.4636862,
+    "maxlon": -2.1136951
+  },
+  "tags": {
+    "from": "Bath (Bus Station)",
+    "name": "Bus 231: Bath → Chippenham",
+    "operator": "Faresaver",
+    "public_transport:version": "2",
+    "ref": "231",
+    "route": "bus",
+    "to": "Chippenham (Bus Station)",
+    "type": "route",
+    "via": "Walcot;Grosvenor;Batheaston;Box;Rudloe;Corsham"
+  }
+},
+{
+  "type": "relation",
+  "id": 20366197,
+  "bounds": {
+    "minlat": 51.4518602,
+    "minlon": -2.5971697,
+    "maxlat": 51.4960637,
+    "maxlon": -2.5290502
+  },
+  "tags": {
+    "colour": "#6a8a22",
+    "from": "Bristol City Centre",
+    "name": "Bus 50: City Centre → Frenchay",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "50",
+    "route": "bus",
+    "to": "Frenchay",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Easton;Eastville;Stapleton"
+  }
+},
+{
+  "type": "relation",
+  "id": 20366198,
+  "bounds": {
+    "minlat": 51.4553422,
+    "minlon": -2.5950100,
+    "maxlat": 51.5031195,
+    "maxlon": -2.5176072
+  },
+  "tags": {
+    "colour": "#6a8a22",
+    "from": "Frenchay",
+    "name": "Bus 50: Frenchay → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "50",
+    "route": "bus",
+    "to": "Bristol City Centre",
+    "type": "route",
+    "via": "Stapleton;Eastville;Easton;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 20446676,
+  "bounds": {
+    "minlat": 51.4426508,
+    "minlon": -2.1511062,
+    "maxlat": 51.4622782,
+    "maxlon": -2.1150696
+  },
+  "tags": {
+    "from": "Hilltop Estate",
+    "name": "Bus 44H: Hilltop Estate → Chippenham Station",
+    "network": "Faresaver",
+    "operator": "Faresaver",
+    "public_transport:version": "2",
+    "ref": "44H",
+    "route": "bus",
+    "to": "Chippenham Railway Station",
+    "type": "route",
+    "via": "Chippenham Community Hospital"
+  }
+},
+{
+  "type": "relation",
+  "id": 20447173,
+  "bounds": {
+    "minlat": 51.4496305,
+    "minlon": -2.5075356,
+    "maxlat": 51.4630543,
+    "maxlon": -2.3110500
+  },
+  "tags": {
+    "from": "Marshfield (Withymead Road)",
+    "name": "Bus 35: Marshfield → Kingswood",
+    "network": "Faresaver",
+    "operator": "Faresaver",
+    "public_transport:version": "2",
+    "ref": "35",
+    "route": "bus",
+    "to": "Kingswood (Cecil Road)",
+    "type": "route",
+    "via": "Cold Ashton;Wick;Bridge Yate;Warmley"
+  }
+},
+{
+  "type": "relation",
+  "id": 20462119,
+  "bounds": {
+    "minlat": 51.3076522,
+    "minlon": -2.2233278,
+    "maxlat": 51.5651775,
+    "maxlon": -1.7768933
+  },
+  "tags": {
+    "colour": "#0070c0",
+    "from": "Trowbridge (Wiltshire College)",
+    "name": "Bus 49: Trowbridge → Devizes → Swindon",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "This journey variant starts at Wiltshire College in Trowbridge. Runs at peak times in school term time only.",
+    "opening_hours": "Mo-Fr 16:45-18:42; SH off; Sa-Su,PH off",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Swindon (Fleming Way)",
+    "type": "route",
+    "via": "Semington;Seend Cleeve;Seend;Devizes;Bishops Cannings;Beckhampton;Avebury;Winterbourne Monkton;Berwick Bassett;Winterbourne Bassett;Broad Hinton;Wroughton;North Wroughton;Croft;Old Town"
+  }
+},
+{
+  "type": "relation",
+  "id": 20462120,
+  "bounds": {
+    "minlat": 51.3077711,
+    "minlon": -2.2250092,
+    "maxlat": 51.5626275,
+    "maxlon": -1.7768933
+  },
+  "tags": {
+    "colour": "#0070c0",
+    "from": "Swindon (Fleming Way)",
+    "name": "Bus 49: Swindon → Devizes → Trowbridge",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "This journey variant extends to Wiltshire College in Trowbridge. Runs at peak times in school term time only.",
+    "opening_hours": "Mo-Fr 06:41-08:30,14:55-16:41; SH off; Sa-Su,PH off",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Trowbridge (Wiltshire College)",
+    "type": "route",
+    "via": "Old Town;Croft;North Wroughton;Wroughton;Broad Hinton;Winterbourne Bassett;Berwick Bassett;Winterbourne Monkton;Avebury;Beckhampton;Bishops Cannings;Devizes;Seend;Seend Cleeve;Semington"
+  }
+},
+{
+  "type": "relation",
+  "id": 20462408,
+  "bounds": {
+    "minlat": 51.3166659,
+    "minlon": -2.2039555,
+    "maxlat": 51.3548576,
+    "maxlon": -1.9962295
+  },
+  "tags": {
+    "colour": "#0070c0",
+    "from": "Devizes (The Pelican)",
+    "name": "Bus 49: Devizes → Trowbridge",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "This variant is a single Mon-Fri early-morning journey running between Devizes and Trowbridge only.",
+    "opening_hours": "Mo-Fr 05:45-06:20; Sa-Su,PH off",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Trowbridge (Tesco)",
+    "type": "route",
+    "via": "Seend;Seend Cleeve;Semington"
+  }
+},
+{
+  "type": "relation",
+  "id": 20462479,
+  "bounds": {
+    "minlat": 51.3162273,
+    "minlon": -2.2126032,
+    "maxlat": 51.5651775,
+    "maxlon": -1.7768933
+  },
+  "tags": {
+    "colour": "#0070c0",
+    "from": "Trowbridge (Tesco)",
+    "name": "Bus 49: Trowbridge → Devizes → Swindon",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "This journey variant additionally serves Broad Hinton village, unlike all other journeys from Trowbridge which do not.",
+    "opening_hours": "Mo-Fr 07:58-09:47; Sa-Su,PH off",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Swindon (Fleming Way)",
+    "type": "route",
+    "via": "Semington;Seend Cleeve;Seend;Devizes;Bishops Cannings;Beckhampton;Avebury;Winterbourne Monkton;Berwick Bassett;Winterbourne Bassett;Broad Hinton;Wroughton;North Wroughton;Croft;Old Town"
+  }
+},
+{
+  "type": "relation",
+  "id": 20462480,
+  "bounds": {
+    "minlat": 51.3166659,
+    "minlon": -2.2039555,
+    "maxlat": 51.5626275,
+    "maxlon": -1.7768933
+  },
+  "tags": {
+    "colour": "#0070c0",
+    "from": "Swindon (Fleming Way)",
+    "name": "Bus 49: Swindon → Devizes → Trowbridge",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "note": "This journey variant additionally serves Broad Hinton village, unlike all other journeys to Trowbridge which do not.",
+    "opening_hours": "Mo-Fr 06:13-07:55; Sa-Su,PH off",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "49",
+    "route": "bus",
+    "to": "Trowbridge (Tesco)",
+    "type": "route",
+    "via": "Old Town;Croft;North Wroughton;Wroughton;Broad Hinton;Winterbourne Bassett;Berwick Bassett;Winterbourne Monkton;Avebury;Beckhampton;Bishops Cannings;Devizes;Seend;Seend Cleeve;Semington"
+  }
+},
+{
+  "type": "relation",
+  "id": 20592779,
+  "bounds": {
+    "minlat": 51.4555580,
+    "minlon": -2.5958888,
+    "maxlat": 51.4967250,
+    "maxlon": -2.5054959
+  },
+  "tags": {
+    "colour": "#b10059",
+    "from": "Bristol City Centre (Rupert Street)",
+    "name": "Bus 18: City Centre → Kingswood → Southmead Hospital",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "18",
+    "route": "bus",
+    "to": "Southmead Hospital",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George;Kingswood;Soundwell;Staple Hill;Fishponds;Eastville;Horfield"
+  }
+},
+{
+  "type": "relation",
+  "id": 20592780,
+  "bounds": {
+    "minlat": 51.4553422,
+    "minlon": -2.5950100,
+    "maxlat": 51.4973694,
+    "maxlon": -2.5054959
+  },
+  "tags": {
+    "colour": "#b10059",
+    "from": "Southmead Hospital",
+    "name": "Bus 18: Southmead Hospital → Kingswood → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "18",
+    "route": "bus",
+    "to": "Bristol City Centre (Rupert Street)",
+    "type": "route",
+    "via": "Horfield;Eastville;Fishponds;Staple Hill;Soundwell;Kingswood;St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 20603355,
+  "bounds": {
+    "minlat": 51.4066870,
+    "minlon": -2.5972573,
+    "maxlat": 51.4605257,
+    "maxlon": -2.4727952
+  },
+  "tags": {
+    "colour": "#8b0304",
+    "from": "Hengrove (Depot)",
+    "name": "Bus 45: Hengrove → City Centre → Cherry Gardens",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "45",
+    "route": "bus",
+    "to": "Cherry Gardens",
+    "type": "route",
+    "via": "Whitchurch;Knowle;Totterdown;Temple Meads;Redcliffe;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George;Hanham;Longwell Green;Willsbridge"
+  }
+},
+{
+  "type": "relation",
+  "id": 20603566,
+  "bounds": {
+    "minlat": 51.4335468,
+    "minlon": -2.6366625,
+    "maxlat": 51.4594665,
+    "maxlon": -2.5836907
+  },
+  "tags": {
+    "colour": "orange",
+    "from": "Bristol City Centre",
+    "name": "Bus m2: City Centre → Long Ashton Park & Ride",
+    "network": "Metrobus",
+    "network:wikidata": "Q16997681",
+    "opening_hours": "Mo-Su 06:00-21:30",
+    "operator": "Firstbus Bristol Bath and West",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "m2",
+    "route": "bus",
+    "to": "Long Ashton Park & Ride",
+    "type": "route",
+    "via": "Redcliffe;Temple Meads;Cabot Circus;Broadmead;Wapping Wharf;Spike Island;Ashton Gate;Ashton Vale",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 20616062,
+  "bounds": {
+    "minlat": 51.4569337,
+    "minlon": -2.6778018,
+    "maxlat": 51.5167067,
+    "maxlon": -2.5908270
+  },
+  "tags": {
+    "from": "Bristol City Centre (Broadmead)",
+    "name": "Bus 13: City Centre → Brentry → Shirehampton",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "13",
+    "route": "bus",
+    "to": "Shirehampton (Dursley Road)",
+    "type": "route",
+    "via": "Kingsdown;Cotham;Bishopston;Golden Hill;Henleaze;Southmead Hospital;Southmead;Brentry;Westbury on Trym;Coombe Dingle;Sea Mills"
+  }
+},
+{
+  "type": "relation",
+  "id": 20616063,
+  "bounds": {
+    "minlat": 51.4567524,
+    "minlon": -2.6778018,
+    "maxlat": 51.5167067,
+    "maxlon": -2.5901129
+  },
+  "tags": {
+    "from": "Shirehampton (Dursley Road)",
+    "name": "Bus 13: Shirehampton → Brentry → City Centre",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "13",
+    "route": "bus",
+    "to": "Bristol City Centre (Broadmead)",
+    "type": "route",
+    "via": "Sea Mills;Coombe Dingle;Westbury on Trym;Brentry;Southmead;Southmead Hospital;Henleaze;Golden Hill;Bishopston;Cotham;Kingsdown"
+  }
+},
+{
+  "type": "relation",
+  "id": 20620598,
+  "bounds": {
+    "minlat": 51.4064372,
+    "minlon": -2.6992358,
+    "maxlat": 51.5554742,
+    "maxlon": -2.5739559
+  },
+  "tags": {
+    "colour": "#808285",
+    "from": "Knowle West (Melvin Square)",
+    "name": "Bus 37: Knowle West → Severn Beach",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "37",
+    "route": "bus",
+    "to": "Severn Beach (Govier Way)",
+    "type": "route",
+    "via": "Hengrove;Hengrove Park;Hartcliffe;Bishopsworth;Bedminster Down;Ashton Gate;Sea Mills;Shirehampton;Avonmouth;Avonmouth Trading Estate"
+  }
+},
+{
+  "type": "relation",
+  "id": 20620599,
+  "bounds": {
+    "minlat": 51.4064372,
+    "minlon": -2.6992358,
+    "maxlat": 51.5492178,
+    "maxlon": -2.5739559
+  },
+  "tags": {
+    "colour": "#808285",
+    "from": "Severn Beach (Govier Way)",
+    "name": "Bus 37: Severn Beach → Knowle West",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "37",
+    "route": "bus",
+    "to": "Knowle West (Melvin Square)",
+    "type": "route",
+    "via": "Avonmouth Trading Estate;Avonmouth;Shirehampton;Sea Mills;Ashton Gate;Bedminster Down;Bishopsworth;Hartcliffe;Hengrove Park;Hengrove"
+  }
+},
+{
+  "type": "relation",
+  "id": 20622989,
+  "bounds": {
+    "minlat": 51.3776870,
+    "minlon": -2.5971697,
+    "maxlat": 51.4596979,
+    "maxlon": -2.3583763
+  },
+  "tags": {
+    "colour": "#00a8ad",
+    "from": "Bath (Bus Station)",
+    "name": "Bus 39: Bath → Bristol",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "39",
+    "route": "bus",
+    "to": "Bristol (Bus Station)",
+    "type": "route",
+    "via": "Kingsmead;Lower Weston;Newbridge;Saltford;Keynsham;Brislington;Temple Meads;Redcliffe"
+  }
+},
+{
+  "type": "relation",
+  "id": 20623151,
+  "bounds": {
+    "minlat": 51.4484802,
+    "minlon": -2.6989852,
+    "maxlat": 51.5016597,
+    "maxlon": -2.5067289
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Kingswood (Cecil Road)",
+    "name": "Bus 41: Kingswood → City Centre → Avonmouth",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Avonmouth (McLaren Road)",
+    "type": "route",
+    "via": "St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Hotwells;Sea Mills;Shirehampton"
+  }
+},
+{
+  "type": "relation",
+  "id": 20623152,
+  "bounds": {
+    "minlat": 51.4495221,
+    "minlon": -2.6992358,
+    "maxlat": 51.5012449,
+    "maxlon": -2.5054959
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Avonmouth (McLaren Road)",
+    "name": "Bus 41: Avonmouth → City Centre → Kingswood",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Kingswood (Cecil Road)",
+    "type": "route",
+    "via": "Shirehampton;Sea Mills;Hotwells;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George"
+  }
+},
+{
+  "type": "relation",
+  "id": 20623155,
+  "bounds": {
+    "minlat": 51.4458285,
+    "minlon": -2.6992358,
+    "maxlat": 51.5245046,
+    "maxlon": -2.4632276
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Avonmouth Trading Estate (Smoke Lane)",
+    "name": "Bus 41: Avonmouth Trading Estate → City Centre → North Common",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "North Common (Millers Drive)",
+    "type": "route",
+    "via": "Avonmouth;Shirehampton;Sea Mills;Hotwells;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George;Kingswood;Warmley"
+  }
+},
+{
+  "type": "relation",
+  "id": 20626782,
+  "bounds": {
+    "minlat": 51.4458285,
+    "minlon": -2.6992358,
+    "maxlat": 51.5012449,
+    "maxlon": -2.4632276
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Avonmouth (McLaren Road)",
+    "name": "Bus 41: Avonmouth → City Centre → North Common",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "North Common (Millers Drive)",
+    "type": "route",
+    "via": "Shirehampton;Sea Mills;Hotwells;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George;Kingswood;Warmley"
+  }
+},
+{
+  "type": "relation",
+  "id": 20626783,
+  "bounds": {
+    "minlat": 51.4458285,
+    "minlon": -2.6989852,
+    "maxlat": 51.5016597,
+    "maxlon": -2.4632276
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "North Common (Millers Drive)",
+    "name": "Bus 41: North Common → City Centre → Avonmouth",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Avonmouth (McLaren Road)",
+    "type": "route",
+    "via": "Warmley;Kingswood;St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Hotwells;Sea Mills;Shirehampton"
+  }
+},
+{
+  "type": "relation",
+  "id": 20626784,
+  "bounds": {
+    "minlat": 51.4457968,
+    "minlon": -2.6992358,
+    "maxlat": 51.5241709,
+    "maxlon": -2.4632314
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "North Common (Millers Drive)",
+    "name": "Bus 41: North Common → City Centre → Avonmouth Trading Estate",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Avonmouth Trading Estate (Smoke Lane)",
+    "type": "route",
+    "via": "Warmley;Kingswood;St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Hotwells;Sea Mills;Shirehampton;Avonmouth"
+  }
+},
+{
+  "type": "relation",
+  "id": 20626785,
+  "bounds": {
+    "minlat": 51.4484802,
+    "minlon": -2.6992358,
+    "maxlat": 51.5241709,
+    "maxlon": -2.5067289
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Kingswood (Cecil Road)",
+    "name": "Bus 41: Kingswood → City Centre → Avonmouth Trading Estate",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Avonmouth Trading Estate (Smoke Lane)",
+    "type": "route",
+    "via": "St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Hotwells;Sea Mills;Shirehampton;Avonmouth"
+  }
+},
+{
+  "type": "relation",
+  "id": 20626952,
+  "bounds": {
+    "minlat": 51.3902421,
+    "minlon": -2.5972573,
+    "maxlat": 51.4632508,
+    "maxlon": -2.4713019
+  },
+  "tags": {
+    "colour": "#e35aa1",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus 42: Bristol City Centre → Kingswood → Keynsham",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "42",
+    "route": "bus",
+    "to": "Keynsham (Burnett Business Park)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Redfield;St George;Kingswood;Cadbury Heath;Oldland Common;Cherry Gardens;Willsbridge"
+  }
+},
+{
+  "type": "relation",
+  "id": 20630224,
+  "bounds": {
+    "minlat": 51.4457494,
+    "minlon": -2.5971697,
+    "maxlat": 51.4632425,
+    "maxlon": -2.4750473
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Cadbury Heath (Newton Road Shops)",
+    "name": "Bus N43: Cadbury Heath → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Sa-Su 00:47-04:18; Mo-Fr,PH off",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "N43",
+    "route": "bus",
+    "to": "Bristol City Centre (The Centre)",
+    "type": "route",
+    "via": "Warmley;Kingswood;St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 20630225,
+  "bounds": {
+    "minlat": 51.4457471,
+    "minlon": -2.5972573,
+    "maxlat": 51.4632508,
+    "maxlon": -2.4750473
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "Bristol City Centre (The Centre)",
+    "name": "Bus N43: City Centre → Cadbury Heath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Fr 23:46-03:42; Sa 23:53-04:42; Mo-Th,Su,PH off",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "N43",
+    "route": "bus",
+    "to": "Cadbury Heath (Newton Road Shops)",
+    "type": "route",
+    "via": "Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George;Kingswood;Warmley"
+  }
+},
+{
+  "type": "relation",
+  "id": 20630226,
+  "bounds": {
+    "minlat": 51.3902421,
+    "minlon": -2.5971697,
+    "maxlat": 51.4632425,
+    "maxlon": -2.4632314
+  },
+  "tags": {
+    "colour": "#b10d28",
+    "from": "North Common (Millers Drive)",
+    "name": "Bus 43: North Common → Bristol City Centre → Keynsham",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "43",
+    "route": "bus",
+    "to": "Keynsham (Burnett Business Park)",
+    "type": "route",
+    "via": "Warmley;Kingswood;St George;Redfield;Lawrence Hill;Old Market;Cabot Circus;Broadmead;Bristol City Centre;Temple Meads;Brislington"
+  }
+},
+{
+  "type": "relation",
+  "id": 20630398,
+  "bounds": {
+    "minlat": 51.4131627,
+    "minlon": -2.6176816,
+    "maxlat": 51.4605257,
+    "maxlon": -2.4822612
+  },
+  "tags": {
+    "colour": "#8b0304",
+    "from": "Imperial Park",
+    "name": "Bus 44: Imperial Park → City Centre → Cadbury Heath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "44",
+    "route": "bus",
+    "to": "Cadbury Heath (Newton Road Shops)",
+    "type": "route",
+    "via": "Bishopsworth;Bedminster Down;Bedminster;Temple Meads;Redcliffe;Bristol City Centre;Broadmead;Cabot Circus;Old Market;Lawrence Hill;Redfield;St George;Hanham Common;Hanham;Longwell Green"
+  }
+},
+{
+  "type": "relation",
+  "id": 20630716,
+  "bounds": {
+    "minlat": 51.4620869,
+    "minlon": -2.5091903,
+    "maxlat": 51.5417724,
+    "maxlon": -2.4095636
+  },
+  "tags": {
+    "from": "Kingswood (Kings Chase Centre)",
+    "name": "Bus 86: Kingswood → Yate",
+    "network": "Stagecoach West",
+    "network:wikidata": "Q7596870",
+    "operator": "Stagecoach West",
+    "public_transport:version": "2",
+    "ref": "86",
+    "route": "bus",
+    "to": "Yate (Shopping Centre)",
+    "type": "route",
+    "via": "New Cheltenham;Mangotsfield;Emersons Green;Lyde Green;Henfield;Ram Hill;Coalpit Heath"
+  }
+},
+{
+  "type": "relation",
+  "id": 20641542,
+  "bounds": {
+    "minlat": 51.4987543,
+    "minlon": -2.6992358,
+    "maxlat": 51.5301490,
+    "maxlon": -2.5956500
+  },
+  "tags": {
+    "from": "Avonmouth (Farr Street)",
+    "name": "Bus 40: Avonmouth → Cribbs Causeway",
+    "network": "Eurocoaches",
+    "operator": "Eurocoaches",
+    "public_transport:version": "2",
+    "ref": "40",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Lawrence Weston;Henbury;Brentry"
+  }
+},
+{
+  "type": "relation",
+  "id": 20641543,
+  "bounds": {
+    "minlat": 51.4987543,
+    "minlon": -2.6992358,
+    "maxlat": 51.5301490,
+    "maxlon": -2.5957384
+  },
+  "tags": {
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus 40: Cribbs Causeway → Avonmouth",
+    "network": "Eurocoaches",
+    "operator": "Eurocoaches",
+    "public_transport:version": "2",
+    "ref": "40",
+    "route": "bus",
+    "to": "Avonmouth (Farr Street)",
+    "type": "route",
+    "via": "Brentry;Henbury;Lawrence Weston"
+  }
+},
+{
+  "type": "relation",
+  "id": 20675766,
+  "bounds": {
+    "minlat": 51.4553468,
+    "minlon": -2.6788811,
+    "maxlat": 51.6406109,
+    "maxlon": -2.5552987
+  },
+  "tags": {
+    "colour": "#af1e0e",
+    "from": "Bristol (Bus Station)",
+    "name": "Bus T7: Bristol → Chepstow",
+    "network": "Newport Bus",
+    "operator": "Newport Bus",
+    "public_transport:version": "2",
+    "ref": "T7",
+    "route": "bus",
+    "to": "Chepstow (Bus Station)",
+    "type": "route",
+    "via": "Bristol Royal Infirmary;Tyndall's Park;Clifton;Redland;Westbury on Trym;Cribbs Causeway;Thornwell;Bulwark"
+  }
+},
+{
+  "type": "relation",
+  "id": 20675767,
+  "bounds": {
+    "minlat": 51.4553468,
+    "minlon": -2.6788811,
+    "maxlat": 51.6407344,
+    "maxlon": -2.5522391
+  },
+  "tags": {
+    "colour": "#af1e0e",
+    "from": "Chepstow (Bus Station)",
+    "name": "Bus T7: Chepstow → Bristol",
+    "network": "Newport Bus",
+    "operator": "Newport Bus",
+    "public_transport:version": "2",
+    "ref": "T7",
+    "route": "bus",
+    "to": "Bristol (Bus Station)",
+    "type": "route",
+    "via": "Bulwark;Thornwell;Cribbs Causeway;Westbury on Trym;Redland;Clifton;Tyndall's Park;Bristol Royal Infirmary"
+  }
+},
+{
+  "type": "relation",
+  "id": 20675848,
+  "bounds": {
+    "minlat": 51.4064372,
+    "minlon": -2.6311829,
+    "maxlat": 51.5292602,
+    "maxlon": -2.5809157
+  },
+  "tags": {
+    "colour": "#007ec5",
+    "from": "Hengrove (Depot)",
+    "name": "Bus 76: Hengrove → City Centre → Cribbs Causeway",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 03:50-05:11,20:41-04:08; Sa 03:46-10:39,19:04-04:13; Su,PH 03:55-08:39,16:49-04:19",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "76",
+    "route": "bus",
+    "to": "Cribbs Causeway (Bus Station)",
+    "type": "route",
+    "via": "Hengrove Park;Hartcliffe;Bishopsworth;Headley Park;Bedminster;Redcliffe;Bristol City Centre;Broadmead;Montpelier;Bishopston;Horfield;Southmead Hospital;Southmead;Brentry;Henbury"
+  }
+},
+{
+  "type": "relation",
+  "id": 20675849,
+  "bounds": {
+    "minlat": 51.4064372,
+    "minlon": -2.6311048,
+    "maxlat": 51.5301502,
+    "maxlon": -2.5808069
+  },
+  "tags": {
+    "colour": "#007ec5",
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus 76: Cribbs Causeway → City Centre → Hengrove",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "opening_hours": "Mo-Fr 22:19-05:03; Sa 04:30-10:57,20:50-05:08; Su,PH 04:55-10:51,18:29-04:50",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "76",
+    "route": "bus",
+    "to": "Hengrove (Depot)",
+    "type": "route",
+    "via": "Henbury;Brentry;Southmead;Southmead Hospital;Horfield;Bishopston;Montpelier;Broadmead;Bristol City Centre;Redcliffe;Bedminster;Headley Park;Bishopsworth;Hartcliffe;Hengrove Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 20684711,
+  "bounds": {
+    "minlat": 51.4553471,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.5901129
+  },
+  "tags": {
+    "colour": "#8b0d1b",
+    "from": "Stoke Bishop (Transport Hub)",
+    "name": "Bus U1: Stoke Bishop → City Centre",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "U1",
+    "route": "bus",
+    "to": "Bristol City Centre (Broadmead – Rupert Street)",
+    "type": "route",
+    "via": "Westbury Park;Clifton;Tyndall's Park;Bristol Royal Infirmary;Broadmead"
+  }
+},
+{
+  "type": "relation",
+  "id": 20684712,
+  "bounds": {
+    "minlat": 51.4576267,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.6080708
+  },
+  "tags": {
+    "colour": "#8b0d1b",
+    "from": "Stoke Bishop (Transport Hub)",
+    "name": "Bus U1: Stoke Bishop → Tyndall's Park",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "U1",
+    "route": "bus",
+    "to": "Tyndall's Park (Queens Avenue)",
+    "type": "route",
+    "via": "Westbury Park;Clifton"
+  }
+},
+{
+  "type": "relation",
+  "id": 20684713,
+  "bounds": {
+    "minlat": 51.4522820,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.5949487
+  },
+  "tags": {
+    "colour": "#8b0d1b",
+    "from": "Bristol City Centre (Broadmead – Rupert Street)",
+    "name": "Bus U1: City Centre → Stoke Bishop",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "U1",
+    "route": "bus",
+    "to": "Stoke Bishop (Transport Hub)",
+    "type": "route",
+    "via": "Tyndall's Park;Clifton;Westbury Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 20684714,
+  "bounds": {
+    "minlat": 51.4568603,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.6037373
+  },
+  "tags": {
+    "colour": "#8b0d1b",
+    "from": "Tyndall's Park (Queens Avenue)",
+    "name": "Bus U1: Tyndall's Park → Stoke Bishop",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "U1",
+    "route": "bus",
+    "to": "Stoke Bishop (Transport Hub)",
+    "type": "route",
+    "via": "Clifton;Westbury Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 20684715,
+  "bounds": {
+    "minlat": 51.4560300,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.6060889
+  },
+  "tags": {
+    "colour": "#8b0d1b",
+    "from": "Stoke Bishop (Transport Hub)",
+    "name": "Bus U1N: Stoke Bishop → Tyndall's Park",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "U1N",
+    "route": "bus",
+    "to": "Tyndall's Park (Triangle West)",
+    "type": "route",
+    "via": "Westbury Park;Clifton"
+  }
+},
+{
+  "type": "relation",
+  "id": 20684716,
+  "bounds": {
+    "minlat": 51.4565167,
+    "minlon": -2.6255645,
+    "maxlat": 51.4810718,
+    "maxlon": -2.6079256
+  },
+  "tags": {
+    "colour": "#8b0d1b",
+    "from": "Tyndall's Park (Triangle West)",
+    "name": "Bus U1N: Tyndall's Park → Stoke Bishop",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "U1N",
+    "route": "bus",
+    "to": "Stoke Bishop (Transport Hub)",
+    "type": "route",
+    "via": "Clifton;Westbury Park"
+  }
+},
+{
+  "type": "relation",
+  "id": 20769068,
+  "bounds": {
+    "minlat": 51.2168225,
+    "minlon": -2.3729067,
+    "maxlat": 51.3788841,
+    "maxlon": -2.2752055
+  },
+  "tags": {
+    "colour": "#b34013",
+    "from": "Frome (Sainsbury's Superstore)",
+    "name": "Bus D2: Frome → Bath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "D2",
+    "route": "bus",
+    "to": "Bath (Bus Station)",
+    "type": "route",
+    "via": "Critchill;Frome Town Centre;Stonebridge;Oldford;Beckington;Rode;Woolverton;Norton St Philip;Hinton Charterhouse;Midford;Odd Down;Bear Flat"
+  }
+},
+{
+  "type": "relation",
+  "id": 20769070,
+  "bounds": {
+    "minlat": 51.2168225,
+    "minlon": -2.3729067,
+    "maxlat": 51.3788841,
+    "maxlon": -2.2764511
+  },
+  "tags": {
+    "colour": "#b34013",
+    "from": "Frome (Sainsbury's Superstore)",
+    "name": "Bus D2x: Frome → Bath",
+    "network": "First West of England",
+    "network:wikidata": "Q5453803",
+    "operator": "First West of England",
+    "operator:wikidata": "Q5453803",
+    "public_transport:version": "2",
+    "ref": "D2x",
+    "route": "bus",
+    "to": "Bath (Bus Station)",
+    "type": "route",
+    "via": "The Butts;Frome Town Centre;Fromefield;Oldford;Norton St Philip;Hinton Charterhouse;Midford;Odd Down;Bear Flat"
+  }
+},
+{
+  "type": "relation",
+  "id": 20827788,
+  "bounds": {
+    "minlat": 51.5248631,
+    "minlon": -2.6107481,
+    "maxlat": 51.6079119,
+    "maxlon": -2.4095393
+  },
+  "tags": {
+    "from": "Cribbs Causeway (Bus Station)",
+    "name": "Bus Y2C: Cribbs Causeway → Thornbury → Yate",
+    "operator": "Kempsford Transport",
+    "public_transport:version": "2",
+    "ref": "Y2C",
+    "route": "bus",
+    "to": "Yate (Shopping Centre)",
+    "type": "route",
+    "via": "Almondsbury;Tockington;Olveston;Old Down;Alveston;Thornbury;Tytherington;Rangeworthy;Engine Common"
+  }
+},
+{
+  "type": "relation",
+  "id": 21070910,
+  "bounds": {
+    "minlat": 51.5038604,
+    "minlon": -2.4100782,
+    "maxlat": 51.5901202,
+    "maxlon": -2.0969466
+  },
+  "tags": {
+    "from": "Malmesbury (Cross Hayes)",
+    "name": "Bus 41: Malmesbury → Yate",
+    "network": "Coachstyle",
+    "operator": "Coachstyle",
+    "public_transport:version": "2",
+    "ref": "41",
+    "route": "bus",
+    "to": "Yate (Shopping Centre)",
+    "type": "route",
+    "via": "Easton Grey;Sherston;Luckington;Badminton;Acton Turville;Tormarton;Old Sodbury;Chipping Sodbury"
+  }
+}
+
+  ]
+}
