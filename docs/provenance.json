@@ -18,7 +18,8 @@
     "name": "WECA Demonstrator — Bath and North East Somerset, Bristol, and South Gloucestershire"
   },
   "artifacts": {
-    "network.geojson": "bd7d7b96dcbc437a3f707b8df56922aa0698faf4f07f1ce62d702139c1595b9a"
+    "network.geojson": "91188aa8e6698702199b8ad73c241d5b5205c312fc6d2f76e352a7dc9a04c672",
+    "review-report.pdf": "b0c2c571dd8b86d82d38dcfbcff4e792a13cf7743abf7a9a622e269a764af256"
   },
   "compiler": {
     "name": "agentic-krn-compiler",
@@ -26,14 +27,15 @@
   },
   "evidence": {
     "captured_at": "2026-08-11T00:00:00Z",
+    "evidence_date": "2026-08-11",
     "method": {
-      "bus_adapter": "No usable route-member geometry in the pinned OSM relation snapshot; B roads remain Evidence Gaps",
-      "bus_route_geometry_point_count": 0,
-      "trunk_adapter": "OSM motorway/trunk geometry within 40 metres of an OS road section",
-      "unmatched_b_road_result": "evidence_gap",
-      "warning": "The adapters are reversible approximations and are not governed BODS or definitive SRN evidence."
+      "bus_route_evidence": "Not required by this POC rule",
+      "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified and Not Classified features are omitted",
+      "candidate_rule": "A Road, B Road, Classified Unnumbered, and Motorway OS Open Roads features inside the governed area",
+      "mrn_proxy": "The study says only parts of A37 are MRN. Until governed section-level MRN geometry is added, this demonstrator labels every in-area A37 section as a provisional road-number proxy for the MRN map tier; this is intentionally broader than the authoritative statement and must not be read as definitive MRN designation.",
+      "srn_policy": "weca-srn-exclusion-2026-08-11-v1",
+      "warning": "The SRN exclusions are a bounded, inspectable WECA demonstrator policy, not a definitive national SRN dataset."
     },
-    "service_date": "2026-08-11",
     "sources": [
       {
         "attribution": "Contains OS data © Crown copyright and database right 2026",
@@ -45,35 +47,26 @@
         "url": "https://www.ordnancesurvey.co.uk/products/os-open-roads"
       },
       {
-        "attribution": "© OpenStreetMap contributors, data available under the Open Database Licence.",
-        "byte_size": 180143,
-        "id": "osm-bus-route-relations-2026-08-11",
-        "licence": "Open Database Licence",
-        "sha256": "166d773b36374c9f357f07f0ed04dd8dec1460e4d562512d1a1916a8212746c6",
-        "title": "Provisional OpenStreetMap bus relation metadata; pinned file has no route-member geometry and is not governed BODS evidence",
-        "url": "https://overpass-api.de/api/interpreter"
-      },
-      {
-        "attribution": "© OpenStreetMap contributors, data available under the Open Database Licence.",
-        "byte_size": 145921435,
-        "id": "osm-trunk-road-adapter-2026-07-25",
-        "licence": "Open Database Licence",
-        "sha256": "c30549bb9bd6a50de08f399a07589d4c757a0d2fcf5759beaa656716830b8508",
-        "title": "Provisional OpenStreetMap highway tags for SRN approximation",
-        "url": "https://www.openstreetmap.org/"
+        "attribution": "National Highways evidence interpreted by the disclosed bounded WECA POC policy.",
+        "byte_size": 1840,
+        "id": "weca-srn-exclusion-2026-08-11-v1",
+        "licence": "Project policy; authoritative evidence linked in the policy artifact",
+        "sha256": "3897992d0cddb5274d129164073ed1fa3380160827fa2cf6ca0e080bb1e1a634",
+        "title": "Bounded WECA demonstrator SRN exclusion policy",
+        "url": "https://nationalhighways.co.uk/media/qvqj0eda/m4-to-dorset-coast-strategic-study-v3.pdf"
       }
     ]
   },
   "inputs": {
-    "area_definition_sha256": "e9d8d133438de0857839ed204ac089d2e214bf553cfddee943d487e876ca8d5f",
-    "evidence_snapshot_id": "weca-poc-2026-08-11-v1",
-    "evidence_snapshot_sha256": "8057ae35315f66159aa5bad0b298ad72da5c76c93835fc5a868dcbea1a235c4b"
+    "area_definition_sha256": "fab5ca44ba28880ebea8cc3602f94bba6626f32fe3f6fe9ca76c7fb09b49bbd8",
+    "evidence_snapshot_id": "weca-poc-2026-08-11-v2",
+    "evidence_snapshot_sha256": "b79ae138189e25628d317d1e34e812005f0c3ba41e0f43767e3df5bf0b6aa8ad"
   },
   "result_counts": {
-    "evidence_gap": 1754,
-    "excluded": 1645,
-    "included": 2053,
-    "total": 5452
+    "evidence_gap": 0,
+    "excluded": 406,
+    "included": 8895,
+    "total": 9301
   },
   "schema_version": 1
 }

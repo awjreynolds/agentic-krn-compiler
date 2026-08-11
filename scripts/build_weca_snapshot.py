@@ -6,10 +6,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
-from collections import defaultdict
-from collections.abc import Iterable
-from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -18,8 +14,6 @@ AUTHORITY_CODES = {
     "Bristol": "E06000023",
     "South Gloucestershire": "E06000025",
 }
-CELL = 0.0005
-MATCH_TOLERANCE_METRES = 40.0
 
 
 def load(path: Path) -> Any:
@@ -28,25 +22,6 @@ def load(path: Path) -> Any:
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def cell(point: list[float]) -> tuple[int, int]:
-    return math.floor(point[0] / CELL), math.floor(point[1] / CELL)
-
-
-def sample_line(coordinates: list[list[float]]) -> Iterable[list[float]]:
-    for first, second in pairwise(coordinates):
-        yield first
-        yield [(first[0] + second[0]) / 2, (first[1] + second[1]) / 2]
-    if coordinates:
-        yield coordinates[-1]
-
-
-def distance_metres(left: list[float], right: list[float]) -> float:
-    latitude = math.radians((left[1] + right[1]) / 2)
-    x = (left[0] - right[0]) * 111_320 * math.cos(latitude)
-    y = (left[1] - right[1]) * 111_320
-    return math.hypot(x, y)
 
 
 def point_in_ring(point: list[float], ring: list[list[float]]) -> bool:
@@ -80,61 +55,11 @@ def authority_for(
     return None
 
 
-def route_grid(relations: dict[str, Any]) -> dict[tuple[int, int], list[tuple[list[float], str]]]:
-    grid: dict[tuple[int, int], list[tuple[list[float], str]]] = defaultdict(list)
-    for relation in relations["elements"]:
-        service = str(relation.get("tags", {}).get("ref") or f"osm-relation-{relation['id']}")
-        for member in relation.get("members", []):
-            for point in member.get("geometry", []):
-                coordinate = [point["lon"], point["lat"]]
-                grid[cell(coordinate)].append((coordinate, service))
-    return grid
-
-
-def trunk_grid(osm_roads: dict[str, Any]) -> dict[tuple[int, int], list[list[float]]]:
-    grid: dict[tuple[int, int], list[list[float]]] = defaultdict(list)
-    for feature in osm_roads["features"]:
-        highway = feature["properties"].get("highway")
-        highway_values = set(highway) if isinstance(highway, list) else {highway}
-        if highway_values.isdisjoint({"motorway", "motorway_link", "trunk", "trunk_link"}):
-            continue
-        geometry = feature["geometry"]
-        lines = (
-            geometry["coordinates"]
-            if geometry["type"] == "MultiLineString"
-            else [geometry["coordinates"]]
-        )
-        for line in lines:
-            for point in sample_line(line):
-                grid[cell(point)].append(point)
-    return grid
-
-
-def nearby(
-    coordinates: list[list[float]],
-    grid: dict[tuple[int, int], list[Any]],
-    with_service: bool = False,
-) -> set[str] | bool:
-    services: set[str] = set()
-    for point in sample_line(coordinates):
-        x, y = cell(point)
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for candidate in grid.get((x + dx, y + dy), []):
-                    candidate_point, service = candidate if with_service else (candidate, "")
-                    if distance_metres(point, candidate_point) <= MATCH_TOLERANCE_METRES:
-                        if not with_service:
-                            return True
-                        services.add(service)
-    return services if with_service else False
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--open-roads", type=Path, required=True)
     parser.add_argument("--boundaries", type=Path, required=True)
-    parser.add_argument("--osm-roads", type=Path, required=True)
-    parser.add_argument("--osm-bus-relations", type=Path, required=True)
+    parser.add_argument("--srn-policy", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -143,14 +68,15 @@ def main() -> None:
         for feature in load(args.boundaries)["features"]
         if feature["properties"]["name"] in AUTHORITY_CODES
     ]
-    buses = route_grid(load(args.osm_bus_relations))
-    bus_route_point_count = sum(len(points) for points in buses.values())
-    trunks = trunk_grid(load(args.osm_roads))
+    policy = load(args.srn_policy)
+    excluded_classifications = set(policy["rules"]["exclude_road_classifications"])
+    excluded_road_numbers = set(policy["rules"]["exclude_road_numbers"])
+    mrn_proxy_road_numbers = set(policy["rules"]["provisional_mrn_proxy_road_numbers"])
     features = []
     for source in load(args.open_roads)["features"]:
         properties = source["properties"]
         classification = properties.get("road_classification")
-        if classification not in {"A Road", "B Road", "Motorway"}:
+        if classification not in {"A Road", "B Road", "Classified Unnumbered", "Motorway"}:
             continue
         geometry = source["geometry"]
         if geometry["type"] != "LineString":
@@ -159,10 +85,13 @@ def main() -> None:
         authority = authority_for(coordinates, boundaries)
         if authority is None:
             continue
-        services = (
-            nearby(coordinates, buses, with_service=True) if classification == "B Road" else set()
-        )
-        is_trunk = classification == "Motorway" or bool(nearby(coordinates, trunks))
+        road_number = properties.get("road_classification_number")
+        srn_reasons = []
+        if classification in excluded_classifications:
+            srn_reasons.append(f"road-classification:{classification}")
+        if road_number in excluded_road_numbers:
+            srn_reasons.append(f"road-number:{road_number}")
+        is_mrn_proxy = not srn_reasons and road_number in mrn_proxy_road_numbers
         features.append(
             {
                 "type": "Feature",
@@ -171,15 +100,19 @@ def main() -> None:
                     "name": properties.get("name_1")
                     or properties.get("road_classification_number")
                     or "Unnamed section",
-                    "road_number": properties.get("road_classification_number"),
-                    "road_classification": "A Road"
-                    if classification == "Motorway"
+                    "road_number": road_number,
+                    "road_classification": "C Road"
+                    if classification == "Classified Unnumbered"
                     else classification,
-                    "trunk_road": is_trunk,
-                    "trunk_evidence": "provisional-osm-highway-tag-spatial-adapter",
-                    "bus_evidence": "traversed" if services else "unknown",
-                    "bus_evidence_basis": "provisional-osm-route-relation-spatial-adapter",
-                    "services": sorted(services),
+                    "source_road_classification": classification,
+                    "strategic_road_network": bool(srn_reasons),
+                    "srn_evidence": policy["policy_id"],
+                    "srn_policy_reasons": srn_reasons,
+                    "major_road_network": is_mrn_proxy,
+                    "major_road_network_basis": "provisional-road-number-proxy"
+                    if is_mrn_proxy
+                    else None,
+                    "major_road_network_evidence": policy["policy_id"] if is_mrn_proxy else None,
                     "authority_code": authority[0],
                     "authority_name": authority[1],
                 },
@@ -192,9 +125,9 @@ def main() -> None:
     features.sort(key=lambda feature: feature["id"])
     snapshot = {
         "schema_version": 1,
-        "snapshot_id": "weca-poc-2026-08-11-v1",
+        "snapshot_id": "weca-poc-2026-08-11-v2",
         "captured_at": "2026-08-11T00:00:00Z",
-        "service_date": "2026-08-11",
+        "evidence_date": "2026-08-11",
         "sources": [
             {
                 "id": "os-open-roads-2026-04-07",
@@ -206,34 +139,22 @@ def main() -> None:
                 "sha256": digest(args.open_roads),
             },
             {
-                "id": "osm-bus-route-relations-2026-08-11",
-                "title": "Provisional OpenStreetMap bus relation metadata; pinned file has no route-member geometry and is not governed BODS evidence",
-                "licence": "Open Database Licence",
-                "url": "https://overpass-api.de/api/interpreter",
-                "byte_size": args.osm_bus_relations.stat().st_size,
-                "attribution": "© OpenStreetMap contributors, data available under the Open Database Licence.",
-                "sha256": digest(args.osm_bus_relations),
-            },
-            {
-                "id": "osm-trunk-road-adapter-2026-07-25",
-                "title": "Provisional OpenStreetMap highway tags for SRN approximation",
-                "licence": "Open Database Licence",
-                "url": "https://www.openstreetmap.org/",
-                "byte_size": args.osm_roads.stat().st_size,
-                "attribution": "© OpenStreetMap contributors, data available under the Open Database Licence.",
-                "sha256": digest(args.osm_roads),
+                "id": policy["policy_id"],
+                "title": policy["title"],
+                "licence": "Project policy; authoritative evidence linked in the policy artifact",
+                "url": policy["authoritative_sources"][0]["url"],
+                "byte_size": args.srn_policy.stat().st_size,
+                "attribution": "National Highways evidence interpreted by the disclosed bounded WECA POC policy.",
+                "sha256": digest(args.srn_policy),
             },
         ],
         "method": {
-            "bus_adapter": (
-                "OSM route=bus relation geometry within 40 metres of an OS road section"
-                if bus_route_point_count
-                else "No usable route-member geometry in the pinned OSM relation snapshot; B roads remain Evidence Gaps"
-            ),
-            "bus_route_geometry_point_count": bus_route_point_count,
-            "trunk_adapter": "OSM motorway/trunk geometry within 40 metres of an OS road section",
-            "unmatched_b_road_result": "evidence_gap",
-            "warning": "The adapters are reversible approximations and are not governed BODS or definitive SRN evidence.",
+            "candidate_rule": "A Road, B Road, Classified Unnumbered, and Motorway OS Open Roads features inside the governed area",
+            "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified and Not Classified features are omitted",
+            "srn_policy": policy["policy_id"],
+            "mrn_proxy": policy["mrn_proxy_note"],
+            "bus_route_evidence": "Not required by this POC rule",
+            "warning": "The SRN exclusions are a bounded, inspectable WECA demonstrator policy, not a definitive national SRN dataset.",
         },
         "road_sections": {"type": "FeatureCollection", "features": features},
     }
@@ -246,7 +167,7 @@ def main() -> None:
         "name": "WECA Demonstrator — Bath and North East Somerset, Bristol, and South Gloucestershire",
         "authorities": [{"code": code, "name": name} for name, code in AUTHORITY_CODES.items()],
         "evidence_snapshot": {"path": "snapshot.json", "sha256": digest(snapshot_path)},
-        "disclaimer": "Experimental WECA Demonstrator — not an adopted KRN. OSM bus and trunk matching is provisional, incomplete, and is not governed BODS evidence.",
+        "disclaimer": "Experimental WECA Demonstrator — not an adopted KRN. Classified Unnumbered is a C-road proxy; SRN exclusion follows the disclosed bounded policy; and all A37 sections are shown only as a provisional MRN road-number proxy even though the cited study says parts of A37 are MRN.",
     }
     (args.output / "area.json").write_text(json.dumps(area, indent=2) + "\n")
     print(f"wrote {len(features)} candidate sections to {snapshot_path}")

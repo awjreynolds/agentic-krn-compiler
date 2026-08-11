@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "snapshot_id": "synthetic-six-case-v1",
+  "snapshot_id": "synthetic-eight-case-v3",
   "captured_at": "2026-08-11T00:00:00Z",
-  "service_date": "2026-08-11",
+  "evidence_date": "2026-08-11",
   "sources": [
     {
       "id": "synthetic-road-source",
@@ -45,7 +45,7 @@
       {
         "type": "Feature",
         "id": "section-c-bus",
-        "properties": {"name": "Charlie Road", "road_classification": "C Road", "trunk_road": false, "bus_evidence": "traversed", "services": ["service-7"]},
+        "properties": {"name": "Charlie Road", "road_classification": "Classified Unnumbered", "trunk_road": false, "bus_evidence": "traversed", "services": ["service-7"]},
         "geometry": {"type": "LineString", "coordinates": [[-2.58, 51.45], [-2.57, 51.45]]}
       },
       {
@@ -56,10 +56,22 @@
       },
       {
         "type": "Feature",
+        "id": "section-a37-osm-trunk",
+        "properties": {"name": "A37", "road_number": "A37", "road_classification": "A Road", "strategic_road_network": false, "major_road_network": true, "major_road_network_basis": "provisional-road-number-proxy", "trunk_road": true, "trunk_evidence": "provisional-osm-highway-tag-spatial-adapter", "osm_highway": "trunk"},
+        "geometry": {"type": "LineString", "coordinates": [[-2.56, 51.451], [-2.55, 51.451]]}
+      },
+      {
+        "type": "Feature",
+        "id": "section-unclassified",
+        "properties": {"name": "Local Street", "road_classification": "Unclassified", "strategic_road_network": false},
+        "geometry": {"type": "LineString", "coordinates": [[-2.55, 51.452], [-2.54, 51.452]]}
+      },
+      {
+        "type": "Feature",
         "id": "section-gap",
         "properties": {"name": "Unknown Link", "road_classification": null, "trunk_road": null, "bus_evidence": "unknown", "services": []},
         "geometry": {"type": "LineString", "coordinates": [[-2.56, 51.45], [-2.55, 51.45]]}
-      }
+    }
     ]
   }
 }

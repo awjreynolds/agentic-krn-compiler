@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "policy_id": "weca-srn-exclusion-2026-08-11-v1",
+  "title": "Bounded WECA demonstrator SRN exclusion policy",
+  "area_id": "west-of-england-combined-authority",
+  "rules": {
+    "exclude_road_classifications": [
+      "Motorway"
+    ],
+    "exclude_road_numbers": [
+      "A36",
+      "A46"
+    ],
+    "provisional_mrn_proxy_road_numbers": [
+      "A37"
+    ]
+  },
+  "authoritative_sources": [
+    {
+      "title": "M4 to Dorset Coast: Strategic connectivity study",
+      "url": "https://nationalhighways.co.uk/media/qvqj0eda/m4-to-dorset-coast-strategic-study-v3.pdf",
+      "evidence": "National Highways identifies A36 and A46 as the existing SRN corridor and separately identifies parts of A37 as MRN."
+    },
+    {
+      "title": "Roads we manage",
+      "url": "https://nationalhighways.co.uk/roads-and-travel/road-projects/roads-we-manage/",
+      "evidence": "National Highways publishes the authoritative roads-we-manage context for England's motorways and major A-roads."
+    }
+  ],
+  "scope_note": "For this bounded POC, exclude every OS Open Roads Motorway feature and every A36 or A46 feature inside the three-authority area. Do not infer SRN membership from OpenStreetMap highway tags. Other numbered roads, including A37, are non-SRN unless this policy is deliberately revised against governed evidence.",
+  "mrn_proxy_note": "The study says only parts of A37 are MRN. Until governed section-level MRN geometry is added, this demonstrator labels every in-area A37 section as a provisional road-number proxy for the MRN map tier; this is intentionally broader than the authoritative statement and must not be read as definitive MRN designation.",
+  "limitation": "This policy is inspectable demonstrator configuration, not a definitive national SRN geometry dataset or adopted transport policy."
+}
