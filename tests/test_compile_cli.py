@@ -27,6 +27,8 @@ def test_compile_classifies_eight_case_snapshot(tmp_path: Path) -> None:
     snapshot = tmp_path / "snapshot.json"
     shutil.copyfile(FIXTURE / "area.json", area)
     shutil.copyfile(FIXTURE / "snapshot.json", snapshot)
+    shutil.copyfile(FIXTURE / "pdf-basemap.json", tmp_path / "pdf-basemap.json")
+    shutil.copyfile(FIXTURE / "pdf-basemap.png", tmp_path / "pdf-basemap.png")
     output = tmp_path / "reviewable-krn"
 
     result = subprocess.run(
@@ -88,9 +90,19 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
     provenance = json.loads((first_output / "provenance.json").read_text())
     assert provenance["evidence"]["evidence_date"] == "2026-08-11"
     assert provenance["inputs"] == {
-        "area_definition_sha256": "1c5083e3f08fadcf3990cc03d2ce1431c66877a7814c22074bff0b25d3867714",
+        "area_definition_sha256": "5ab2f1dfbfac47afccbfe1c21756937123de2e473b2d7aab72620c0f07a708ee",
         "evidence_snapshot_id": "synthetic-eight-case-v3",
         "evidence_snapshot_sha256": "4730e8be973facb5a4d44aa910af52cb06dd090a62c714c9644761303e110270",
+        "pdf_basemap_config_sha256": (
+            "dd88bc1644535faa10a46b82d1c05dac3aced825f344f63332cde484ec7b5a0b"
+        ),
+    }
+    assert provenance["pdf_basemap"]["image"] == {
+        "byte_size": 11028,
+        "height": 446,
+        "path": "pdf-basemap.png",
+        "sha256": "915999a4662860a1123f3a306decc66548fe1d2a2ea6691420123e45d16fbaa1",
+        "width": 640,
     }
     assert provenance["result_counts"] == {
         "total": 8,
@@ -115,6 +127,8 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
     reader = PdfReader(first_output / "review-report.pdf")
     assert len(reader.pages) == 1
     page = reader.pages[0]
+    assert len(page.images) == 1
+    assert page.images[0].image.size == (640, 446)
     width_mm = float(page.mediabox.width) / 72 * 25.4
     height_mm = float(page.mediabox.height) / 72 * 25.4
     assert width_mm == pytest.approx(841, abs=1)
@@ -131,8 +145,35 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
         "A37 is a provisional MRN road-number proxy",
         "Experimental demonstrator - not an adopted KRN.",
         "Contains OS data © Crown copyright and database right 2026",
+        "Synthetic fixture basemap - generated for compiler tests.",
+        "https://www.openstreetmap.org/copyright",
     ):
         assert expected in text
+
+
+def test_compile_fails_closed_when_pdf_basemap_bytes_do_not_match_sha256(
+    tmp_path: Path,
+) -> None:
+    fixture = tmp_path / "synthetic"
+    shutil.copytree(FIXTURE, fixture)
+    basemap = fixture / "pdf-basemap.png"
+    basemap.write_bytes(basemap.read_bytes() + b"tampered")
+    output = tmp_path / "reviewable-krn"
+
+    result = subprocess.run(
+        ["krn", "compile", str(fixture / "area.json"), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert result.stderr == (
+        "krn: error: PDF basemap image SHA-256 mismatch: expected "
+        "915999a4662860a1123f3a306decc66548fe1d2a2ea6691420123e45d16fbaa1, "
+        "observed caf9c0d6460fec13598883949a3347db469bc318f77fce60a300043e477ef0f2\n"
+    )
+    assert not output.exists()
 
 
 def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> None:

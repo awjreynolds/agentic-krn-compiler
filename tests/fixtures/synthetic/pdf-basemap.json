@@ -1,0 +1,28 @@
+{
+  "attribution": "Synthetic fixture basemap - generated for compiler tests.",
+  "captured_at": "2026-08-11T00:00:00Z",
+  "geographic_bounds_wgs84": {
+    "east": -2.52,
+    "north": 51.47487921522328,
+    "south": 51.42710828859714,
+    "west": -2.63
+  },
+  "id": "synthetic-pdf-basemap-v1",
+  "image": {
+    "byte_size": 11028,
+    "height": 446,
+    "path": "pdf-basemap.png",
+    "sha256": "915999a4662860a1123f3a306decc66548fe1d2a2ea6691420123e45d16fbaa1",
+    "width": 640
+  },
+  "licence": "Project test fixture",
+  "licence_url": "https://example.test/synthetic-basemap-licence",
+  "openstreetmap_copyright_url": "https://www.openstreetmap.org/copyright",
+  "projection": "EPSG:3857",
+  "provider": "agentic-krn-compiler tests",
+  "schema_version": 1,
+  "source_request_count": 0,
+  "source_url": "https://example.test/synthetic-basemap",
+  "source_zoom": null,
+  "style": "synthetic-light"
+}

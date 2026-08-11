@@ -36,7 +36,9 @@ audit, legal finding, service plan, prioritisation exercise, or investment case.
 generalised centreline data, and the bounded SRN/MRN policy must be reviewed before reuse.
 
 Source acknowledgements: Contains OS data © Crown copyright and database right 2026.
-The review map basemap is © OpenStreetMap contributors.
+The PDF uses a pinned [Wikimedia Maps/OSM basemap](examples/weca/evidence/pdf-basemap.json),
+licensed as a static map image under CC BY-SA 4.0, with map data © OpenStreetMap contributors
+under ODbL. The interactive review map uses live OpenStreetMap tiles when online.
 
 ## Install and compile
 
@@ -52,11 +54,14 @@ The output directory always contains:
 
 - `network.geojson`: every candidate KRN Section with its decision, reason and evidence fields;
 - `provenance.json`: SHA-256-bound inputs, source attribution, counts and artifact fingerprint;
-- `review-report.pdf`: deterministic single-page A1 landscape vector map and five-category legend;
+- `review-report.pdf`: deterministic single-page A1 landscape map with a SHA-256-verified local
+  raster basemap, five vector road overlays and a five-category legend;
 - `review-map/index.html`: deterministic static interactive review map and downloads.
 
-The Area Definition records the expected SHA-256 of `snapshot.json`. Compilation stops if the
-snapshot bytes differ.
+The Area Definition records expected SHA-256 values for `snapshot.json` and the PDF basemap
+config. The config records the basemap PNG hash, bounds, dimensions, projection, source URL,
+licence and attribution. Compilation stops if any governed bytes differ. It never fetches a
+basemap at compile time, so repeated PDF compilation is deterministic and works offline.
 
 ## Reproduce the checked-in WECA site
 
@@ -68,9 +73,16 @@ uv run python scripts/build_weca_snapshot.py \
   --open-roads ../banes-satn/data/governed/weca-os-open-roads-2026-04-07.geojson \
   --boundaries ../banes-satn/data/snapshots/weca-osm-current/boundary.geojson \
   --srn-policy examples/weca/source/weca-srn-policy.json \
+  --pdf-basemap-config examples/weca/evidence/pdf-basemap.json \
   --output examples/weca/evidence
 uv run krn compile examples/weca/evidence/area.json --output docs
 ```
+
+The checked-in basemap was acquired once from the Wikimedia Maps static-image endpoint with
+[`scripts/acquire_pdf_basemap.py`](scripts/acquire_pdf_basemap.py). That acquisition path is
+separate from compilation and refuses to overwrite an existing pinned asset. Its inspectable
+metadata records the single request, exact source URL, capture time, Web Mercator bounds,
+2996 x 2088 pixel size, byte size and SHA-256.
 
 Serve it locally (opening the HTML directly also works because the map data is embedded):
 
