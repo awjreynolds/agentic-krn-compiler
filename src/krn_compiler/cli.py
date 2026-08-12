@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import itertools
 import json
 import math
 from io import BytesIO
@@ -24,12 +25,12 @@ from krn_compiler import __version__
 MAP_COLOURS = {
     "mrn": "#005A9C",
     "a-road": "#007A5E",
+    "motorway": "#0057B8",
     "b-road-served": "#8C510A",
     "b-road-no-bus": "#8C510A",
     "c-road-served": "#8E2F63",
     "c-road-no-bus": "#8E2F63",
     "unclassified-served": "#6B4FA1",
-    "srn": "#C4451C",
 }
 
 MAP_DASH_ARRAYS = {
@@ -40,7 +41,7 @@ MAP_DASH_ARRAYS = {
     "c-road-served": None,
     "c-road-no-bus": "7 5",
     "unclassified-served": None,
-    "srn": None,
+    "motorway": None,
     "other-excluded": "7 5",
     "evidence-gap": "7 5",
 }
@@ -62,15 +63,17 @@ def _sha256(content: bytes) -> str:
 
 def _decision(properties: dict[str, Any]) -> tuple[str, str]:
     strategic_road_network = properties.get("strategic_road_network", properties.get("trunk_road"))
+    classification = properties.get("road_classification")
+    if classification == "Motorway":
+        return "excluded", "strategic-road-network"
+    if classification == "A Road":
+        return "included", "eligible-a-road"
     if strategic_road_network is True:
         return "excluded", "strategic-road-network"
-    classification = properties.get("road_classification")
     if classification is None:
         return "evidence_gap", "road-classification-unknown"
     if strategic_road_network is None:
         return "evidence_gap", "strategic-road-network-status-unknown"
-    if classification == "A Road":
-        return "included", "eligible-a-road"
     if classification in {"B Road", "C Road", "Classified Unnumbered", "Unclassified"}:
         if properties.get("bus_policy_active") is not True:
             if classification == "Unclassified":
@@ -89,6 +92,8 @@ def _decision(properties: dict[str, Any]) -> tuple[str, str]:
 
 
 def _network_tier(properties: dict[str, Any], decision: str) -> str | None:
+    if properties.get("road_classification") == "Motorway":
+        return "motorway"
     if decision != "included":
         return None
     if properties.get("major_road_network") is True:
@@ -135,10 +140,8 @@ def _pdf_category(feature: dict[str, Any]) -> str | None:
     properties = feature["properties"]
     if properties.get("bus_layer") in MAP_COLOURS:
         return properties["bus_layer"]
-    if properties["decision"] == "included":
+    if properties.get("network_tier") in MAP_COLOURS:
         return properties["network_tier"]
-    if properties["reason"] == "strategic-road-network":
-        return "srn"
     return None
 
 
@@ -148,6 +151,23 @@ def _lines(geometry: dict[str, Any]) -> list[list[list[float]]]:
     if geometry["type"] == "MultiLineString":
         return geometry["coordinates"]
     return []
+
+
+def _geodesic_length_km(geometry: dict[str, Any]) -> float:
+    """Return a deterministic WGS84 polyline length using the haversine formula."""
+    radius_km = 6371.0088
+    total = 0.0
+    for line in _lines(geometry):
+        for (lon1, lat1), (lon2, lat2) in itertools.pairwise(line):
+            lat1_r, lat2_r = math.radians(lat1), math.radians(lat2)
+            delta_lat = lat2_r - lat1_r
+            delta_lon = math.radians(lon2 - lon1)
+            haversine = (
+                math.sin(delta_lat / 2) ** 2
+                + math.cos(lat1_r) * math.cos(lat2_r) * math.sin(delta_lon / 2) ** 2
+            )
+            total += 2 * radius_km * math.asin(math.sqrt(min(1.0, haversine)))
+    return total
 
 
 def _ascii_hyphens(value: str) -> str:
@@ -313,6 +333,89 @@ def _clipped_features(
     return features
 
 
+def _load_bus_route_overlay(
+    snapshot_path: Path,
+    snapshot: dict[str, Any],
+    governed_union: BaseGeometry,
+    governed_inner: BaseGeometry,
+) -> tuple[dict[str, Any], bytes, str] | None:
+    """Verify and defensively clip the independent scheduled-bus route sidecar."""
+    bus_evidence = snapshot.get("bus_evidence")
+    if not isinstance(bus_evidence, dict) or not bus_evidence.get("route_overlay"):
+        return None
+    reference = bus_evidence["route_overlay"]
+    if not isinstance(reference, dict):
+        raise ValueError("Bus route overlay reference must be an object")  # noqa: TRY004
+    relative_path = Path(str(reference.get("path", "")))
+    if not str(relative_path) or relative_path.is_absolute() or ".." in relative_path.parts:
+        raise ValueError("Bus route overlay path must be a safe relative path")
+    overlay_path = snapshot_path.parent / relative_path
+    overlay_bytes = overlay_path.read_bytes()
+    observed_sha = _sha256(overlay_bytes)
+    if observed_sha != reference.get("sha256"):
+        raise ValueError(
+            f"Bus route overlay SHA-256 mismatch: expected {reference.get('sha256')}, observed {observed_sha}"
+        )
+    if len(overlay_bytes) != reference.get("byte_size"):
+        raise ValueError("Bus route overlay byte size does not match its evidence reference")
+    collection = json.loads(overlay_bytes)
+    if collection.get("type") != "FeatureCollection" or not isinstance(
+        collection.get("features"), list
+    ):
+        raise ValueError("Bus route overlay must be a GeoJSON FeatureCollection")
+    if len(collection["features"]) != reference.get("feature_count"):
+        raise ValueError("Bus route overlay feature count does not match its evidence reference")
+    clipped_features: list[dict[str, Any]] = []
+    for source_feature in collection["features"]:
+        if not isinstance(source_feature, dict) or not source_feature.get("id"):
+            raise ValueError("Bus route overlay features must have stable IDs")
+        geometry = source_feature.get("geometry")
+        if not isinstance(geometry, dict) or geometry.get("type") not in {
+            "LineString",
+            "MultiLineString",
+        }:
+            raise ValueError("Bus route overlay features must be LineString or MultiLineString")
+        properties = source_feature.get("properties")
+        if not isinstance(properties, dict) or not properties.get("shape_id"):
+            raise ValueError("Bus route overlay features must retain a shape_id")
+        if not properties.get("service_date") or not properties.get("source_id"):
+            raise ValueError("Bus route overlay features must retain service_date and source_id")
+        routes = properties.get("routes")
+        if (
+            not isinstance(routes, list)
+            or not routes
+            or any(
+                not isinstance(route, dict)
+                or not route.get("route_id")
+                or not route.get("route_short_name")
+                for route in routes
+            )
+        ):
+            raise ValueError("Bus route overlay features must retain route IDs and names")
+        source_geometry = shape(geometry)
+        clipped = source_geometry.intersection(governed_union)
+        fragments = _line_fragments(clipped)
+        if any(not fragment.covered_by(governed_union) for fragment in fragments):
+            clipped = source_geometry.intersection(governed_inner)
+            fragments = _line_fragments(clipped)
+        fragments.sort(key=lambda fragment: tuple(tuple(point) for point in fragment.coords))
+        for index, fragment in enumerate(fragments, start=1):
+            feature_id = str(source_feature["id"])
+            if len(fragments) > 1:
+                feature_id = f"{feature_id}--fragment-{index:03d}"
+            clipped_features.append(
+                {
+                    "type": "Feature",
+                    "id": feature_id,
+                    "properties": dict(properties),
+                    "geometry": mapping(fragment),
+                }
+            )
+    clipped_features.sort(key=lambda feature: feature["id"])
+    result = {"type": "FeatureCollection", "features": clipped_features}
+    return result, _geojson_bytes(result), relative_path.as_posix()
+
+
 def _review_report_pdf(
     area: dict[str, Any],
     snapshot: dict[str, Any],
@@ -432,7 +535,7 @@ def _review_report_pdf(
             "unclassified-served": 1.3,
             "a-road": 2.1,
             "mrn": 2.8,
-            "srn": 3.4,
+            "motorway": 3.4,
         }
         for category in (
             "c-road-no-bus",
@@ -442,7 +545,7 @@ def _review_report_pdf(
             "unclassified-served",
             "a-road",
             "mrn",
-            "srn",
+            "motorway",
         ):
             path = canvas.beginPath()
             for line in lines_by_category[category]:
@@ -521,7 +624,7 @@ def _review_report_pdf(
         "c-road-served": "C roads - current scheduled bus service",
         "c-road-no-bus": "C roads - no confirmed current scheduled bus service",
         "unclassified-served": "Bus-qualified Unclassified roads",
-        "srn": "SRN - Excluded from KRN",
+        "motorway": "Motorways - Excluded from KRN",
     }
     row_y = legend_bottom + legend_height - 88
     for category in (
@@ -532,7 +635,7 @@ def _review_report_pdf(
         "c-road-served",
         "c-road-no-bus",
         "unclassified-served",
-        "srn",
+        "motorway",
     ):
         canvas.setStrokeColor(HexColor(MAP_COLOURS[category]))
         canvas.setLineWidth(5)
@@ -706,15 +809,15 @@ def _review_map_html(
             "default_visible": True,
         },
         {
-            "key": "srn",
-            "label": "SRN — Excluded from KRN",
+            "key": "motorway",
+            "label": "Motorways — excluded from KRN",
             "decision": "excluded",
-            "network_tier": None,
+            "network_tier": "motorway",
             "bus_layer": None,
             "reason": "strategic-road-network",
             "exclude_reason": None,
-            "colour": MAP_COLOURS["srn"],
-            "dash_array": MAP_DASH_ARRAYS["srn"],
+            "colour": MAP_COLOURS["motorway"],
+            "dash_array": MAP_DASH_ARRAYS["motorway"],
             "default_visible": True,
         },
         {
@@ -742,16 +845,59 @@ def _review_map_html(
             "default_visible": False,
         },
     ]
+
+    def matches(feature: dict[str, Any], definition: dict[str, Any]) -> bool:
+        properties = feature["properties"]
+        if properties["decision"] != definition["decision"]:
+            return False
+        network_tier = definition["network_tier"]
+        if network_tier is not None and properties.get("network_tier") != network_tier:
+            return False
+        if "bus_layer" in definition:
+            bus_layer = definition["bus_layer"]
+            observed_bus_layer = properties.get("bus_layer")
+            if bus_layer is None:
+                if observed_bus_layer is not None:
+                    return False
+            elif observed_bus_layer != bus_layer:
+                return False
+        reason = definition["reason"]
+        if reason is not None and properties["reason"] != reason:
+            return False
+        exclude_reason = definition["exclude_reason"]
+        return exclude_reason is None or properties["reason"] != exclude_reason
+
+    for definition in layer_definitions:
+        if definition.get("data_source") == "bus-routes":
+            continue
+        clipped_length_km = sum(
+            _geodesic_length_km(feature["geometry"])
+            for feature in network["features"]
+            if matches(feature, definition)
+        )
+        definition["label"] = f"{definition['label']} ({clipped_length_km:.1f} km)"
+
+    route_overlay = (snapshot.get("bus_evidence") or {}).get("route_overlay")
+    if route_overlay:
+        service_date = snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))
+        layer_definitions.append(
+            {
+                "key": "scheduled-bus-routes",
+                "label": f"Scheduled bus routes — {service_date}",
+                "data_source": "bus-routes",
+                "path": f"../{Path(str(route_overlay['path'])).as_posix()}",
+                "decision": None,
+                "network_tier": None,
+                "bus_layer": None,
+                "reason": None,
+                "exclude_reason": None,
+                "colour": "#D12C75",
+                "dash_array": None,
+                "default_visible": False,
+            }
+        )
     layer_data = json.dumps(layer_definitions, separators=(",", ":"), ensure_ascii=False).replace(
         "</", "<\\/"
-    )
-    legend = "".join(
-        f'<p><span style="border:0;border-top:.4rem '
-        f"{'dashed' if definition['dash_array'] else 'solid'} {definition['colour']};"
-        f'background:transparent"></span>'
-        f"{html.escape(definition['label'])}"
-        f"{'' if definition['default_visible'] else ' — optional review layer'}</p>"
-        for definition in layer_definitions
     )
     data = json.dumps(network, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     boundary_data = json.dumps(
@@ -781,25 +927,18 @@ def _review_map_html(
     .count {{ padding: .6rem .3rem; border-radius: .4rem; text-align: center; font-weight: 700; }}
     .included {{ background: #d6f5df; color: #12612c; }} .excluded {{ background: #e7eaee; color: #454d58; }}
     .evidence-gap {{ background: #fff0c2; color: #705100; }}
-    .legend span {{ display: inline-block; width: 1rem; height: .4rem; margin-right: .4rem; vertical-align: middle; border: 1px solid #172133; }}
-    .legend p {{ margin: .35rem 0; }}
-    .leaflet-control-layers {{
-      width: min(20rem, calc(100vw - 2rem));
-      max-width: calc(100vw - 2rem);
-      max-height: min(28rem, calc(100vh - 8rem));
-      overflow-x: hidden;
-      overflow-y: auto;
-    }}
-    .leaflet-control-layers label {{ display: flex; align-items: flex-start; min-width: 0; }}
-    .leaflet-control-layers label > span:last-child {{ min-width: 0; overflow-wrap: anywhere; }}
-    .layer-swatch {{ display: inline-block; width: 1.5rem; height: .25rem; margin: .65rem .45rem 0 .2rem; vertical-align: top; border-radius: .1rem; flex: 0 0 1.5rem; }}
+    .layer-selector {{ display: grid; gap: .15rem; }}
+    .layer-option {{ display: grid; grid-template-columns: auto 1.5rem minmax(0, 1fr); align-items: center; gap: .45rem; padding: .25rem 0; cursor: pointer; }}
+    .layer-option input {{ width: 1rem; height: 1rem; margin: 0; }}
+    .layer-option span:last-child {{ overflow-wrap: anywhere; }}
+    .layer-swatch {{ display: inline-block; width: 1.5rem; height: 0; border-radius: .1rem; }}
+    .layer-error {{ min-height: 1.5rem; color: #a61b1b; font-weight: 600; }}
     ul {{ padding-left: 1.2rem; }} .downloads a {{ margin-right: .8rem; }}
     .disclaimer {{ padding: .7rem; border-left: .3rem solid #d29a00; background: #fff8df; }}
     footer {{ padding: .8rem 1.5rem; color: #4a5565; }}
     @media (max-width: 760px) {{
       html, body {{ height: auto; }} body {{ display: block; overflow: auto; }}
       main {{ grid-template-columns: 1fr; }} aside {{ overflow: visible; }} #map {{ min-height: 58vh; height: 58vh; }}
-      .leaflet-control-layers {{ width: calc(100vw - 2rem); max-width: calc(100vw - 2rem); max-height: 42vh; font-size: .9rem; }}
     }}
   </style>
 </head>
@@ -812,19 +951,14 @@ def _review_map_html(
         <div class="count excluded">{counts["excluded"]} excluded</div>
         <div class="count evidence-gap">{counts["evidence_gap"]} evidence gap</div>
       </div>
-      <h2>How the rule works</h2>
-      <p>Non-SRN MRN and A roads are included strategically. B, C and Unclassified roads are
-      included only when an active fixed-route scheduled bus shape is unambiguously matched to
-      the road for the declared service date. Frequency, stops alone, AVL and demand-responsive
-      services do not qualify. A negative is phrased as <strong>no confirmed current scheduled bus
-      service</strong>; it is not a claim that no service exists.</p>
-      <p class="legacy-policy-note">Non-SRN A/MRN roads qualify strategically. B and C roads are
-      classified descriptively and qualify only when dated scheduled-bus path evidence is
-      confirmed. <strong>Classified Unnumbered</strong> is the C-road proxy; Unclassified roads
-      enter only when bus-qualified (otherwise Unclassified roads are excluded). Roads identified
-      by governed SRN evidence remain excluded.</p>
-      <p><strong>Service date:</strong> {html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}</p>
-      <h2>Map layers</h2><div class="legend">{legend}</div>
+      <h2>Rule</h2>
+      <p class="rule-summary">MRN and all A roads qualify; motorways are shown separately and
+      excluded. B, C and Unclassified roads qualify only where a fixed-route scheduled bus shape is
+      confirmed on <strong>{html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}</strong>.
+      Solid B/C lines are confirmed; dashed lines mean no confirmed service.</p>
+      <h2>Layers</h2>
+      <div id="layer-selector" class="layer-selector" role="group" aria-label="Map layers"></div>
+      <p id="layer-error" class="layer-error" role="status" aria-live="polite"></p>
       <h2>Downloads</h2>
       <p class="downloads"><a href="../network.geojson" download>GeoJSON</a>
       <a href="../provenance.json" download>Provenance</a>
@@ -861,10 +995,68 @@ def _review_map_html(
           : feature.properties.bus_layer === definition.bus_layer)) &&
       (definition.reason === null || feature.properties.reason === definition.reason) &&
       (definition.exclude_reason === null || feature.properties.reason !== definition.exclude_reason);
-    const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road',
+    const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road', motorway:'Motorway',
                         'b-road':'B road', 'c-road':'C road', 'unclassified':'Unclassified'}};
-    const overlays = {{}};
+    const selector = document.getElementById('layer-selector');
+    const layerError = document.getElementById('layer-error');
+    const escapeHtml = value => String(value).replace(/[&<>\"']/g, character =>
+      ({{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}}[character]));
     for (const definition of layerDefinitions) {{
+      if (definition.data_source === 'bus-routes') {{
+        let routeLayer = null;
+        let routeDataPromise = null;
+        const option = document.createElement('label');
+        option.className = 'layer-option';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = false;
+        input.dataset.layerKey = definition.key;
+        const swatch = document.createElement('span');
+        swatch.className = 'layer-swatch';
+        swatch.setAttribute('aria-hidden', 'true');
+        swatch.style.borderTop = `.25rem solid ${{definition.colour}}`;
+        const label = document.createElement('span');
+        label.textContent = definition.label;
+        option.append(input, swatch, label);
+        selector.append(option);
+        input.addEventListener('change', async () => {{
+          layerError.textContent = '';
+          if (!input.checked) {{
+            if (routeLayer) map.removeLayer(routeLayer);
+            return;
+          }}
+          try {{
+            if (routeLayer) {{
+              routeLayer.addTo(map);
+              return;
+            }}
+            routeDataPromise ||= fetch(definition.path).then(response => {{
+              if (!response.ok) throw new Error(`HTTP ${{response.status}}`);
+              return response.json();
+            }});
+            const routeData = await routeDataPromise;
+            if (!input.checked) return;
+            routeLayer = L.geoJSON(routeData, {{
+              style: {{color: definition.colour, weight: 4, opacity: .9}},
+              onEachFeature: (feature, featureLayer) => {{
+                const properties = feature.properties || {{}};
+                const names = (properties.route_short_names || []).map(escapeHtml).join(', ') || 'not recorded';
+                const ids = (properties.route_ids || []).map(escapeHtml).join(', ') || 'not recorded';
+                featureLayer.bindPopup(`<strong>Scheduled bus route</strong><br>` +
+                  `Route names: ${{names}}<br>Route IDs: ${{ids}}<br>` +
+                  `Shape: ${{escapeHtml(properties.shape_id || feature.id)}}<br>` +
+                  `Service date: ${{escapeHtml(properties.service_date || 'not declared')}}<br>` +
+                  `Source: ${{escapeHtml(properties.source_id || 'not recorded')}}`);
+              }}
+            }});
+            routeLayer.addTo(map);
+          }} catch (error) {{
+            input.checked = false;
+            layerError.textContent = `Scheduled bus route overlay unavailable: ${{error.message}}`;
+          }}
+        }});
+        continue;
+      }}
       const layer = L.geoJSON(data, {{
         filter: feature => matches(feature, definition),
         style: {{color: definition.colour, weight: definition.decision === 'included' ? 5 : 4,
@@ -896,12 +1088,25 @@ def _review_map_html(
             `Reason: ${{properties.reason}}`);
         }}
       }});
-      const swatchStyle = `border-top: .25rem ${{definition.dash_array ? 'dashed' : 'solid'}} ${{definition.colour}}`;
-      const controlLabel = `<span class="layer-swatch" style="${{swatchStyle}}" aria-hidden="true"></span>${{definition.label}}`;
-      overlays[controlLabel] = layer;
+      const option = document.createElement('label');
+      option.className = 'layer-option';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = definition.default_visible;
+      input.dataset.layerKey = definition.key;
+      input.addEventListener('change', () => {{
+        if (input.checked) layer.addTo(map); else map.removeLayer(layer);
+      }});
+      const swatch = document.createElement('span');
+      swatch.className = 'layer-swatch';
+      swatch.setAttribute('aria-hidden', 'true');
+      swatch.style.borderTop = `.25rem ${{definition.dash_array ? 'dashed' : 'solid'}} ${{definition.colour}}`;
+      const label = document.createElement('span');
+      label.textContent = definition.label;
+      option.append(input, swatch, label);
+      selector.append(option);
       if (definition.default_visible) layer.addTo(map);
     }}
-    L.control.layers(null, overlays, {{collapsed: false, position: 'topright'}}).addTo(map);
     const bounds = boundaryLayer.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds.pad(.08)); else map.setView([51.45,-2.6], 10);
   </script>
@@ -928,6 +1133,9 @@ def _compile(area_path: Path, output: Path) -> None:
         )
     snapshot = json.loads(snapshot_bytes)
     governed_inner = governed_union.buffer(-1e-9)
+    bus_route_overlay = _load_bus_route_overlay(
+        snapshot_path, snapshot, governed_union, governed_inner
+    )
     features = []
     service_date = snapshot.get("service_date", snapshot.get("evidence_date"))
     for source_feature in snapshot["road_sections"]["features"]:
@@ -950,6 +1158,13 @@ def _compile(area_path: Path, output: Path) -> None:
     review_map.mkdir(exist_ok=True)
     network_bytes = _geojson_bytes(network)
     (output / "network.geojson").write_bytes(network_bytes)
+    bus_route_bytes = None
+    bus_route_relative_path = None
+    if bus_route_overlay is not None:
+        _, bus_route_bytes, bus_route_relative_path = bus_route_overlay
+        bus_route_output = output / bus_route_relative_path
+        bus_route_output.parent.mkdir(parents=True, exist_ok=True)
+        bus_route_output.write_bytes(bus_route_bytes)
     pdf_bytes = _review_report_pdf(
         area,
         snapshot,
@@ -1006,6 +1221,17 @@ def _compile(area_path: Path, output: Path) -> None:
             "review-report.pdf": _sha256(pdf_bytes),
         },
     }
+    if bus_route_bytes is not None and bus_route_relative_path is not None:
+        provenance["artifacts"][bus_route_relative_path] = _sha256(bus_route_bytes)
+        provenance["evidence"]["bus_evidence"] = {
+            **(provenance["evidence"].get("bus_evidence") or {}),
+            "compiled_route_overlay": {
+                "path": bus_route_relative_path,
+                "sha256": _sha256(bus_route_bytes),
+                "byte_size": len(bus_route_bytes),
+                "feature_count": len(bus_route_overlay[0]["features"]),
+            },
+        }
     (output / "provenance.json").write_bytes(_json_bytes(provenance))
 
 

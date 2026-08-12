@@ -53,7 +53,7 @@ def test_published_layer_semantics_partition_production_features(tmp_path: Path)
         "c-road-served",
         "c-road-no-bus",
         "unclassified-served",
-        "srn",
+        "motorway",
     }
     primary = [definition for definition in layers if definition["key"] in primary_keys]
     assert {definition["key"] for definition in primary} == primary_keys
