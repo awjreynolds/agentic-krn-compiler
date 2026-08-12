@@ -7,9 +7,170 @@ from pathlib import Path
 
 import pytest
 from pypdf import PdfReader
+from shapely.geometry import shape
 
 FIXTURE = Path(__file__).parent / "fixtures" / "synthetic"
 WECA_AREA = Path(__file__).parents[1] / "examples" / "weca" / "evidence" / "area.json"
+
+
+def _write_json(path: Path, value: object) -> str:
+    content = (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+    path.write_bytes(content)
+    return hashlib.sha256(content).hexdigest()
+
+
+def test_compile_hard_clips_every_section_to_the_governed_boundary(tmp_path: Path) -> None:
+    boundary = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"name": "Test Authority", "code": "TEST001"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [
+                        [
+                            [-2.62, 51.44],
+                            [-2.54, 51.44],
+                            [-2.54, 51.46],
+                            [-2.62, 51.46],
+                            [-2.62, 51.44],
+                        ],
+                        [
+                            [-2.59, 51.447],
+                            [-2.57, 51.447],
+                            [-2.57, 51.453],
+                            [-2.59, 51.453],
+                            [-2.59, 51.447],
+                        ],
+                    ],
+                },
+            }
+        ],
+    }
+    boundary_sha = _write_json(tmp_path / "boundary.geojson", boundary)
+    boundary_config = {
+        "schema_version": 1,
+        "id": "synthetic-governed-boundary",
+        "geometry_path": "boundary.geojson",
+        "geometry_sha256": boundary_sha,
+        "geometry_byte_size": (tmp_path / "boundary.geojson").stat().st_size,
+        "source_url": "https://example.test/boundary",
+        "licence": "Test fixture",
+        "attribution": "Synthetic governed boundary fixture.",
+        "authorities": [{"code": "TEST001", "name": "Test Authority"}],
+    }
+    boundary_config_sha = _write_json(tmp_path / "boundary.json", boundary_config)
+    snapshot = {
+        "schema_version": 1,
+        "snapshot_id": "hard-boundary-cases-v1",
+        "captured_at": "2026-08-12T00:00:00Z",
+        "evidence_date": "2026-08-12",
+        "sources": [],
+        "road_sections": {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "id": "inside",
+                    "properties": {
+                        "road_classification": "A Road",
+                        "strategic_road_network": False,
+                    },
+                    "geometry": {
+                        "type": "LineString",
+                        "coordinates": [[-2.61, 51.445], [-2.60, 51.445]],
+                    },
+                },
+                {
+                    "type": "Feature",
+                    "id": "outside",
+                    "properties": {
+                        "road_classification": "B Road",
+                        "strategic_road_network": False,
+                    },
+                    "geometry": {
+                        "type": "LineString",
+                        "coordinates": [[-2.70, 51.445], [-2.69, 51.445]],
+                    },
+                },
+                {
+                    "type": "Feature",
+                    "id": "crossing",
+                    "properties": {
+                        "road_classification": "B Road",
+                        "strategic_road_network": False,
+                        "evidence": "retained",
+                    },
+                    "geometry": {
+                        "type": "LineString",
+                        "coordinates": [[-2.63, 51.445], [-2.61, 51.445]],
+                    },
+                },
+                {
+                    "type": "Feature",
+                    "id": "multiple",
+                    "properties": {
+                        "road_classification": "C Road",
+                        "strategic_road_network": False,
+                    },
+                    "geometry": {
+                        "type": "MultiLineString",
+                        "coordinates": [
+                            [[-2.61, 51.45], [-2.55, 51.45]],
+                            [[-2.60, 51.455], [-2.56, 51.455]],
+                        ],
+                    },
+                },
+            ],
+        },
+    }
+    snapshot_sha = _write_json(tmp_path / "snapshot.json", snapshot)
+    shutil.copyfile(FIXTURE / "pdf-basemap.json", tmp_path / "pdf-basemap.json")
+    shutil.copyfile(FIXTURE / "pdf-basemap.png", tmp_path / "pdf-basemap.png")
+    area = {
+        "schema_version": 1,
+        "area_id": "synthetic-area",
+        "name": "Synthetic governed area",
+        "authorities": [{"code": "TEST001", "name": "Test Authority"}],
+        "boundary": {"config_path": "boundary.json", "config_sha256": boundary_config_sha},
+        "evidence_snapshot": {"path": "snapshot.json", "sha256": snapshot_sha},
+        "pdf_basemap": {
+            "config_path": "pdf-basemap.json",
+            "config_sha256": hashlib.sha256(
+                (FIXTURE / "pdf-basemap.json").read_bytes()
+            ).hexdigest(),
+        },
+        "disclaimer": "Synthetic fixture.",
+    }
+    _write_json(tmp_path / "area.json", area)
+    output = tmp_path / "output"
+
+    result = subprocess.run(
+        ["krn", "compile", str(tmp_path / "area.json"), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    network = json.loads((output / "network.geojson").read_text())
+    features = {feature["id"]: feature for feature in network["features"]}
+    assert set(features) == {
+        "inside",
+        "crossing",
+        "multiple--fragment-001",
+        "multiple--fragment-002",
+        "multiple--fragment-003",
+    }
+    assert features["crossing"]["geometry"]["coordinates"] == [[-2.62, 51.445], [-2.61, 51.445]]
+    assert features["crossing"]["properties"]["evidence"] == "retained"
+    governed = shape(boundary["features"][0]["geometry"])
+    assert all(governed.covers(shape(feature["geometry"])) for feature in features.values())
+    assert (
+        sum(shape(feature["geometry"]).difference(governed).length for feature in features.values())
+        == 0.0
+    )
 
 
 def _contrast_with_white(colour: str) -> float:
@@ -29,6 +190,8 @@ def test_compile_classifies_eight_case_snapshot(tmp_path: Path) -> None:
     shutil.copyfile(FIXTURE / "snapshot.json", snapshot)
     shutil.copyfile(FIXTURE / "pdf-basemap.json", tmp_path / "pdf-basemap.json")
     shutil.copyfile(FIXTURE / "pdf-basemap.png", tmp_path / "pdf-basemap.png")
+    shutil.copyfile(FIXTURE / "boundary.json", tmp_path / "boundary.json")
+    shutil.copyfile(FIXTURE / "boundary.geojson", tmp_path / "boundary.geojson")
     output = tmp_path / "reviewable-krn"
 
     result = subprocess.run(
@@ -90,7 +253,13 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
     provenance = json.loads((first_output / "provenance.json").read_text())
     assert provenance["evidence"]["evidence_date"] == "2026-08-11"
     assert provenance["inputs"] == {
-        "area_definition_sha256": "5ab2f1dfbfac47afccbfe1c21756937123de2e473b2d7aab72620c0f07a708ee",
+        "area_definition_sha256": "e37b74f72127ce7dfb95740ccfb1b72f4a1f568071799bc6c8db97d9610bbcd7",
+        "area_boundary_config_sha256": (
+            "a5135c2ac23f65b553ad434dae2a7965cbe5e7fb86418f511c79778965c4a742"
+        ),
+        "area_boundary_geometry_sha256": (
+            "70e1b4a3c4864d27f1b743b2c1d2259ffb8dc0e49d0169a22c61e9fd47c00d80"
+        ),
         "evidence_snapshot_id": "synthetic-eight-case-v3",
         "evidence_snapshot_sha256": "4730e8be973facb5a4d44aa910af52cb06dd090a62c714c9644761303e110270",
         "pdf_basemap_config_sha256": (
@@ -172,6 +341,50 @@ def test_compile_fails_closed_when_pdf_basemap_bytes_do_not_match_sha256(
         "krn: error: PDF basemap image SHA-256 mismatch: expected "
         "915999a4662860a1123f3a306decc66548fe1d2a2ea6691420123e45d16fbaa1, "
         "observed caf9c0d6460fec13598883949a3347db469bc318f77fce60a300043e477ef0f2\n"
+    )
+    assert not output.exists()
+
+
+def test_compile_fails_closed_when_boundary_bytes_do_not_match_sha256(tmp_path: Path) -> None:
+    fixture = tmp_path / "synthetic"
+    shutil.copytree(FIXTURE, fixture)
+    boundary = fixture / "boundary.geojson"
+    boundary.write_bytes(boundary.read_bytes() + b"tampered")
+    output = tmp_path / "reviewable-krn"
+
+    result = subprocess.run(
+        ["krn", "compile", str(fixture / "area.json"), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert result.stderr.startswith("krn: error: Area boundary geometry SHA-256 mismatch:")
+    assert not output.exists()
+
+
+def test_compile_fails_closed_when_boundary_authorities_do_not_match_area(
+    tmp_path: Path,
+) -> None:
+    fixture = tmp_path / "synthetic"
+    shutil.copytree(FIXTURE, fixture)
+    area_path = fixture / "area.json"
+    area = json.loads(area_path.read_text())
+    area["authorities"] = [{"code": "OTHER", "name": "Other Authority"}]
+    _write_json(area_path, area)
+    output = tmp_path / "reviewable-krn"
+
+    result = subprocess.run(
+        ["krn", "compile", str(area_path), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert result.stderr == (
+        "krn: error: Area boundary authorities do not exactly match the Area Definition\n"
     )
     assert not output.exists()
 
@@ -274,14 +487,24 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
 
     provenance = json.loads((output / "provenance.json").read_text())
     assert provenance["result_counts"] == {
-        "total": 9301,
-        "included": 8895,
-        "excluded": 406,
+        "total": 12233,
+        "included": 11791,
+        "excluded": 442,
         "evidence_gap": 0,
     }
     features = json.loads((output / "network.geojson").read_text())["features"]
+    boundary_features = json.loads((WECA_AREA.parent / "boundary.geojson").read_text())["features"]
+    governed = shape(boundary_features[0]["geometry"])
+    for boundary_feature in boundary_features[1:]:
+        governed = governed.union(shape(boundary_feature["geometry"]))
+    output_geometries = [shape(feature["geometry"]) for feature in features]
+    assert all(geometry.covered_by(governed) for geometry in output_geometries)
+    assert sum(geometry.difference(governed).length for geometry in output_geometries) == 0.0
+    assert (
+        sum(feature["properties"]["authority_code"] == "E06000024" for feature in features) == 2840
+    )
     a37 = [feature for feature in features if feature["properties"]["road_number"] == "A37"]
-    assert len(a37) == 133
+    assert len(a37) == 135
     assert {
         (
             feature["properties"]["decision"],
@@ -290,14 +513,14 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
         )
         for feature in a37
     } == {("included", "mrn", "provisional-road-number-proxy")}
-    assert sum(feature["properties"]["network_tier"] == "b-road" for feature in features) == 1813
-    assert sum(feature["properties"]["network_tier"] == "c-road" for feature in features) == 3849
+    assert sum(feature["properties"]["network_tier"] == "b-road" for feature in features) == 2444
+    assert sum(feature["properties"]["network_tier"] == "c-road" for feature in features) == 5404
     srn = [
         feature
         for feature in features
         if feature["properties"]["reason"] == "strategic-road-network"
     ]
-    assert len(srn) == 406
+    assert len(srn) == 442
     assert all(feature["properties"]["decision"] == "excluded" for feature in srn)
     assert {
         feature["properties"]["road_number"]
@@ -308,7 +531,7 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
     pdf_reader = PdfReader(output / "review-report.pdf")
     assert len(pdf_reader.pages) == 1
     pdf_text = pdf_reader.pages[0].extract_text()
-    for expected in ("133", "3,100", "1,813", "3,849", "406"):
+    for expected in ("135", "3,808", "2,444", "5,404", "442"):
         assert expected in pdf_text
 
 

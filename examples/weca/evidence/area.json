@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "area_id": "west-of-england-combined-authority",
-  "name": "WECA Demonstrator \u2014 Bath and North East Somerset, Bristol, and South Gloucestershire",
+  "name": "West of England Demonstrator \u2014 Bath and North East Somerset, Bristol, North Somerset, and South Gloucestershire",
   "authorities": [
     {
       "code": "E06000022",
@@ -12,17 +12,25 @@
       "name": "Bristol"
     },
     {
+      "code": "E06000024",
+      "name": "North Somerset"
+    },
+    {
       "code": "E06000025",
       "name": "South Gloucestershire"
     }
   ],
+  "boundary": {
+    "config_path": "boundary.json",
+    "config_sha256": "352a7009c11ea5bcdaede4d88c9242b805f5be5b56c4991d5e62b485086b4fa2"
+  },
   "evidence_snapshot": {
     "path": "snapshot.json",
-    "sha256": "b79ae138189e25628d317d1e34e812005f0c3ba41e0f43767e3df5bf0b6aa8ad"
+    "sha256": "45cc3f4c9c0f12a2c69641aee8ee0c4e6ec4a14d2f2e654a72a51ce0f2c68202"
   },
   "pdf_basemap": {
     "config_path": "pdf-basemap.json",
-    "config_sha256": "1407b2070af7262c3aaca636881c0352ae21d84ead861be62e01ed12a2e7164e"
+    "config_sha256": "14d9fd1f2d6541d3bd36ee1de007ece6b64b1ba1d1e1d2b01bea391636372218"
   },
   "disclaimer": "Experimental WECA Demonstrator \u2014 not an adopted KRN. Classified Unnumbered is a C-road proxy; SRN exclusion follows the disclosed bounded policy; and all A37 sections are shown only as a provisional MRN road-number proxy even though the cited study says parts of A37 are MRN."
 }

@@ -84,7 +84,7 @@ def main() -> None:
 
     metadata = {
         "schema_version": 1,
-        "id": "wikimedia-osm-intl-weca-2026-08-11",
+        "id": "wikimedia-osm-intl-west-of-england-2026-08-12",
         "provider": "Wikimedia Maps",
         "style": "osm-intl",
         "projection": "EPSG:3857",

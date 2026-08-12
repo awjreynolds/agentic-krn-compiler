@@ -10,16 +10,50 @@
         "name": "Bristol"
       },
       {
+        "code": "E06000024",
+        "name": "North Somerset"
+      },
+      {
         "code": "E06000025",
         "name": "South Gloucestershire"
       }
     ],
+    "boundary": {
+      "attribution": "© OpenStreetMap contributors; data available under the Open Database Licence.",
+      "authorities": [
+        {
+          "code": "E06000022",
+          "name": "Bath and North East Somerset"
+        },
+        {
+          "code": "E06000023",
+          "name": "Bristol"
+        },
+        {
+          "code": "E06000024",
+          "name": "North Somerset"
+        },
+        {
+          "code": "E06000025",
+          "name": "South Gloucestershire"
+        }
+      ],
+      "config_sha256": "352a7009c11ea5bcdaede4d88c9242b805f5be5b56c4991d5e62b485086b4fa2",
+      "geometry_byte_size": 694160,
+      "geometry_path": "boundary.geojson",
+      "geometry_sha256": "a5bf023580b80b578104fc095f13df1a7ab5e3861d0df6acbd388db3bb53dcc1",
+      "id": "west-of-england-demonstrator-boundary-2026-07-24",
+      "licence": "Open Database Licence (ODbL) 1.0",
+      "licence_url": "https://www.openstreetmap.org/copyright",
+      "schema_version": 1,
+      "source_url": "https://nominatim.openstreetmap.org/search"
+    },
     "id": "west-of-england-combined-authority",
-    "name": "WECA Demonstrator — Bath and North East Somerset, Bristol, and South Gloucestershire"
+    "name": "West of England Demonstrator — Bath and North East Somerset, Bristol, North Somerset, and South Gloucestershire"
   },
   "artifacts": {
-    "network.geojson": "91188aa8e6698702199b8ad73c241d5b5205c312fc6d2f76e352a7dc9a04c672",
-    "review-report.pdf": "29aff002029eef26894841b4fe1b2d0d1ce8dcf152c1cc210d44382bde2dc68d"
+    "network.geojson": "231dc3a9e38138fda239847d9ef7e5a4152ed9d095c24ed428598e777a89ca1a",
+    "review-report.pdf": "e960585c1dacd0d14b26d92b41d92c26141cf193516a5cc43c9d0d4f840769b8"
   },
   "compiler": {
     "name": "agentic-krn-compiler",
@@ -29,9 +63,10 @@
     "captured_at": "2026-08-11T00:00:00Z",
     "evidence_date": "2026-08-11",
     "method": {
+      "boundary_clipping": "Each source LineString is intersected with each authority Polygon/MultiPolygon. If GEOS reports that an intersection fragment is not covered_by its source polygon solely because of floating-point overlay precision, that exceptional source line is re-intersected with a precomputed 0.000000001-degree inward buffer (about 0.1 mm at this latitude) so the hard containment invariant remains exact.",
       "bus_route_evidence": "Not required by this POC rule",
       "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified and Not Classified features are omitted",
-      "candidate_rule": "A Road, B Road, Classified Unnumbered, and Motorway OS Open Roads features inside the governed area",
+      "candidate_rule": "A Road, B Road, Classified Unnumbered, and Motorway OS Open Roads features geometrically clipped to the governed four-authority area",
       "mrn_proxy": "The study says only parts of A37 are MRN. Until governed section-level MRN geometry is added, this demonstrator labels every in-area A37 section as a provisional road-number proxy for the MRN map tier; this is intentionally broader than the authoritative statement and must not be read as definitive MRN designation.",
       "srn_policy": "weca-srn-exclusion-2026-08-11-v1",
       "warning": "The SRN exclusions are a bounded, inspectable WECA demonstrator policy, not a definitive national SRN dataset."
@@ -48,37 +83,39 @@
       },
       {
         "attribution": "National Highways evidence interpreted by the disclosed bounded WECA POC policy.",
-        "byte_size": 1840,
+        "byte_size": 1848,
         "id": "weca-srn-exclusion-2026-08-11-v1",
         "licence": "Project policy; authoritative evidence linked in the policy artifact",
-        "sha256": "3897992d0cddb5274d129164073ed1fa3380160827fa2cf6ca0e080bb1e1a634",
+        "sha256": "a3314ea253e8b028fff7f38fb251e9f9100a24e0f0977e648420c379dbce6573",
         "title": "Bounded WECA demonstrator SRN exclusion policy",
         "url": "https://nationalhighways.co.uk/media/qvqj0eda/m4-to-dorset-coast-strategic-study-v3.pdf"
       }
     ]
   },
   "inputs": {
-    "area_definition_sha256": "cf92cb8b933b9ebcdd84b4259ed7ca001de6aeadf04f7bd26b8396e73fe99c96",
-    "evidence_snapshot_id": "weca-poc-2026-08-11-v2",
-    "evidence_snapshot_sha256": "b79ae138189e25628d317d1e34e812005f0c3ba41e0f43767e3df5bf0b6aa8ad",
-    "pdf_basemap_config_sha256": "1407b2070af7262c3aaca636881c0352ae21d84ead861be62e01ed12a2e7164e"
+    "area_boundary_config_sha256": "352a7009c11ea5bcdaede4d88c9242b805f5be5b56c4991d5e62b485086b4fa2",
+    "area_boundary_geometry_sha256": "a5bf023580b80b578104fc095f13df1a7ab5e3861d0df6acbd388db3bb53dcc1",
+    "area_definition_sha256": "e9d3e4411a98940bc2a80da542786502f15ad3e8f8ace595dc53173d1b8e1582",
+    "evidence_snapshot_id": "weca-poc-2026-08-12-v3",
+    "evidence_snapshot_sha256": "45cc3f4c9c0f12a2c69641aee8ee0c4e6ec4a14d2f2e654a72a51ce0f2c68202",
+    "pdf_basemap_config_sha256": "14d9fd1f2d6541d3bd36ee1de007ece6b64b1ba1d1e1d2b01bea391636372218"
   },
   "pdf_basemap": {
     "attribution": "Wikimedia maps, CC BY-SA 4.0; map data © OpenStreetMap contributors, ODbL.",
-    "captured_at": "2026-08-11T18:32:48Z",
-    "config_sha256": "1407b2070af7262c3aaca636881c0352ae21d84ead861be62e01ed12a2e7164e",
+    "captured_at": "2026-08-12T00:00:00Z",
+    "config_sha256": "14d9fd1f2d6541d3bd36ee1de007ece6b64b1ba1d1e1d2b01bea391636372218",
     "geographic_bounds_wgs84": {
-      "east": -1.938102514648449,
-      "north": 51.69203153907207,
-      "south": 51.24547580662561,
-      "west": -2.966697485351574
+      "east": -2.1706825146484334,
+      "north": 51.70044022206372,
+      "south": 51.25396719772128,
+      "west": -3.1992774853515584
     },
-    "id": "wikimedia-osm-intl-weca-2026-08-11",
+    "id": "wikimedia-osm-intl-west-of-england-2026-08-12",
     "image": {
-      "byte_size": 2642649,
+      "byte_size": 2533971,
       "height": 2088,
       "path": "pdf-basemap.png",
-      "sha256": "f8178ad976237e9e0de2901af0d11b93b13aa9ad07635f3e3d6baa4bb76a467c",
+      "sha256": "ceb10283a0ea8eddf3057793faac6d3c27f284b2b09c23bc884af86e6369bbce",
       "width": 2996
     },
     "licence": "CC BY-SA 4.0 static map image; OpenStreetMap data under ODbL 1.0",
@@ -88,15 +125,15 @@
     "provider": "Wikimedia Maps",
     "schema_version": 1,
     "source_request_count": 1,
-    "source_url": "https://maps.wikimedia.org/img/osm-intl,11,51.4693,-2.4524,1498x1044@2x.png?lang=en",
+    "source_url": "https://maps.wikimedia.org/img/osm-intl,11,51.47775,-2.68498,1498x1044@2x.png?lang=en",
     "source_zoom": 11,
     "style": "osm-intl"
   },
   "result_counts": {
     "evidence_gap": 0,
-    "excluded": 406,
-    "included": 8895,
-    "total": 9301
+    "excluded": 442,
+    "included": 11791,
+    "total": 12233
   },
   "schema_version": 1
 }

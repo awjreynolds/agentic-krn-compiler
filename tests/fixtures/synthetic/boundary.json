@@ -1,0 +1,16 @@
+{
+  "attribution": "Synthetic governed boundary fixture.",
+  "authorities": [
+    {
+      "code": "TEST001",
+      "name": "Test Authority"
+    }
+  ],
+  "geometry_byte_size": 399,
+  "geometry_path": "boundary.geojson",
+  "geometry_sha256": "70e1b4a3c4864d27f1b743b2c1d2259ffb8dc0e49d0169a22c61e9fd47c00d80",
+  "id": "synthetic-governed-boundary",
+  "licence": "Test fixture",
+  "schema_version": 1,
+  "source_url": "https://example.test/boundary"
+}

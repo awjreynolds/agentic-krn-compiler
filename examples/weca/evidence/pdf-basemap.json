@@ -1,18 +1,18 @@
 {
   "attribution": "Wikimedia maps, CC BY-SA 4.0; map data © OpenStreetMap contributors, ODbL.",
-  "captured_at": "2026-08-11T18:32:48Z",
+  "captured_at": "2026-08-12T00:00:00Z",
   "geographic_bounds_wgs84": {
-    "east": -1.938102514648449,
-    "north": 51.69203153907207,
-    "south": 51.24547580662561,
-    "west": -2.966697485351574
+    "east": -2.1706825146484334,
+    "north": 51.70044022206372,
+    "south": 51.25396719772128,
+    "west": -3.1992774853515584
   },
-  "id": "wikimedia-osm-intl-weca-2026-08-11",
+  "id": "wikimedia-osm-intl-west-of-england-2026-08-12",
   "image": {
-    "byte_size": 2642649,
+    "byte_size": 2533971,
     "height": 2088,
     "path": "pdf-basemap.png",
-    "sha256": "f8178ad976237e9e0de2901af0d11b93b13aa9ad07635f3e3d6baa4bb76a467c",
+    "sha256": "ceb10283a0ea8eddf3057793faac6d3c27f284b2b09c23bc884af86e6369bbce",
     "width": 2996
   },
   "licence": "CC BY-SA 4.0 static map image; OpenStreetMap data under ODbL 1.0",
@@ -22,7 +22,7 @@
   "provider": "Wikimedia Maps",
   "schema_version": 1,
   "source_request_count": 1,
-  "source_url": "https://maps.wikimedia.org/img/osm-intl,11,51.4693,-2.4524,1498x1044@2x.png?lang=en",
+  "source_url": "https://maps.wikimedia.org/img/osm-intl,11,51.47775,-2.68498,1498x1044@2x.png?lang=en",
   "source_zoom": 11,
   "style": "osm-intl"
 }

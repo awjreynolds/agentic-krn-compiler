@@ -1,0 +1,23 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [-2.7, 51.4],
+            [-2.4, 51.4],
+            [-2.4, 51.5],
+            [-2.7, 51.5],
+            [-2.7, 51.4]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "name": "Test Authority"
+      },
+      "type": "Feature"
+    }
+  ],
+  "type": "FeatureCollection"
+}
