@@ -5,6 +5,10 @@
   "authorities": [
     {"code": "TEST001", "name": "Test Authority"}
   ],
+  "boundary": {
+    "config_path": "boundary.json",
+    "config_sha256": "a5135c2ac23f65b553ad434dae2a7965cbe5e7fb86418f511c79778965c4a742"
+  },
   "evidence_snapshot": {
     "path": "snapshot.json",
     "sha256": "4730e8be973facb5a4d44aa910af52cb06dd090a62c714c9644761303e110270"

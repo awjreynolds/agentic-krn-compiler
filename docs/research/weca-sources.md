@@ -2,8 +2,9 @@
 
 ## Recommendation
 
-For this POC, define WECA as Bath and North East Somerset, Bristol, and South Gloucestershire.
-Inside that area, include every non-SRN A-road, B-road and C-road section. OS Open Roads
+For this POC, define the West of England Demonstrator Area as the governed union of Bath and North
+East Somerset, Bristol, North Somerset, and South Gloucestershire. Inside that hard spatial limit,
+include every non-SRN A-road, B-road and C-road section. OS Open Roads
 `Classified Unnumbered` is the available C-road proxy. `Unclassified`, `Not Classified`, and
 unknown road classes are not silently promoted into the KRN. Bus-route evidence is not part of
 this rule.
@@ -12,14 +13,14 @@ This is an experimental, reviewable compilation—not an adopted WECA KRN.
 
 ## 1. Geographic definition
 
-- Use the three constituent-authority areas, identified by ONS codes `E06000022`, `E06000023`,
-  and `E06000025`. The [West of England Combined Authority Order
-  2017](https://www.legislation.gov.uk/uksi/2017/126/pdfs/uksi_20170126_en.pdf) establishes the
-  authority across Bath and North East Somerset, Bristol City, and South Gloucestershire.
-- Do not include North Somerset. It belongs to the wider cross-boundary West of England geography,
-  not the governed three-authority area used by this demonstrator.
-- Use pinned authority polygons and preserve their source fingerprint rather than relying on a
-  hand-drawn map viewport.
+- Use the four local-authority areas identified by ONS codes `E06000022`, `E06000023`, `E06000024`,
+  and `E06000025`. This demonstrator intentionally uses the wider cross-boundary West of England
+  geography, including North Somerset; it is not claiming that all four are constituent members of
+  the combined authority created by the [West of England Combined Authority Order
+  2017](https://www.legislation.gov.uk/uksi/2017/126/pdfs/uksi_20170126_en.pdf).
+- Use the pinned OSM Polygon/MultiPolygon features, preserve their byte size and SHA-256, and retain
+  © OpenStreetMap contributors / ODbL attribution rather than relying on a hand-drawn viewport.
+- Treat their union as the hard spatial limit for every emitted KRN Section.
 
 ## 2. Road classification and C-road proxy
 
@@ -66,15 +67,15 @@ authoritative claim that every A37 section is MRN.
 
 ## 5. Reproducibility and limitations
 
-1. Pin and fingerprint OS Open Roads, the three authority boundaries, and the checked-in policy.
-2. Retain A, B, Classified Unnumbered, and Motorway features whose midpoint is inside the governed
-   area; omit unclassified categories.
+1. Pin and fingerprint OS Open Roads, the four authority boundaries, and the checked-in policy.
+2. Intersect A, B, Classified Unnumbered, and Motorway features with each authority polygon, split
+   cross-authority sections, deduplicate shared-boundary fragments, and omit unclassified categories.
 3. Mark Motorway/A36/A46 sections as SRN and all other retained sections as non-SRN.
 4. Compile through `krn compile <area-definition>` and publish deterministic GeoJSON, provenance,
    and review-map artifacts.
 
 The result is not adopted policy, a definitive SRN/MRN dataset, engineering design, legal finding,
 or investment case. OS Open Roads is generalised centreline data and its link identifiers are not
-persistent across every release. The midpoint area assignment and road-number-wide A37 MRN proxy
-are disclosed POC approximations. Preserve the OS acknowledgement: “Contains OS data © Crown
-copyright and database right 2026.”
+persistent across every release. The exceptional 0.000000001-degree inward retry for floating-point
+overlay fragments and the road-number-wide A37 MRN proxy are disclosed POC approximations.
+Preserve the OS acknowledgement: “Contains OS data © Crown copyright and database right 2026.”

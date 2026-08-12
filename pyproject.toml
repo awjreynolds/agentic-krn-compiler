@@ -8,6 +8,7 @@ license = "MIT"
 authors = [{ name = "Andrew Reynolds" }]
 dependencies = [
     "reportlab>=5.0.0",
+    "shapely>=2.1.1",
 ]
 
 [project.scripts]

@@ -1,0 +1,29 @@
+{
+  "attribution": "\u00a9 OpenStreetMap contributors; data available under the Open Database Licence.",
+  "authorities": [
+    {
+      "code": "E06000022",
+      "name": "Bath and North East Somerset"
+    },
+    {
+      "code": "E06000023",
+      "name": "Bristol"
+    },
+    {
+      "code": "E06000024",
+      "name": "North Somerset"
+    },
+    {
+      "code": "E06000025",
+      "name": "South Gloucestershire"
+    }
+  ],
+  "geometry_byte_size": 694160,
+  "geometry_path": "boundary.geojson",
+  "geometry_sha256": "a5bf023580b80b578104fc095f13df1a7ab5e3861d0df6acbd388db3bb53dcc1",
+  "id": "west-of-england-demonstrator-boundary-2026-07-24",
+  "licence": "Open Database Licence (ODbL) 1.0",
+  "licence_url": "https://www.openstreetmap.org/copyright",
+  "schema_version": 1,
+  "source_url": "https://nominatim.openstreetmap.org/search"
+}

@@ -44,6 +44,10 @@ _Avoid_: adopted KRN, final transport plan, map layer
 An explicit result showing that available governed evidence cannot establish whether a candidate section satisfies the KRN rule.
 _Avoid_: excluded section, assumed absence, compiler failure
 
-**WECA Demonstrator**:
-The experimental West of England compilation used to exercise and communicate the KRN compiler pattern.
-_Avoid_: adopted WECA KRN, definitive regional network
+**West of England Demonstrator Area**:
+The governed union of Bath and North East Somerset, Bristol, South Gloucestershire and North Somerset used by the demonstrator. Its boundary is the hard spatial limit for every KRN Section.
+_Avoid_: three-authority WECA area, map viewport, bounding-box extent
+
+**West of England Demonstrator**:
+The experimental compilation for the West of England Demonstrator Area used to exercise and communicate the KRN compiler pattern.
+_Avoid_: adopted regional KRN, definitive regional network

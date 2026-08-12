@@ -15,6 +15,9 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A1, landscape
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen.canvas import Canvas
+from shapely.geometry import LineString, MultiLineString, mapping, shape
+from shapely.geometry.base import BaseGeometry
+from shapely.ops import unary_union
 
 from krn_compiler import __version__
 
@@ -149,10 +152,108 @@ def _load_pdf_basemap(area_path: Path, area: dict[str, Any]) -> tuple[dict[str, 
     return config, actual_config_sha, image_bytes
 
 
+def _load_boundary(
+    area_path: Path, area: dict[str, Any]
+) -> tuple[dict[str, Any], str, dict[str, Any], str, BaseGeometry]:
+    reference = area["boundary"]
+    config_path = area_path.parent / reference["config_path"]
+    config_bytes = config_path.read_bytes()
+    actual_config_sha = _sha256(config_bytes)
+    expected_config_sha = reference["config_sha256"]
+    if actual_config_sha != expected_config_sha:
+        raise ValueError(
+            f"Area boundary config SHA-256 mismatch: expected {expected_config_sha}, "
+            f"observed {actual_config_sha}"
+        )
+    config = json.loads(config_bytes)
+    if config["authorities"] != area["authorities"]:
+        raise ValueError("Area boundary authorities do not exactly match the Area Definition")
+
+    geometry_path = config_path.parent / config["geometry_path"]
+    geometry_bytes = geometry_path.read_bytes()
+    actual_geometry_sha = _sha256(geometry_bytes)
+    if actual_geometry_sha != config["geometry_sha256"]:
+        raise ValueError(
+            f"Area boundary geometry SHA-256 mismatch: expected {config['geometry_sha256']}, "
+            f"observed {actual_geometry_sha}"
+        )
+    if len(geometry_bytes) != config["geometry_byte_size"]:
+        raise ValueError("Area boundary geometry byte size does not match its config")
+    collection = json.loads(geometry_bytes)
+    if collection.get("type") != "FeatureCollection":
+        raise ValueError("Area boundary geometry must be a GeoJSON FeatureCollection")
+    configured_names = {authority["name"] for authority in config["authorities"]}
+    observed_names = {
+        feature.get("properties", {}).get("name") for feature in collection["features"]
+    }
+    if observed_names != configured_names:
+        raise ValueError("Area boundary feature names do not exactly match configured authorities")
+    polygons = []
+    for feature in collection["features"]:
+        geometry = shape(feature["geometry"])
+        if geometry.geom_type not in {"Polygon", "MultiPolygon"}:
+            raise ValueError("Area boundary features must be Polygon or MultiPolygon geometries")
+        if geometry.is_empty or not geometry.is_valid:
+            raise ValueError("Area boundary contains an empty or invalid geometry")
+        polygons.append(geometry)
+    governed_union = unary_union(polygons)
+    if governed_union.is_empty or governed_union.geom_type not in {"Polygon", "MultiPolygon"}:
+        raise ValueError("Area boundary union is empty or not polygonal")
+    return config, actual_config_sha, collection, actual_geometry_sha, governed_union
+
+
+def _line_fragments(geometry: BaseGeometry) -> list[LineString]:
+    if geometry.is_empty:
+        return []
+    if isinstance(geometry, LineString):
+        return [geometry] if geometry.length > 0 else []
+    if isinstance(geometry, MultiLineString) or geometry.geom_type == "GeometryCollection":
+        return [fragment for child in geometry.geoms for fragment in _line_fragments(child)]
+    return []
+
+
+def _clipped_features(
+    source_feature: dict[str, Any], governed_union: BaseGeometry, governed_inner: BaseGeometry
+) -> list[dict[str, Any]]:
+    source_geometry = shape(source_feature["geometry"])
+    if source_geometry.geom_type not in {"LineString", "MultiLineString"}:
+        raise ValueError(
+            f"KRN Section {source_feature['id']} geometry must be LineString or MultiLineString"
+        )
+    clipped = source_geometry.intersection(governed_union)
+    fragments = _line_fragments(clipped)
+    if any(not fragment.covered_by(governed_union) for fragment in fragments):
+        # GEOS overlay can leave intersection endpoints a few floating-point ulps outside a
+        # complex polygon. Retrying only that exceptional case against an imperceptibly inset
+        # boundary makes the hard containment invariant exact without perturbing normal clips.
+        clipped = source_geometry.intersection(governed_inner)
+        fragments = _line_fragments(clipped)
+    fragments.sort(key=lambda fragment: tuple(tuple(point) for point in fragment.coords))
+    features = []
+    for index, fragment in enumerate(fragments, start=1):
+        feature_id = source_feature["id"]
+        if len(fragments) > 1:
+            feature_id = f"{feature_id}--fragment-{index:03d}"
+        feature = {
+            "type": "Feature",
+            "id": feature_id,
+            "properties": dict(source_feature["properties"]),
+            "geometry": mapping(fragment),
+        }
+        decision, reason = _decision(feature["properties"])
+        feature["properties"]["decision"] = decision
+        feature["properties"]["reason"] = reason
+        feature["properties"]["network_tier"] = _network_tier(feature["properties"], decision)
+        features.append(feature)
+    return features
+
+
 def _review_report_pdf(
     area: dict[str, Any],
     snapshot: dict[str, Any],
     network: dict[str, Any],
+    boundary: dict[str, Any],
+    boundary_collection: dict[str, Any],
     basemap: dict[str, Any],
     basemap_image_bytes: bytes,
 ) -> bytes:
@@ -212,6 +313,38 @@ def _review_report_pdf(
     west, south, east, north = (float(bounds[key]) for key in ("west", "south", "east", "north"))
     south_y = _web_mercator_y(south)
     north_y = _web_mercator_y(north)
+
+    canvas.saveState()
+    clipping_path = canvas.beginPath()
+    clipping_path.rect(map_left, map_bottom, map_width, map_height)
+    canvas.clipPath(clipping_path, stroke=0, fill=0)
+    boundary_path = canvas.beginPath()
+    for feature in boundary_collection["features"]:
+        geometry = feature["geometry"]
+        polygons = (
+            geometry["coordinates"]
+            if geometry["type"] == "MultiPolygon"
+            else [geometry["coordinates"]]
+        )
+        for polygon in polygons:
+            for ring in polygon:
+                first_x = map_left + (ring[0][0] - west) / (east - west) * map_width
+                first_y = map_bottom + (
+                    (_web_mercator_y(ring[0][1]) - south_y) / (north_y - south_y) * map_height
+                )
+                boundary_path.moveTo(first_x, first_y)
+                for longitude, latitude in ring[1:]:
+                    x = map_left + (longitude - west) / (east - west) * map_width
+                    y = map_bottom + (
+                        (_web_mercator_y(latitude) - south_y) / (north_y - south_y) * map_height
+                    )
+                    boundary_path.lineTo(x, y)
+                boundary_path.close()
+    canvas.setStrokeColor(HexColor("#46566B"))
+    canvas.setLineWidth(0.8)
+    canvas.setDash(5, 3)
+    canvas.drawPath(boundary_path, fill=0, stroke=1)
+    canvas.restoreState()
 
     if all_points:
         outside = [
@@ -337,6 +470,11 @@ def _review_report_pdf(
         row_y - 86,
         f"Basemap terms: {basemap['openstreetmap_copyright_url']}",
     )
+    canvas.drawString(
+        legend_left + 24,
+        row_y - 103,
+        _ascii_hyphens(f"Governed boundary: {boundary['attribution']}"),
+    )
 
     canvas.showPage()
     canvas.save()
@@ -344,7 +482,11 @@ def _review_report_pdf(
 
 
 def _review_map_html(
-    area: dict[str, Any], snapshot: dict[str, Any], network: dict[str, Any]
+    area: dict[str, Any],
+    snapshot: dict[str, Any],
+    network: dict[str, Any],
+    boundary: dict[str, Any],
+    boundary_collection: dict[str, Any],
 ) -> str:
     counts = {"included": 0, "excluded": 0, "evidence_gap": 0}
     for feature in network["features"]:
@@ -355,6 +497,11 @@ def _review_map_html(
         f'<a href="{html.escape(source["url"], quote=True)}">source</a> '
         f"({source['byte_size']} bytes). {html.escape(source['attribution'])}</li>"
         for source in snapshot["sources"]
+    )
+    sources += (
+        f"<li><strong>Governed area boundary</strong> — {html.escape(boundary['licence'])}; "
+        f'<a href="{html.escape(boundary["source_url"], quote=True)}">source</a> '
+        f"({boundary['geometry_byte_size']} bytes). {html.escape(boundary['attribution'])}</li>"
     )
     layer_definitions = [
         {
@@ -438,6 +585,9 @@ def _review_map_html(
         for definition in layer_definitions
     )
     data = json.dumps(network, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    boundary_data = json.dumps(
+        boundary_collection, separators=(",", ":"), ensure_ascii=False
+    ).replace("</", "<\\/")
     title = html.escape(area["name"])
     disclaimer = html.escape(area["disclaimer"])
     return f"""<!doctype html>
@@ -503,13 +653,19 @@ def _review_map_html(
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script id="network-data" type="application/json">{data}</script>
+  <script id="boundary-data" type="application/json">{boundary_data}</script>
   <script id="layer-definitions" type="application/json">{layer_data}</script>
   <script>
     const data = JSON.parse(document.getElementById('network-data').textContent);
+    const governedBoundary = JSON.parse(document.getElementById('boundary-data').textContent);
     const layerDefinitions = JSON.parse(document.getElementById('layer-definitions').textContent);
     const map = L.map('map');
     L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
       maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+    }}).addTo(map);
+    const boundaryLayer = L.geoJSON(governedBoundary, {{
+      style: {{color: '#46566B', weight: 2, opacity: .8, fill: false, dashArray: '6 4'}},
+      interactive: false
     }}).addTo(map);
     const matches = (feature, definition) =>
       feature.properties.decision === definition.decision &&
@@ -540,7 +696,7 @@ def _review_map_html(
       if (definition.default_visible) layer.addTo(map);
     }}
     L.control.layers(null, overlays, {{collapsed: true, position: 'topright'}}).addTo(map);
-    const bounds = L.geoJSON(data).getBounds();
+    const bounds = boundaryLayer.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds.pad(.08)); else map.setView([51.45,-2.6], 10);
   </script>
 </body>
@@ -551,6 +707,9 @@ def _review_map_html(
 def _compile(area_path: Path, output: Path) -> None:
     area_bytes = area_path.read_bytes()
     area = json.loads(area_bytes)
+    boundary, boundary_config_sha, boundary_collection, boundary_geometry_sha, governed_union = (
+        _load_boundary(area_path, area)
+    )
     basemap, basemap_config_sha, basemap_image_bytes = _load_pdf_basemap(area_path, area)
     snapshot_path = area_path.parent / area["evidence_snapshot"]["path"]
     snapshot_bytes = snapshot_path.read_bytes()
@@ -562,19 +721,10 @@ def _compile(area_path: Path, output: Path) -> None:
             f"observed {actual_snapshot_sha}"
         )
     snapshot = json.loads(snapshot_bytes)
+    governed_inner = governed_union.buffer(-1e-9)
     features = []
     for source_feature in snapshot["road_sections"]["features"]:
-        feature = {
-            "type": "Feature",
-            "id": source_feature["id"],
-            "properties": dict(source_feature["properties"]),
-            "geometry": source_feature["geometry"],
-        }
-        decision, reason = _decision(feature["properties"])
-        feature["properties"]["decision"] = decision
-        feature["properties"]["reason"] = reason
-        feature["properties"]["network_tier"] = _network_tier(feature["properties"], decision)
-        features.append(feature)
+        features.extend(_clipped_features(source_feature, governed_union, governed_inner))
     network = {
         "type": "FeatureCollection",
         "name": "Reviewable KRN",
@@ -585,9 +735,17 @@ def _compile(area_path: Path, output: Path) -> None:
     review_map.mkdir(exist_ok=True)
     network_bytes = _geojson_bytes(network)
     (output / "network.geojson").write_bytes(network_bytes)
-    pdf_bytes = _review_report_pdf(area, snapshot, network, basemap, basemap_image_bytes)
+    pdf_bytes = _review_report_pdf(
+        area,
+        snapshot,
+        network,
+        boundary,
+        boundary_collection,
+        basemap,
+        basemap_image_bytes,
+    )
     (output / "review-report.pdf").write_bytes(pdf_bytes)
-    index = _review_map_html(area, snapshot, network)
+    index = _review_map_html(area, snapshot, network, boundary, boundary_collection)
     (review_map / "index.html").write_text(index)
     provenance = {
         "schema_version": 1,
@@ -596,6 +754,11 @@ def _compile(area_path: Path, output: Path) -> None:
             "id": area["area_id"],
             "name": area["name"],
             "authorities": area["authorities"],
+            "boundary": {
+                **boundary,
+                "config_sha256": boundary_config_sha,
+                "geometry_sha256": boundary_geometry_sha,
+            },
         },
         "evidence": {
             "captured_at": snapshot["captured_at"],
@@ -612,6 +775,8 @@ def _compile(area_path: Path, output: Path) -> None:
             "evidence_snapshot_sha256": actual_snapshot_sha,
             "evidence_snapshot_id": snapshot["snapshot_id"],
             "pdf_basemap_config_sha256": basemap_config_sha,
+            "area_boundary_config_sha256": boundary_config_sha,
+            "area_boundary_geometry_sha256": boundary_geometry_sha,
         },
         "result_counts": {
             "total": len(features),

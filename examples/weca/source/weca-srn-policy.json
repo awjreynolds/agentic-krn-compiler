@@ -27,7 +27,7 @@
       "evidence": "National Highways publishes the authoritative roads-we-manage context for England's motorways and major A-roads."
     }
   ],
-  "scope_note": "For this bounded POC, exclude every OS Open Roads Motorway feature and every A36 or A46 feature inside the three-authority area. Do not infer SRN membership from OpenStreetMap highway tags. Other numbered roads, including A37, are non-SRN unless this policy is deliberately revised against governed evidence.",
+  "scope_note": "For this bounded POC, exclude every OS Open Roads Motorway feature and every A36 or A46 feature inside the governed four-authority area. Do not infer SRN membership from OpenStreetMap highway tags. Other numbered roads, including A37, are non-SRN unless this policy is deliberately revised against governed evidence.",
   "mrn_proxy_note": "The study says only parts of A37 are MRN. Until governed section-level MRN geometry is added, this demonstrator labels every in-area A37 section as a provisional road-number proxy for the MRN map tier; this is intentionally broader than the authoritative statement and must not be read as definitive MRN designation.",
   "limitation": "This policy is inspectable demonstrator configuration, not a definitive national SRN geometry dataset or adopted transport policy."
 }

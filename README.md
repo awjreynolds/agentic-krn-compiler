@@ -11,8 +11,9 @@ governed SRN status is an explicit Evidence Gap—not an assumed exclusion.
 
 ## WECA Demonstrator
 
-The checked-in demonstrator covers exactly Bath and North East Somerset (`E06000022`), Bristol
-(`E06000023`) and South Gloucestershire (`E06000025`). North Somerset is not included. Open the
+The checked-in demonstrator covers the governed union of Bath and North East Somerset
+(`E06000022`), Bristol (`E06000023`), North Somerset (`E06000024`) and South Gloucestershire
+(`E06000025`). That boundary is the hard spatial limit for every emitted KRN Section. Open the
 [interactive review map](https://awjreynolds.github.io/agentic-krn-compiler/) or browse the
 generated files in [`docs/`](docs/).
 
@@ -39,6 +40,12 @@ Source acknowledgements: Contains OS data © Crown copyright and database right 
 The PDF uses a pinned [Wikimedia Maps/OSM basemap](examples/weca/evidence/pdf-basemap.json),
 licensed as a static map image under CC BY-SA 4.0, with map data © OpenStreetMap contributors
 under ODbL. The interactive review map uses live OpenStreetMap tiles when online.
+The Area Definition SHA-binds a checked-in four-authority OSM boundary snapshot (© OpenStreetMap
+contributors, ODbL). Every road is geometrically intersected with its authority boundary by the
+snapshot builder and defensively intersected with the governed union again by the compiler.
+Ordinary intersections retain the literal governed boundary endpoint. In the exceptional case
+where GEOS floating-point overlay produces a fragment that is not `covered_by` its source polygon,
+that source line alone is retried against a 0.000000001-degree inward buffer (about 0.1 mm here).
 
 ## Install and compile
 
@@ -58,9 +65,10 @@ The output directory always contains:
   raster basemap, five vector road overlays and a five-category legend;
 - `review-map/index.html`: deterministic static interactive review map and downloads.
 
-The Area Definition records expected SHA-256 values for `snapshot.json` and the PDF basemap
-config. The config records the basemap PNG hash, bounds, dimensions, projection, source URL,
-licence and attribution. Compilation stops if any governed bytes differ. It never fetches a
+The Area Definition records expected SHA-256 values for `snapshot.json`, the boundary config and
+the PDF basemap config. The boundary config binds the boundary GeoJSON bytes, exact authority
+codes/names, source URL, licence and attribution. The basemap config records the PNG hash, bounds,
+dimensions, projection, source URL, licence and attribution. Compilation stops if any governed bytes differ. It never fetches a
 basemap at compile time, so repeated PDF compilation is deterministic and works offline.
 
 ## Reproduce the checked-in WECA site
