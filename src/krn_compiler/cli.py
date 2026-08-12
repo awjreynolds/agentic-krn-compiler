@@ -745,14 +745,6 @@ def _review_map_html(
     layer_data = json.dumps(layer_definitions, separators=(",", ":"), ensure_ascii=False).replace(
         "</", "<\\/"
     )
-    legend = "".join(
-        f'<p><span style="border:0;border-top:.4rem '
-        f"{'dashed' if definition['dash_array'] else 'solid'} {definition['colour']};"
-        f'background:transparent"></span>'
-        f"{html.escape(definition['label'])}"
-        f"{'' if definition['default_visible'] else ' — optional review layer'}</p>"
-        for definition in layer_definitions
-    )
     data = json.dumps(network, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     boundary_data = json.dumps(
         boundary_collection, separators=(",", ":"), ensure_ascii=False
@@ -781,25 +773,17 @@ def _review_map_html(
     .count {{ padding: .6rem .3rem; border-radius: .4rem; text-align: center; font-weight: 700; }}
     .included {{ background: #d6f5df; color: #12612c; }} .excluded {{ background: #e7eaee; color: #454d58; }}
     .evidence-gap {{ background: #fff0c2; color: #705100; }}
-    .legend span {{ display: inline-block; width: 1rem; height: .4rem; margin-right: .4rem; vertical-align: middle; border: 1px solid #172133; }}
-    .legend p {{ margin: .35rem 0; }}
-    .leaflet-control-layers {{
-      width: min(20rem, calc(100vw - 2rem));
-      max-width: calc(100vw - 2rem);
-      max-height: min(28rem, calc(100vh - 8rem));
-      overflow-x: hidden;
-      overflow-y: auto;
-    }}
-    .leaflet-control-layers label {{ display: flex; align-items: flex-start; min-width: 0; }}
-    .leaflet-control-layers label > span:last-child {{ min-width: 0; overflow-wrap: anywhere; }}
-    .layer-swatch {{ display: inline-block; width: 1.5rem; height: .25rem; margin: .65rem .45rem 0 .2rem; vertical-align: top; border-radius: .1rem; flex: 0 0 1.5rem; }}
+    .layer-selector {{ display: grid; gap: .15rem; }}
+    .layer-option {{ display: grid; grid-template-columns: auto 1.5rem minmax(0, 1fr); align-items: center; gap: .45rem; padding: .25rem 0; cursor: pointer; }}
+    .layer-option input {{ width: 1rem; height: 1rem; margin: 0; }}
+    .layer-option span:last-child {{ overflow-wrap: anywhere; }}
+    .layer-swatch {{ display: inline-block; width: 1.5rem; height: 0; border-radius: .1rem; }}
     ul {{ padding-left: 1.2rem; }} .downloads a {{ margin-right: .8rem; }}
     .disclaimer {{ padding: .7rem; border-left: .3rem solid #d29a00; background: #fff8df; }}
     footer {{ padding: .8rem 1.5rem; color: #4a5565; }}
     @media (max-width: 760px) {{
       html, body {{ height: auto; }} body {{ display: block; overflow: auto; }}
       main {{ grid-template-columns: 1fr; }} aside {{ overflow: visible; }} #map {{ min-height: 58vh; height: 58vh; }}
-      .leaflet-control-layers {{ width: calc(100vw - 2rem); max-width: calc(100vw - 2rem); max-height: 42vh; font-size: .9rem; }}
     }}
   </style>
 </head>
@@ -812,19 +796,14 @@ def _review_map_html(
         <div class="count excluded">{counts["excluded"]} excluded</div>
         <div class="count evidence-gap">{counts["evidence_gap"]} evidence gap</div>
       </div>
-      <h2>How the rule works</h2>
-      <p>Non-SRN MRN and A roads are included strategically. B, C and Unclassified roads are
-      included only when an active fixed-route scheduled bus shape is unambiguously matched to
-      the road for the declared service date. Frequency, stops alone, AVL and demand-responsive
-      services do not qualify. A negative is phrased as <strong>no confirmed current scheduled bus
-      service</strong>; it is not a claim that no service exists.</p>
-      <p class="legacy-policy-note">Non-SRN A/MRN roads qualify strategically. B and C roads are
-      classified descriptively and qualify only when dated scheduled-bus path evidence is
-      confirmed. <strong>Classified Unnumbered</strong> is the C-road proxy; Unclassified roads
-      enter only when bus-qualified (otherwise Unclassified roads are excluded). Roads identified
-      by governed SRN evidence remain excluded.</p>
-      <p><strong>Service date:</strong> {html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}</p>
-      <h2>Map layers</h2><div class="legend">{legend}</div>
+      <h2>Rule</h2>
+      <p class="rule-summary">MRN and non-SRN A roads qualify. B, C and Unclassified roads qualify
+      only where a fixed-route scheduled bus shape is confirmed on
+      <strong>{html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}</strong>.
+      Solid B/C lines are confirmed; dashed lines mean no confirmed service. Stops, frequency and
+      demand-responsive services do not qualify.</p>
+      <h2>Layers</h2>
+      <div id="layer-selector" class="layer-selector" role="group" aria-label="Map layers"></div>
       <h2>Downloads</h2>
       <p class="downloads"><a href="../network.geojson" download>GeoJSON</a>
       <a href="../provenance.json" download>Provenance</a>
@@ -863,7 +842,7 @@ def _review_map_html(
       (definition.exclude_reason === null || feature.properties.reason !== definition.exclude_reason);
     const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road',
                         'b-road':'B road', 'c-road':'C road', 'unclassified':'Unclassified'}};
-    const overlays = {{}};
+    const selector = document.getElementById('layer-selector');
     for (const definition of layerDefinitions) {{
       const layer = L.geoJSON(data, {{
         filter: feature => matches(feature, definition),
@@ -896,12 +875,25 @@ def _review_map_html(
             `Reason: ${{properties.reason}}`);
         }}
       }});
-      const swatchStyle = `border-top: .25rem ${{definition.dash_array ? 'dashed' : 'solid'}} ${{definition.colour}}`;
-      const controlLabel = `<span class="layer-swatch" style="${{swatchStyle}}" aria-hidden="true"></span>${{definition.label}}`;
-      overlays[controlLabel] = layer;
+      const option = document.createElement('label');
+      option.className = 'layer-option';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = definition.default_visible;
+      input.dataset.layerKey = definition.key;
+      input.addEventListener('change', () => {{
+        if (input.checked) layer.addTo(map); else map.removeLayer(layer);
+      }});
+      const swatch = document.createElement('span');
+      swatch.className = 'layer-swatch';
+      swatch.setAttribute('aria-hidden', 'true');
+      swatch.style.borderTop = `.25rem ${{definition.dash_array ? 'dashed' : 'solid'}} ${{definition.colour}}`;
+      const label = document.createElement('span');
+      label.textContent = definition.label;
+      option.append(input, swatch, label);
+      selector.append(option);
       if (definition.default_visible) layer.addTo(map);
     }}
-    L.control.layers(null, overlays, {{collapsed: false, position: 'topright'}}).addTo(map);
     const bounds = boundaryLayer.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds.pad(.08)); else map.setView([51.45,-2.6], 10);
   </script>

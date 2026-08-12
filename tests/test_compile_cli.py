@@ -404,10 +404,10 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
         "5 included",
         "2 excluded",
         "1 evidence gap",
-        "Non-SRN A/MRN roads qualify strategically",
-        "Classified Unnumbered",
-        "Unclassified roads are excluded",
-        "governed SRN evidence",
+        "MRN and non-SRN A roads qualify",
+        "B, C and Unclassified roads qualify",
+        "fixed-route scheduled bus shape",
+        "demand-responsive services do not qualify",
         "Synthetic road classification fixture",
         "Experimental fixture; not an adopted network.",
         'href="../network.geojson"',
@@ -493,7 +493,7 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
     }
     assert "feature.properties.network_tier === definition.network_tier" in page
     assert "if (definition.default_visible) layer.addTo(map)" in page
-    assert "L.control.layers(null, overlays" in page
+    assert 'id="layer-selector"' in page
     colours = [layer["colour"] for layer in layers.values()]
     assert all(_contrast_with_white(colour) >= 4.5 for colour in colours)
     assert layers["b-road-served"]["colour"] == layers["b-road-no-bus"]["colour"]
@@ -548,7 +548,7 @@ def test_review_map_popup_exposes_scheduled_bus_route_evidence(tmp_path: Path) -
     assert "SH-522" in page
 
 
-def test_review_map_layer_control_is_visible_and_colour_coded(tmp_path: Path) -> None:
+def test_review_map_sidebar_layer_selector_is_colour_coded(tmp_path: Path) -> None:
     output = tmp_path / "reviewable-krn"
     result = subprocess.run(
         ["krn", "compile", str(FIXTURE / "area.json"), "--output", str(output)],
@@ -559,14 +559,16 @@ def test_review_map_layer_control_is_visible_and_colour_coded(tmp_path: Path) ->
     assert result.returncode == 0, result.stderr
 
     page = (output / "review-map" / "index.html").read_text()
-    assert "L.control.layers(null, overlays, {collapsed: false, position: 'topright'})" in page
-    assert ".leaflet-control-layers" in page
-    assert "overflow-x: hidden" in page
+    assert 'id="layer-selector"' in page
+    assert "L.control.layers" not in page
+    assert ".leaflet-control-layers" not in page
     assert "layer-swatch" in page
     assert (
-        "const swatchStyle = `border-top: .25rem ${definition.dash_array ? 'dashed' : 'solid'} ${definition.colour}`"
+        "swatch.style.borderTop = `.25rem ${definition.dash_array ? 'dashed' : 'solid'} ${definition.colour}`"
         in page
     )
+    assert "input.addEventListener('change'" in page
+    assert "map.removeLayer(layer)" in page
     assert "dashArray: definition.dash_array" in page
     assert '"key":"b-road-served"' in page
     assert '"key":"c-road-served"' in page
@@ -600,6 +602,36 @@ def test_review_map_layer_control_is_visible_and_colour_coded(tmp_path: Path) ->
     assert all(layers[key]["default_visible"] for key in primary_keys)
     assert not layers["other-excluded"]["default_visible"]
     assert not layers["evidence-gap"]["default_visible"]
+
+
+def test_review_map_places_single_layer_selector_in_sidebar(tmp_path: Path) -> None:
+    output = tmp_path / "reviewable-krn"
+    result = subprocess.run(
+        ["krn", "compile", str(FIXTURE / "area.json"), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+    page = (output / "review-map" / "index.html").read_text()
+    aside = re.search(r"<aside>(.*?)</aside>", page, re.DOTALL)
+    assert aside is not None
+    assert (
+        '<div id="layer-selector" class="layer-selector" role="group" aria-label="Map layers">'
+    ) in aside.group(1)
+    assert 'class="rule-summary"' in aside.group(1)
+    assert "How the rule works" not in page
+    assert 'class="legend"' not in page
+    assert "L.control.layers" not in page
+    assert "legacy-policy-note" not in page
+    assert "selector.append(option)" in page
+    assert "map.removeLayer(layer)" in page
+    assert "input.checked = definition.default_visible" in page
+    assert (
+        "swatch.style.borderTop = `.25rem ${definition.dash_array ? 'dashed' : 'solid'} ${definition.colour}`"
+        in page
+    )
 
 
 def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
