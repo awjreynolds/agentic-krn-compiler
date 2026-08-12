@@ -4,9 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import shutil
+import zipfile
+from datetime import date
+from io import TextIOWrapper
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +24,9 @@ AUTHORITY_CODES = {
     "South Gloucestershire": "E06000025",
 }
 
+BUS_MATCH_TOLERANCE_METRES = 35.0
+BUS_MIN_COVERAGE = 0.60
+
 
 def load(path: Path) -> Any:
     return json.loads(path.read_text())
@@ -27,6 +34,147 @@ def load(path: Path) -> Any:
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _project_point(lon: float, lat: float) -> tuple[float, float]:
+    """Project WGS84 to a deterministic local metre grid for WECA matching."""
+    # Equirectangular approximation is sufficient for the 35 m POC tolerance and avoids
+    # introducing another dependency. The fixed origin/scale are part of the method contract.
+    import math
+
+    return (
+        lon * 111_320.0 * math.cos(math.radians(51.45)),
+        lat * 110_540.0,
+    )
+
+
+def _active_service_ids(archive: zipfile.ZipFile, service_date: str) -> set[str]:
+    target = date.fromisoformat(service_date)
+    with archive.open("calendar.txt") as raw:
+        calendar = list(csv.DictReader(TextIOWrapper(raw, encoding="utf-8-sig", newline="")))
+    active = set()
+    weekday = target.strftime("%A").lower()
+    for row in calendar:
+        if not (row["start_date"] <= target.strftime("%Y%m%d") <= row["end_date"]):
+            continue
+        if row.get(weekday) == "1":
+            active.add(row["service_id"])
+    try:
+        with archive.open("calendar_dates.txt") as raw:
+            for row in csv.DictReader(TextIOWrapper(raw, encoding="utf-8-sig", newline="")):
+                if row.get("date") != target.strftime("%Y%m%d"):
+                    continue
+                if row.get("exception_type") == "1":
+                    active.add(row["service_id"])
+                elif row.get("exception_type") == "2":
+                    active.discard(row["service_id"])
+    except KeyError:
+        pass
+    return active
+
+
+def _load_gtfs_shapes(path: Path, service_date: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Load active fixed-route bus shape lines and immutable feed metadata."""
+    with zipfile.ZipFile(path) as archive:
+        active_services = _active_service_ids(archive, service_date)
+        with archive.open("routes.txt") as raw:
+            routes = {
+                row["route_id"]: row
+                for row in csv.DictReader(TextIOWrapper(raw, encoding="utf-8-sig", newline=""))
+            }
+        with archive.open("trips.txt") as raw:
+            trips = list(csv.DictReader(TextIOWrapper(raw, encoding="utf-8-sig", newline="")))
+        active_shapes = {
+            row["shape_id"]
+            for row in trips
+            if row.get("service_id") in active_services
+            and routes.get(row.get("route_id"), {}).get("route_type") == "3"
+            and row.get("shape_id")
+        }
+        points: dict[str, list[tuple[int, float, float]]] = {}
+        with archive.open("shapes.txt") as raw:
+            for row in csv.DictReader(TextIOWrapper(raw, encoding="utf-8-sig", newline="")):
+                if row.get("shape_id") not in active_shapes:
+                    continue
+                points.setdefault(row["shape_id"], []).append(
+                    (
+                        int(row["shape_pt_sequence"]),
+                        float(row["shape_pt_lon"]),
+                        float(row["shape_pt_lat"]),
+                    )
+                )
+        shapes = []
+        for shape_id in sorted(active_shapes):
+            ordered = sorted(points.get(shape_id, []))
+            if len(ordered) < 2:
+                continue
+            shapes.append(
+                {"shape_id": shape_id, "coordinates": [(lon, lat) for _, lon, lat in ordered]}
+            )
+        version = None
+        try:
+            with archive.open("feed_info.txt") as raw:
+                feed_rows = list(
+                    csv.DictReader(TextIOWrapper(raw, encoding="utf-8-sig", newline=""))
+                )
+                if feed_rows:
+                    version = feed_rows[0].get("feed_version")
+        except KeyError:
+            pass
+    return shapes, {
+        "service_date": service_date,
+        "feed_version": version,
+        "feed_sha256": digest(path),
+        "byte_size": path.stat().st_size,
+        "route_type": 3,
+        "active_shape_count": len(shapes),
+    }
+
+
+def _matched_road_ids(
+    road_features: list[dict[str, Any]], shapes: list[dict[str, Any]]
+) -> set[str]:
+    from shapely.geometry import LineString
+    from shapely.strtree import STRtree
+
+    roads = []
+    for feature in road_features:
+        classification = feature["properties"].get("road_classification")
+        if classification not in {"B Road", "Classified Unnumbered", "Unclassified"}:
+            continue
+        geometry = feature.get("geometry")
+        if not geometry or geometry.get("type") != "LineString":
+            continue
+        projected = LineString([_project_point(lon, lat) for lon, lat in geometry["coordinates"]])
+        if projected.length > 0:
+            roads.append((feature["properties"]["id"], projected))
+    if not roads or not shapes:
+        return set()
+    shape_geometries = []
+    for route in shapes:
+        coordinates = [_project_point(lon, lat) for lon, lat in route["coordinates"]]
+        if len(coordinates) >= 2:
+            shape_geometries.append(LineString(coordinates))
+    shape_tree = STRtree(shape_geometries)
+    matched: set[str] = set()
+    for road_id, road in roads:
+        # Query a cheap expanded envelope first; sample distances are evaluated only for
+        # for the small candidate set returned by the STRtree.
+        candidate_indexes = shape_tree.query(road.envelope.buffer(BUS_MATCH_TOLERANCE_METRES))
+        samples = [
+            road.interpolate(road.length * fraction) for fraction in (0.0, 0.25, 0.5, 0.75, 1.0)
+        ]
+        for index in candidate_indexes:
+            path = shape_geometries[int(index)]
+            hits = sum(sample.distance(path) <= BUS_MATCH_TOLERANCE_METRES for sample in samples)
+            endpoints = (
+                samples[0].distance(path) <= BUS_MATCH_TOLERANCE_METRES
+                and samples[-1].distance(path) <= BUS_MATCH_TOLERANCE_METRES
+            )
+            if endpoints and hits / len(samples) >= BUS_MIN_COVERAGE:
+                matched.add(road_id)
+                break
+    return matched
 
 
 def line_fragments(geometry: BaseGeometry) -> list[LineString]:
@@ -69,6 +217,12 @@ def main() -> None:
     parser.add_argument("--boundaries", type=Path, required=True)
     parser.add_argument("--srn-policy", type=Path, required=True)
     parser.add_argument("--pdf-basemap-config", type=Path, required=True)
+    parser.add_argument(
+        "--bods-gtfs",
+        type=Path,
+        help="local BODS GTFS ZIP; raw bytes are read transiently and never copied to output",
+    )
+    parser.add_argument("--service-date", default="2026-08-12")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -92,11 +246,32 @@ def main() -> None:
     excluded_classifications = set(policy["rules"]["exclude_road_classifications"])
     excluded_road_numbers = set(policy["rules"]["exclude_road_numbers"])
     mrn_proxy_road_numbers = set(policy["rules"]["provisional_mrn_proxy_road_numbers"])
+    source_roads = load(args.open_roads)["features"]
+    bus_shapes: list[dict[str, Any]] = []
+    bus_feed: dict[str, Any] | None = None
+    matched_ids: set[str] = set()
+    if args.bods_gtfs:
+        if not args.bods_gtfs.is_file():
+            raise ValueError(f"BODS GTFS ZIP does not exist: {args.bods_gtfs}")
+        bus_shapes, bus_feed = _load_gtfs_shapes(args.bods_gtfs, args.service_date)
+        matched_ids = _matched_road_ids(source_roads, bus_shapes)
+
     features = []
-    for source in load(args.open_roads)["features"]:
+    for source in source_roads:
         properties = source["properties"]
         classification = properties.get("road_classification")
-        if classification not in {"A Road", "B Road", "Classified Unnumbered", "Motorway"}:
+        source_id = properties.get("id", source.get("id"))
+        if classification not in {
+            "A Road",
+            "B Road",
+            "Classified Unnumbered",
+            "Unclassified",
+            "Motorway",
+        }:
+            continue
+        # Unclassified sections enter the snapshot only through explicit shape evidence;
+        # B/C sections remain visible as negative context when no match is confirmed.
+        if classification == "Unclassified" and source_id not in matched_ids:
             continue
         geometry = source["geometry"]
         if geometry["type"] != "LineString":
@@ -142,6 +317,21 @@ def main() -> None:
                         else None,
                         "authority_code": authority_code,
                         "authority_name": authority_name,
+                        "current_scheduled_bus_service": (
+                            source_id in matched_ids
+                            if classification in {"B Road", "Classified Unnumbered", "Unclassified"}
+                            else None
+                        ),
+                        "bus_service_status": (
+                            "confirmed" if source_id in matched_ids else "not_evidenced"
+                        )
+                        if classification in {"B Road", "Classified Unnumbered", "Unclassified"}
+                        else None,
+                        "bus_match_rule": (
+                            "active route_type=3 GTFS shape; local metre grid; 35 m tolerance; both endpoints and >=3/5 evenly spaced road samples"
+                            if args.bods_gtfs
+                            else None
+                        ),
                     },
                     "geometry": mapping(fragment),
                 }
@@ -149,9 +339,10 @@ def main() -> None:
     features.sort(key=lambda feature: feature["id"])
     snapshot = {
         "schema_version": 1,
-        "snapshot_id": "weca-poc-2026-08-12-v3",
-        "captured_at": "2026-08-11T00:00:00Z",
-        "evidence_date": "2026-08-11",
+        "snapshot_id": "weca-poc-2026-08-12-v4",
+        "captured_at": f"{args.service_date}T00:00:00Z",
+        "evidence_date": args.service_date,
+        "service_date": args.service_date,
         "sources": [
             {
                 "id": "os-open-roads-2026-04-07",
@@ -173,16 +364,37 @@ def main() -> None:
             },
         ],
         "method": {
-            "candidate_rule": "A Road, B Road, Classified Unnumbered, and Motorway OS Open Roads features geometrically clipped to the governed four-authority area",
-            "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified and Not Classified features are omitted",
+            "candidate_rule": "Non-SRN A/MRN sections qualify strategically; B/C/Unclassified sections qualify only when active fixed-route route_type=3 GTFS shape evidence is deterministically matched on the declared service date",
+            "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified enters only when shape-matched",
             "srn_policy": policy["policy_id"],
             "mrn_proxy": policy["mrn_proxy_note"],
-            "bus_route_evidence": "Not required by this POC rule",
+            "bus_route_evidence": "Frequency is ignored. Stops alone, AVL and demand-responsive services do not qualify. Missing match is no confirmed current scheduled bus service, not proof of no service.",
+            "bus_match_rule": "Shapes are projected to a fixed local equirectangular metre grid; for each road section, test five evenly spaced samples including both endpoints against active route shapes. Accept only both endpoints and at least 3/5 samples within 35 m of one shape. Fail closed when no shape candidate is found.",
             "boundary_clipping": "Each source LineString is intersected with each authority Polygon/MultiPolygon. If GEOS reports that an intersection fragment is not covered_by its source polygon solely because of floating-point overlay precision, that exceptional source line is re-intersected with a precomputed 0.000000001-degree inward buffer (about 0.1 mm at this latitude) so the hard containment invariant remains exact.",
             "warning": "The SRN exclusions are a bounded, inspectable WECA demonstrator policy, not a definitive national SRN dataset.",
         },
         "road_sections": {"type": "FeatureCollection", "features": features},
     }
+    if bus_feed is not None:
+        snapshot["bus_evidence"] = {
+            **bus_feed,
+            "matching": {
+                "tolerance_metres": BUS_MATCH_TOLERANCE_METRES,
+                "minimum_coverage": BUS_MIN_COVERAGE,
+                "matched_road_count": len(matched_ids),
+            },
+        }
+        snapshot["sources"].append(
+            {
+                "id": "bods-south-west-gtfs",
+                "title": "DfT Bus Open Data Service South West GTFS snapshot",
+                "licence": "Open Government Licence v3.0",
+                "url": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/south_west/",
+                "byte_size": bus_feed["byte_size"],
+                "sha256": bus_feed["feed_sha256"],
+                "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+            }
+        )
     args.output.mkdir(parents=True, exist_ok=True)
     basemap_config = load(args.pdf_basemap_config)
     basemap_image = args.pdf_basemap_config.parent / basemap_config["image"]["path"]

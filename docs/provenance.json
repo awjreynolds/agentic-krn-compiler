@@ -52,25 +52,40 @@
     "name": "West of England Demonstrator — Bath and North East Somerset, Bristol, North Somerset, and South Gloucestershire"
   },
   "artifacts": {
-    "network.geojson": "231dc3a9e38138fda239847d9ef7e5a4152ed9d095c24ed428598e777a89ca1a",
-    "review-report.pdf": "e960585c1dacd0d14b26d92b41d92c26141cf193516a5cc43c9d0d4f840769b8"
+    "network.geojson": "58e7153a10eb31e9bcba7845ddb29b9f5d93b5b144dae578e0ef97b0f4ac0638",
+    "review-report.pdf": "c04067fb9e5c63fb8bdb314df169c1c8c3ed828aa7e6617611d9ab6d7267275b"
   },
   "compiler": {
     "name": "agentic-krn-compiler",
     "version": "0.1.0"
   },
   "evidence": {
-    "captured_at": "2026-08-11T00:00:00Z",
-    "evidence_date": "2026-08-11",
+    "bus_evidence": {
+      "active_shape_count": 4820,
+      "byte_size": 207634633,
+      "feed_sha256": "51122045f8d587d8fa565041d79d0867c38d6eb703e5b04a4633cc5282778df1",
+      "feed_version": "20260812_024824",
+      "matching": {
+        "matched_road_count": 8496,
+        "minimum_coverage": 0.6,
+        "tolerance_metres": 35.0
+      },
+      "route_type": 3,
+      "service_date": "2026-08-12"
+    },
+    "captured_at": "2026-08-12T00:00:00Z",
+    "evidence_date": "2026-08-12",
     "method": {
       "boundary_clipping": "Each source LineString is intersected with each authority Polygon/MultiPolygon. If GEOS reports that an intersection fragment is not covered_by its source polygon solely because of floating-point overlay precision, that exceptional source line is re-intersected with a precomputed 0.000000001-degree inward buffer (about 0.1 mm at this latitude) so the hard containment invariant remains exact.",
-      "bus_route_evidence": "Not required by this POC rule",
-      "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified and Not Classified features are omitted",
-      "candidate_rule": "A Road, B Road, Classified Unnumbered, and Motorway OS Open Roads features geometrically clipped to the governed four-authority area",
+      "bus_match_rule": "Shapes are projected to a fixed local equirectangular metre grid; for each road section, test five evenly spaced samples including both endpoints against active route shapes. Accept only both endpoints and at least 3/5 samples within 35 m of one shape. Fail closed when no shape candidate is found.",
+      "bus_route_evidence": "Frequency is ignored. Stops alone, AVL and demand-responsive services do not qualify. Missing match is no confirmed current scheduled bus service, not proof of no service.",
+      "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified enters only when shape-matched",
+      "candidate_rule": "Non-SRN A/MRN sections qualify strategically; B/C/Unclassified sections qualify only when active fixed-route route_type=3 GTFS shape evidence is deterministically matched on the declared service date",
       "mrn_proxy": "The study says only parts of A37 are MRN. Until governed section-level MRN geometry is added, this demonstrator labels every in-area A37 section as a provisional road-number proxy for the MRN map tier; this is intentionally broader than the authoritative statement and must not be read as definitive MRN designation.",
       "srn_policy": "weca-srn-exclusion-2026-08-11-v1",
       "warning": "The SRN exclusions are a bounded, inspectable WECA demonstrator policy, not a definitive national SRN dataset."
     },
+    "service_date": "2026-08-12",
     "sources": [
       {
         "attribution": "Contains OS data © Crown copyright and database right 2026",
@@ -89,15 +104,24 @@
         "sha256": "a3314ea253e8b028fff7f38fb251e9f9100a24e0f0977e648420c379dbce6573",
         "title": "Bounded WECA demonstrator SRN exclusion policy",
         "url": "https://nationalhighways.co.uk/media/qvqj0eda/m4-to-dorset-coast-strategic-study-v3.pdf"
+      },
+      {
+        "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+        "byte_size": 207634633,
+        "id": "bods-south-west-gtfs",
+        "licence": "Open Government Licence v3.0",
+        "sha256": "51122045f8d587d8fa565041d79d0867c38d6eb703e5b04a4633cc5282778df1",
+        "title": "DfT Bus Open Data Service South West GTFS snapshot",
+        "url": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/south_west/"
       }
     ]
   },
   "inputs": {
     "area_boundary_config_sha256": "352a7009c11ea5bcdaede4d88c9242b805f5be5b56c4991d5e62b485086b4fa2",
     "area_boundary_geometry_sha256": "a5bf023580b80b578104fc095f13df1a7ab5e3861d0df6acbd388db3bb53dcc1",
-    "area_definition_sha256": "e9d3e4411a98940bc2a80da542786502f15ad3e8f8ace595dc53173d1b8e1582",
-    "evidence_snapshot_id": "weca-poc-2026-08-12-v3",
-    "evidence_snapshot_sha256": "45cc3f4c9c0f12a2c69641aee8ee0c4e6ec4a14d2f2e654a72a51ce0f2c68202",
+    "area_definition_sha256": "3bf9da6acfe4f4afc3b8ca1540b44f7d1429a0363da3b4b4bc7c629658bfe1b6",
+    "evidence_snapshot_id": "weca-poc-2026-08-12-v4",
+    "evidence_snapshot_sha256": "f694d6412d2795b32db5e1fac7269139c767d0019b5d0dc6f6c94fc38081192b",
     "pdf_basemap_config_sha256": "14d9fd1f2d6541d3bd36ee1de007ece6b64b1ba1d1e1d2b01bea391636372218"
   },
   "pdf_basemap": {
@@ -131,9 +155,9 @@
   },
   "result_counts": {
     "evidence_gap": 0,
-    "excluded": 442,
-    "included": 11791,
-    "total": 12233
+    "excluded": 3960,
+    "included": 12463,
+    "total": 16423
   },
   "schema_version": 1
 }
