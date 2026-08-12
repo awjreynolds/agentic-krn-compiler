@@ -318,6 +318,25 @@ def test_snapshot_builder_qualifies_only_shape_matched_roads_on_service_date(
         "tolerance_metres": 40.0,
     }
     assert snapshot["bus_evidence"]["feed_sha256"] == hashlib.sha256(gtfs.read_bytes()).hexdigest()
+    route_overlay = output / "bus-routes.geojson"
+    assert route_overlay.is_file()
+    route_geojson = json.loads(route_overlay.read_text())
+    assert route_geojson["type"] == "FeatureCollection"
+    assert (
+        len(route_geojson["features"]) == snapshot["bus_evidence"]["route_overlay"]["feature_count"]
+    )
+    assert snapshot["bus_evidence"]["route_overlay"] == {
+        "path": "bus-routes.geojson",
+        "sha256": hashlib.sha256(route_overlay.read_bytes()).hexdigest(),
+        "byte_size": route_overlay.stat().st_size,
+        "feature_count": 3,
+    }
+    route_properties = route_geojson["features"][0]["properties"]
+    assert route_properties["shape_id"] == "SH-522"
+    assert route_properties["service_date"] == "2026-08-12"
+    assert route_properties["source_id"] == "bods-south-west-gtfs"
+    assert route_properties["routes"] == [{"route_id": "R-522", "route_short_name": "522"}]
+    assert route_geojson["features"][0]["geometry"]["type"] == "LineString"
 
 
 def test_shape_match_keeps_one_lexicographically_first_shape_per_route() -> None:

@@ -35,6 +35,12 @@ Evidence Gaps are optional review layers. Because the cited study says only *par
 MRN, the map's `mrn` tier for every in-area A37 section is explicitly a provisional road-number
 proxy, not an authoritative section-level designation.
 
+The map also has a separate, default-off **Scheduled bus routes — 2026-08-12** overlay. It is
+built from active fixed-route GTFS shapes rather than stop proximity, and its clipped GeoJSON is
+published as [`docs/bus-routes.geojson`](docs/bus-routes.geojson). Toggle it to audit route
+continuity and inspect route names, IDs, shape IDs, source and service date independently of the
+road-matching decision.
+
 The demonstrator is not an adopted KRN, definitive SRN/MRN dataset, engineering design, safety
 audit, legal finding, service plan, prioritisation exercise, or investment case. OS Open Roads is
 generalised centreline data, and the bounded SRN/MRN policy must be reviewed before reuse.
@@ -63,6 +69,8 @@ uv run krn compile tests/fixtures/synthetic/area.json --output build/synthetic-k
 The output directory always contains:
 
 - `network.geojson`: every candidate KRN Section with its decision, reason and evidence fields;
+- `bus-routes.geojson`: the separately clipped scheduled-bus shape overlay when bus-route
+  evidence is present (bound to the snapshot by SHA-256, byte size and feature count);
 - `provenance.json`: SHA-256-bound inputs, source attribution, counts and artifact fingerprint;
 - `review-report.pdf`: deterministic single-page A1 landscape map with a SHA-256-verified local
   raster basemap, five vector road overlays and a five-category legend;

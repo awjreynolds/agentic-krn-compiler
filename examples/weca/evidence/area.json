@@ -26,7 +26,7 @@
   },
   "evidence_snapshot": {
     "path": "snapshot.json",
-    "sha256": "0e6de2f2102e6721c611a864ff9f93075f418733647ef1acc1265e464b16ff61"
+    "sha256": "e5d4619d6920c8b91481652c05b39f3451bf521ca42b4b2917ad5f9b69a7bc81"
   },
   "pdf_basemap": {
     "config_path": "pdf-basemap.json",

@@ -313,6 +313,89 @@ def _clipped_features(
     return features
 
 
+def _load_bus_route_overlay(
+    snapshot_path: Path,
+    snapshot: dict[str, Any],
+    governed_union: BaseGeometry,
+    governed_inner: BaseGeometry,
+) -> tuple[dict[str, Any], bytes, str] | None:
+    """Verify and defensively clip the independent scheduled-bus route sidecar."""
+    bus_evidence = snapshot.get("bus_evidence")
+    if not isinstance(bus_evidence, dict) or not bus_evidence.get("route_overlay"):
+        return None
+    reference = bus_evidence["route_overlay"]
+    if not isinstance(reference, dict):
+        raise ValueError("Bus route overlay reference must be an object")  # noqa: TRY004
+    relative_path = Path(str(reference.get("path", "")))
+    if not str(relative_path) or relative_path.is_absolute() or ".." in relative_path.parts:
+        raise ValueError("Bus route overlay path must be a safe relative path")
+    overlay_path = snapshot_path.parent / relative_path
+    overlay_bytes = overlay_path.read_bytes()
+    observed_sha = _sha256(overlay_bytes)
+    if observed_sha != reference.get("sha256"):
+        raise ValueError(
+            f"Bus route overlay SHA-256 mismatch: expected {reference.get('sha256')}, observed {observed_sha}"
+        )
+    if len(overlay_bytes) != reference.get("byte_size"):
+        raise ValueError("Bus route overlay byte size does not match its evidence reference")
+    collection = json.loads(overlay_bytes)
+    if collection.get("type") != "FeatureCollection" or not isinstance(
+        collection.get("features"), list
+    ):
+        raise ValueError("Bus route overlay must be a GeoJSON FeatureCollection")
+    if len(collection["features"]) != reference.get("feature_count"):
+        raise ValueError("Bus route overlay feature count does not match its evidence reference")
+    clipped_features: list[dict[str, Any]] = []
+    for source_feature in collection["features"]:
+        if not isinstance(source_feature, dict) or not source_feature.get("id"):
+            raise ValueError("Bus route overlay features must have stable IDs")
+        geometry = source_feature.get("geometry")
+        if not isinstance(geometry, dict) or geometry.get("type") not in {
+            "LineString",
+            "MultiLineString",
+        }:
+            raise ValueError("Bus route overlay features must be LineString or MultiLineString")
+        properties = source_feature.get("properties")
+        if not isinstance(properties, dict) or not properties.get("shape_id"):
+            raise ValueError("Bus route overlay features must retain a shape_id")
+        if not properties.get("service_date") or not properties.get("source_id"):
+            raise ValueError("Bus route overlay features must retain service_date and source_id")
+        routes = properties.get("routes")
+        if (
+            not isinstance(routes, list)
+            or not routes
+            or any(
+                not isinstance(route, dict)
+                or not route.get("route_id")
+                or not route.get("route_short_name")
+                for route in routes
+            )
+        ):
+            raise ValueError("Bus route overlay features must retain route IDs and names")
+        source_geometry = shape(geometry)
+        clipped = source_geometry.intersection(governed_union)
+        fragments = _line_fragments(clipped)
+        if any(not fragment.covered_by(governed_union) for fragment in fragments):
+            clipped = source_geometry.intersection(governed_inner)
+            fragments = _line_fragments(clipped)
+        fragments.sort(key=lambda fragment: tuple(tuple(point) for point in fragment.coords))
+        for index, fragment in enumerate(fragments, start=1):
+            feature_id = str(source_feature["id"])
+            if len(fragments) > 1:
+                feature_id = f"{feature_id}--fragment-{index:03d}"
+            clipped_features.append(
+                {
+                    "type": "Feature",
+                    "id": feature_id,
+                    "properties": dict(properties),
+                    "geometry": mapping(fragment),
+                }
+            )
+    clipped_features.sort(key=lambda feature: feature["id"])
+    result = {"type": "FeatureCollection", "features": clipped_features}
+    return result, _geojson_bytes(result), relative_path.as_posix()
+
+
 def _review_report_pdf(
     area: dict[str, Any],
     snapshot: dict[str, Any],
@@ -742,6 +825,25 @@ def _review_map_html(
             "default_visible": False,
         },
     ]
+    route_overlay = (snapshot.get("bus_evidence") or {}).get("route_overlay")
+    if route_overlay:
+        service_date = snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))
+        layer_definitions.append(
+            {
+                "key": "scheduled-bus-routes",
+                "label": f"Scheduled bus routes — {service_date}",
+                "data_source": "bus-routes",
+                "path": f"../{Path(str(route_overlay['path'])).as_posix()}",
+                "decision": None,
+                "network_tier": None,
+                "bus_layer": None,
+                "reason": None,
+                "exclude_reason": None,
+                "colour": "#D12C75",
+                "dash_array": None,
+                "default_visible": False,
+            }
+        )
     layer_data = json.dumps(layer_definitions, separators=(",", ":"), ensure_ascii=False).replace(
         "</", "<\\/"
     )
@@ -778,6 +880,7 @@ def _review_map_html(
     .layer-option input {{ width: 1rem; height: 1rem; margin: 0; }}
     .layer-option span:last-child {{ overflow-wrap: anywhere; }}
     .layer-swatch {{ display: inline-block; width: 1.5rem; height: 0; border-radius: .1rem; }}
+    .layer-error {{ min-height: 1.5rem; color: #a61b1b; font-weight: 600; }}
     ul {{ padding-left: 1.2rem; }} .downloads a {{ margin-right: .8rem; }}
     .disclaimer {{ padding: .7rem; border-left: .3rem solid #d29a00; background: #fff8df; }}
     footer {{ padding: .8rem 1.5rem; color: #4a5565; }}
@@ -804,6 +907,7 @@ def _review_map_html(
       demand-responsive services do not qualify.</p>
       <h2>Layers</h2>
       <div id="layer-selector" class="layer-selector" role="group" aria-label="Map layers"></div>
+      <p id="layer-error" class="layer-error" role="status" aria-live="polite"></p>
       <h2>Downloads</h2>
       <p class="downloads"><a href="../network.geojson" download>GeoJSON</a>
       <a href="../provenance.json" download>Provenance</a>
@@ -843,7 +947,65 @@ def _review_map_html(
     const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road',
                         'b-road':'B road', 'c-road':'C road', 'unclassified':'Unclassified'}};
     const selector = document.getElementById('layer-selector');
+    const layerError = document.getElementById('layer-error');
+    const escapeHtml = value => String(value).replace(/[&<>\"']/g, character =>
+      ({{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}}[character]));
     for (const definition of layerDefinitions) {{
+      if (definition.data_source === 'bus-routes') {{
+        let routeLayer = null;
+        let routeDataPromise = null;
+        const option = document.createElement('label');
+        option.className = 'layer-option';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = false;
+        input.dataset.layerKey = definition.key;
+        const swatch = document.createElement('span');
+        swatch.className = 'layer-swatch';
+        swatch.setAttribute('aria-hidden', 'true');
+        swatch.style.borderTop = `.25rem solid ${{definition.colour}}`;
+        const label = document.createElement('span');
+        label.textContent = definition.label;
+        option.append(input, swatch, label);
+        selector.append(option);
+        input.addEventListener('change', async () => {{
+          layerError.textContent = '';
+          if (!input.checked) {{
+            if (routeLayer) map.removeLayer(routeLayer);
+            return;
+          }}
+          try {{
+            if (routeLayer) {{
+              routeLayer.addTo(map);
+              return;
+            }}
+            routeDataPromise ||= fetch(definition.path).then(response => {{
+              if (!response.ok) throw new Error(`HTTP ${{response.status}}`);
+              return response.json();
+            }});
+            const routeData = await routeDataPromise;
+            if (!input.checked) return;
+            routeLayer = L.geoJSON(routeData, {{
+              style: {{color: definition.colour, weight: 4, opacity: .9}},
+              onEachFeature: (feature, featureLayer) => {{
+                const properties = feature.properties || {{}};
+                const names = (properties.route_short_names || []).map(escapeHtml).join(', ') || 'not recorded';
+                const ids = (properties.route_ids || []).map(escapeHtml).join(', ') || 'not recorded';
+                featureLayer.bindPopup(`<strong>Scheduled bus route</strong><br>` +
+                  `Route names: ${{names}}<br>Route IDs: ${{ids}}<br>` +
+                  `Shape: ${{escapeHtml(properties.shape_id || feature.id)}}<br>` +
+                  `Service date: ${{escapeHtml(properties.service_date || 'not declared')}}<br>` +
+                  `Source: ${{escapeHtml(properties.source_id || 'not recorded')}}`);
+              }}
+            }});
+            routeLayer.addTo(map);
+          }} catch (error) {{
+            input.checked = false;
+            layerError.textContent = `Scheduled bus route overlay unavailable: ${{error.message}}`;
+          }}
+        }});
+        continue;
+      }}
       const layer = L.geoJSON(data, {{
         filter: feature => matches(feature, definition),
         style: {{color: definition.colour, weight: definition.decision === 'included' ? 5 : 4,
@@ -920,6 +1082,9 @@ def _compile(area_path: Path, output: Path) -> None:
         )
     snapshot = json.loads(snapshot_bytes)
     governed_inner = governed_union.buffer(-1e-9)
+    bus_route_overlay = _load_bus_route_overlay(
+        snapshot_path, snapshot, governed_union, governed_inner
+    )
     features = []
     service_date = snapshot.get("service_date", snapshot.get("evidence_date"))
     for source_feature in snapshot["road_sections"]["features"]:
@@ -942,6 +1107,13 @@ def _compile(area_path: Path, output: Path) -> None:
     review_map.mkdir(exist_ok=True)
     network_bytes = _geojson_bytes(network)
     (output / "network.geojson").write_bytes(network_bytes)
+    bus_route_bytes = None
+    bus_route_relative_path = None
+    if bus_route_overlay is not None:
+        _, bus_route_bytes, bus_route_relative_path = bus_route_overlay
+        bus_route_output = output / bus_route_relative_path
+        bus_route_output.parent.mkdir(parents=True, exist_ok=True)
+        bus_route_output.write_bytes(bus_route_bytes)
     pdf_bytes = _review_report_pdf(
         area,
         snapshot,
@@ -998,6 +1170,17 @@ def _compile(area_path: Path, output: Path) -> None:
             "review-report.pdf": _sha256(pdf_bytes),
         },
     }
+    if bus_route_bytes is not None and bus_route_relative_path is not None:
+        provenance["artifacts"][bus_route_relative_path] = _sha256(bus_route_bytes)
+        provenance["evidence"]["bus_evidence"] = {
+            **(provenance["evidence"].get("bus_evidence") or {}),
+            "compiled_route_overlay": {
+                "path": bus_route_relative_path,
+                "sha256": _sha256(bus_route_bytes),
+                "byte_size": len(bus_route_bytes),
+                "feature_count": len(bus_route_overlay[0]["features"]),
+            },
+        }
     (output / "provenance.json").write_bytes(_json_bytes(provenance))
 
 

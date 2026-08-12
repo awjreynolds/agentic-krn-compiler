@@ -604,6 +604,118 @@ def test_review_map_sidebar_layer_selector_is_colour_coded(tmp_path: Path) -> No
     assert not layers["evidence-gap"]["default_visible"]
 
 
+def test_compile_emits_bound_clipped_bus_route_overlay_separately(tmp_path: Path) -> None:
+    fixture = tmp_path / "synthetic"
+    shutil.copytree(FIXTURE, fixture)
+    route_overlay = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "id": "SH-GAP",
+                "properties": {
+                    "shape_id": "SH-GAP",
+                    "service_date": "2026-08-12",
+                    "source_id": "bods-south-west-gtfs",
+                    "routes": [{"route_id": "R-GAP", "route_short_name": "Gap 1"}],
+                    "route_ids": ["R-GAP"],
+                    "route_short_names": ["Gap 1"],
+                },
+                "geometry": {
+                    "type": "LineString",
+                    "coordinates": [[-2.70, 51.45], [-2.60, 51.45], [-2.50, 51.45]],
+                },
+            }
+        ],
+    }
+    route_bytes = (json.dumps(route_overlay, separators=(",", ":"), sort_keys=True) + "\n").encode()
+    route_path = fixture / "bus-routes.geojson"
+    route_path.write_bytes(route_bytes)
+    snapshot_path = fixture / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    snapshot["service_date"] = "2026-08-12"
+    snapshot["bus_evidence"] = {
+        "route_overlay": {
+            "path": "bus-routes.geojson",
+            "sha256": hashlib.sha256(route_bytes).hexdigest(),
+            "byte_size": len(route_bytes),
+            "feature_count": 1,
+        }
+    }
+    snapshot_sha = _write_json(snapshot_path, snapshot)
+    area_path = fixture / "area.json"
+    area = json.loads(area_path.read_text())
+    area["evidence_snapshot"]["sha256"] = snapshot_sha
+    _write_json(area_path, area)
+    output = tmp_path / "reviewable-krn"
+
+    result = subprocess.run(
+        ["krn", "compile", str(area_path), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    emitted = json.loads((output / "bus-routes.geojson").read_text())
+    assert emitted["type"] == "FeatureCollection"
+    assert len(emitted["features"]) == 1
+    clipped = emitted["features"][0]
+    assert clipped["properties"]["route_ids"] == ["R-GAP"]
+    assert clipped["properties"]["route_short_names"] == ["Gap 1"]
+    governed = shape(
+        json.loads((fixture / "boundary.geojson").read_text())["features"][0]["geometry"]
+    )
+    assert shape(clipped["geometry"]).covered_by(governed)
+    provenance = json.loads((output / "provenance.json").read_text())
+    assert (
+        provenance["artifacts"]["bus-routes.geojson"]
+        == hashlib.sha256((output / "bus-routes.geojson").read_bytes()).hexdigest()
+    )
+    page = (output / "review-map" / "index.html").read_text()
+    assert "Scheduled bus routes — 2026-08-12" in page
+    assert 'default_visible":false' in page
+    assert "../bus-routes.geojson" in page
+    assert "route_short_names" in page
+    assert 'role="status"' in page
+    assert "fetch(definition.path)" in page
+    assert "Route names:" in page
+    assert "Route IDs:" in page
+
+
+def test_compile_fails_closed_when_bus_route_overlay_is_tampered(tmp_path: Path) -> None:
+    fixture = tmp_path / "synthetic"
+    shutil.copytree(FIXTURE, fixture)
+    route_bytes = b'{"type":"FeatureCollection","features":[]}\n'
+    (fixture / "bus-routes.geojson").write_bytes(route_bytes)
+    snapshot_path = fixture / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    snapshot["bus_evidence"] = {
+        "route_overlay": {
+            "path": "bus-routes.geojson",
+            "sha256": hashlib.sha256(route_bytes).hexdigest(),
+            "byte_size": len(route_bytes),
+            "feature_count": 0,
+        }
+    }
+    snapshot_sha = _write_json(snapshot_path, snapshot)
+    area_path = fixture / "area.json"
+    area = json.loads(area_path.read_text())
+    area["evidence_snapshot"]["sha256"] = snapshot_sha
+    _write_json(area_path, area)
+    (fixture / "bus-routes.geojson").write_bytes(route_bytes + b"tampered")
+
+    result = subprocess.run(
+        ["krn", "compile", str(area_path), "--output", str(tmp_path / "output")],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert "Bus route overlay SHA-256 mismatch" in result.stderr
+
+
 def test_review_map_places_single_layer_selector_in_sidebar(tmp_path: Path) -> None:
     output = tmp_path / "reviewable-krn"
     result = subprocess.run(

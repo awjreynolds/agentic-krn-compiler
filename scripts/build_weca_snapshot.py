@@ -16,6 +16,7 @@ from typing import Any
 
 from shapely.geometry import LineString, MultiLineString, mapping, shape
 from shapely.geometry.base import BaseGeometry
+from shapely.ops import unary_union
 
 AUTHORITY_CODES = {
     "Bath and North East Somerset": "E06000022",
@@ -35,6 +36,13 @@ def load(path: Path) -> Any:
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def geojson_bytes(value: Any) -> bytes:
+    """Serialize an emitted GeoJSON artifact deterministically and compactly."""
+    return (
+        json.dumps(value, separators=(",", ":"), sort_keys=True, ensure_ascii=False) + "\n"
+    ).encode()
 
 
 def _project_point(lon: float, lat: float) -> tuple[float, float]:
@@ -218,6 +226,62 @@ def line_fragments(geometry: BaseGeometry) -> list[LineString]:
     return []
 
 
+def _bus_route_overlay(
+    shapes: list[dict[str, Any]],
+    governed_boundary: BaseGeometry,
+    service_date: str,
+    source_id: str,
+) -> dict[str, Any]:
+    """Build the independent, clipped overlay of active scheduled bus shapes."""
+    features: list[dict[str, Any]] = []
+    inner_boundary = governed_boundary.buffer(-1e-9)
+    for route_shape in shapes:
+        source = LineString(route_shape["coordinates"])
+        clipped = source.intersection(governed_boundary)
+        fragments = line_fragments(clipped)
+        if any(not fragment.covered_by(governed_boundary) for fragment in fragments):
+            clipped = source.intersection(inner_boundary)
+            fragments = line_fragments(clipped)
+        fragments.sort(key=lambda fragment: tuple(tuple(point) for point in fragment.coords))
+        for index, fragment in enumerate(fragments, start=1):
+            feature_id = route_shape["shape_id"]
+            if len(fragments) > 1:
+                feature_id = f"{feature_id}--fragment-{index:03d}"
+            routes = [
+                {
+                    "route_id": str(route.get("route_id", "")),
+                    "route_short_name": str(route.get("route_short_name", "")),
+                }
+                for route in route_shape.get("routes", [])
+            ]
+            routes.sort(key=lambda route: (route["route_short_name"], route["route_id"]))
+            features.append(
+                {
+                    "type": "Feature",
+                    "id": feature_id,
+                    "properties": {
+                        "shape_id": route_shape["shape_id"],
+                        "service_date": service_date,
+                        "source_id": source_id,
+                        "routes": routes,
+                        "route_ids": sorted(
+                            {route["route_id"] for route in routes if route["route_id"]}
+                        ),
+                        "route_short_names": sorted(
+                            {
+                                route["route_short_name"]
+                                for route in routes
+                                if route["route_short_name"]
+                            }
+                        ),
+                    },
+                    "geometry": mapping(fragment),
+                }
+            )
+    features.sort(key=lambda feature: feature["id"])
+    return {"type": "FeatureCollection", "features": features}
+
+
 def authority_fragments(
     geometry: dict[str, Any], boundaries: list[tuple[str, str, BaseGeometry, BaseGeometry]]
 ) -> list[tuple[str, str, LineString]]:
@@ -273,6 +337,7 @@ def main() -> None:
         )
         for feature in boundary_features
     ]
+    governed_boundary = unary_union([boundary[2] for boundary in boundaries])
     policy = load(args.srn_policy)
     excluded_classifications = set(policy["rules"]["exclude_road_classifications"])
     excluded_road_numbers = set(policy["rules"]["exclude_road_numbers"])
@@ -431,6 +496,10 @@ def main() -> None:
         "road_sections": {"type": "FeatureCollection", "features": features},
     }
     if bus_feed is not None:
+        bus_route_overlay = _bus_route_overlay(
+            bus_shapes, governed_boundary, args.service_date, "bods-south-west-gtfs"
+        )
+        bus_route_bytes = geojson_bytes(bus_route_overlay)
         snapshot["bus_evidence"] = {
             **bus_feed,
             "matching": {
@@ -438,6 +507,12 @@ def main() -> None:
                 "sample_count": BUS_MATCH_SAMPLE_COUNT,
                 "minimum_coverage": BUS_MIN_COVERAGE,
                 "matched_road_count": len(matched_evidence),
+            },
+            "route_overlay": {
+                "path": "bus-routes.geojson",
+                "sha256": hashlib.sha256(bus_route_bytes).hexdigest(),
+                "byte_size": len(bus_route_bytes),
+                "feature_count": len(bus_route_overlay["features"]),
             },
         }
         snapshot["sources"].append(
@@ -452,6 +527,8 @@ def main() -> None:
             }
         )
     args.output.mkdir(parents=True, exist_ok=True)
+    if bus_feed is not None:
+        (args.output / "bus-routes.geojson").write_bytes(bus_route_bytes)
     basemap_config = load(args.pdf_basemap_config)
     basemap_image = args.pdf_basemap_config.parent / basemap_config["image"]["path"]
     if digest(basemap_image) != basemap_config["image"]["sha256"]:
