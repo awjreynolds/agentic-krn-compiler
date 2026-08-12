@@ -495,8 +495,68 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
     assert "if (definition.default_visible) layer.addTo(map)" in page
     assert "L.control.layers(null, overlays" in page
     colours = [layer["colour"] for layer in layers.values()]
-    assert len(colours) == len(set(colours))
     assert all(_contrast_with_white(colour) >= 4.5 for colour in colours)
+    assert layers["b-road-served"]["colour"] == layers["b-road-no-bus"]["colour"]
+    assert layers["c-road-served"]["colour"] == layers["c-road-no-bus"]["colour"]
+    assert layers["b-road-served"]["colour"] != layers["c-road-served"]["colour"]
+    assert layers["b-road-served"]["dash_array"] is None
+    assert layers["b-road-no-bus"]["dash_array"] == "7 5"
+    assert layers["c-road-served"]["dash_array"] is None
+    assert layers["c-road-no-bus"]["dash_array"] == "7 5"
+
+
+def test_review_map_layer_control_is_visible_and_colour_coded(tmp_path: Path) -> None:
+    output = tmp_path / "reviewable-krn"
+    result = subprocess.run(
+        ["krn", "compile", str(FIXTURE / "area.json"), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+    page = (output / "review-map" / "index.html").read_text()
+    assert "L.control.layers(null, overlays, {collapsed: false, position: 'topright'})" in page
+    assert ".leaflet-control-layers" in page
+    assert "overflow-x: hidden" in page
+    assert "layer-swatch" in page
+    assert (
+        "const swatchStyle = `border-top: .25rem ${definition.dash_array ? 'dashed' : 'solid'} ${definition.colour}`"
+        in page
+    )
+    assert "dashArray: definition.dash_array" in page
+    assert '"key":"b-road-served"' in page
+    assert '"key":"c-road-served"' in page
+    layers = {
+        layer["key"]: layer
+        for layer in json.loads(
+            re.search(
+                r'<script id="layer-definitions" type="application/json">(.*?)</script>',
+                page,
+            ).group(1)
+        )
+    }
+    assert layers["b-road-served"]["colour"] == "#8C510A"
+    assert layers["b-road-no-bus"]["colour"] == "#8C510A"
+    assert layers["c-road-served"]["colour"] == "#8E2F63"
+    assert layers["c-road-no-bus"]["colour"] == "#8E2F63"
+    assert layers["b-road-served"]["dash_array"] is None
+    assert layers["c-road-served"]["dash_array"] is None
+    assert layers["b-road-no-bus"]["dash_array"] == "7 5"
+    assert layers["c-road-no-bus"]["dash_array"] == "7 5"
+    primary_keys = {
+        "mrn",
+        "a-road",
+        "b-road-served",
+        "b-road-no-bus",
+        "c-road-served",
+        "c-road-no-bus",
+        "unclassified-served",
+        "srn",
+    }
+    assert all(layers[key]["default_visible"] for key in primary_keys)
+    assert not layers["other-excluded"]["default_visible"]
+    assert not layers["evidence-gap"]["default_visible"]
 
 
 def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
