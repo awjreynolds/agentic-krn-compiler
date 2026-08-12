@@ -404,10 +404,9 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
         "5 included",
         "2 excluded",
         "1 evidence gap",
-        "Non-SRN A, B and C roads are included",
+        "Non-SRN A/MRN roads qualify strategically",
         "Classified Unnumbered",
         "Unclassified roads are excluded",
-        "Bus-route evidence is not required",
         "governed SRN evidence",
         "Synthetic road classification fixture",
         "Experimental fixture; not an adopted network.",
@@ -432,7 +431,16 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
             "network_tier": layers[key]["network_tier"],
             "default_visible": layers[key]["default_visible"],
         }
-        for key in ("mrn", "a-road", "b-road", "c-road", "srn")
+        for key in (
+            "mrn",
+            "a-road",
+            "b-road-served",
+            "b-road-no-bus",
+            "c-road-served",
+            "c-road-no-bus",
+            "unclassified-served",
+            "srn",
+        )
     } == {
         "mrn": {
             "label": "Major Road Network (provisional A37 proxy)",
@@ -446,16 +454,34 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
             "network_tier": "a-road",
             "default_visible": True,
         },
-        "b-road": {
-            "label": "B roads",
+        "b-road-served": {
+            "label": "B roads — current scheduled bus service",
             "decision": "included",
             "network_tier": "b-road",
             "default_visible": True,
         },
-        "c-road": {
-            "label": "C roads (Classified Unnumbered proxy)",
+        "b-road-no-bus": {
+            "label": "B roads — no confirmed current scheduled bus service",
+            "decision": "excluded",
+            "network_tier": None,
+            "default_visible": True,
+        },
+        "c-road-served": {
+            "label": "C roads — current scheduled bus service",
             "decision": "included",
             "network_tier": "c-road",
+            "default_visible": True,
+        },
+        "c-road-no-bus": {
+            "label": "C roads — no confirmed current scheduled bus service",
+            "decision": "excluded",
+            "network_tier": None,
+            "default_visible": True,
+        },
+        "unclassified-served": {
+            "label": "Bus-qualified Unclassified roads",
+            "decision": "included",
+            "network_tier": "unclassified",
             "default_visible": True,
         },
         "srn": {
@@ -487,9 +513,9 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
 
     provenance = json.loads((output / "provenance.json").read_text())
     assert provenance["result_counts"] == {
-        "total": 12233,
-        "included": 11791,
-        "excluded": 442,
+        "total": 16423,
+        "included": 12463,
+        "excluded": 3960,
         "evidence_gap": 0,
     }
     features = json.loads((output / "network.geojson").read_text())["features"]
@@ -501,7 +527,7 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
     assert all(geometry.covered_by(governed) for geometry in output_geometries)
     assert sum(geometry.difference(governed).length for geometry in output_geometries) == 0.0
     assert (
-        sum(feature["properties"]["authority_code"] == "E06000024" for feature in features) == 2840
+        sum(feature["properties"]["authority_code"] == "E06000024" for feature in features) == 3531
     )
     a37 = [feature for feature in features if feature["properties"]["road_number"] == "A37"]
     assert len(a37) == 135
@@ -513,8 +539,11 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
         )
         for feature in a37
     } == {("included", "mrn", "provisional-road-number-proxy")}
-    assert sum(feature["properties"]["network_tier"] == "b-road" for feature in features) == 2444
-    assert sum(feature["properties"]["network_tier"] == "c-road" for feature in features) == 5404
+    assert sum(feature["properties"]["network_tier"] == "b-road" for feature in features) == 1859
+    assert sum(feature["properties"]["network_tier"] == "c-road" for feature in features) == 2471
+    assert (
+        sum(feature["properties"]["network_tier"] == "unclassified" for feature in features) == 4190
+    )
     srn = [
         feature
         for feature in features
@@ -531,7 +560,7 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
     pdf_reader = PdfReader(output / "review-report.pdf")
     assert len(pdf_reader.pages) == 1
     pdf_text = pdf_reader.pages[0].extract_text()
-    for expected in ("135", "3,808", "2,444", "5,404", "442"):
+    for expected in ("135", "3,808", "1,859", "2,471", "4,190", "442"):
         assert expected in pdf_text
 
 

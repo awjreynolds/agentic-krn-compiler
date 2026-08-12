@@ -24,8 +24,11 @@ from krn_compiler import __version__
 MAP_COLOURS = {
     "mrn": "#005A9C",
     "a-road": "#007A5E",
-    "b-road": "#9A6700",
-    "c-road": "#A23B72",
+    "b-road-served": "#9A6700",
+    "b-road-no-bus": "#B45F06",
+    "c-road-served": "#A23B72",
+    "c-road-no-bus": "#A94375",
+    "unclassified-served": "#6B4FA1",
     "srn": "#C4451C",
 }
 
@@ -55,12 +58,20 @@ def _decision(properties: dict[str, Any]) -> tuple[str, str]:
         return "evidence_gap", "strategic-road-network-status-unknown"
     if classification == "A Road":
         return "included", "eligible-a-road"
-    if classification == "B Road":
-        return "included", "eligible-b-road"
-    if classification in {"C Road", "Classified Unnumbered"}:
-        return "included", "eligible-c-road"
-    if classification == "Unclassified":
-        return "excluded", "unclassified-road-out-of-scope"
+    if classification in {"B Road", "C Road", "Classified Unnumbered", "Unclassified"}:
+        if properties.get("bus_policy_active") is not True:
+            if classification == "Unclassified":
+                return "excluded", "unclassified-road-out-of-scope"
+            return (
+                "included",
+                "eligible-b-road" if classification == "B Road" else "eligible-c-road",
+            )
+        bus_status = properties.get("bus_service_status")
+        if bus_status == "confirmed":
+            return "included", "eligible-current-scheduled-bus-service"
+        if bus_status == "indeterminate":
+            return "evidence_gap", "scheduled-bus-path-indeterminate"
+        return "excluded", "no-confirmed-current-scheduled-bus-service"
     return "excluded", "road-class-out-of-scope"
 
 
@@ -74,11 +85,43 @@ def _network_tier(properties: dict[str, Any], decision: str) -> str | None:
         "B Road": "b-road",
         "C Road": "c-road",
         "Classified Unnumbered": "c-road",
+        "Unclassified": "unclassified",
     }.get(properties.get("road_classification"))
+
+
+def _bus_service_status(properties: dict[str, Any]) -> str:
+    """Return the governed dated scheduled-bus state for a road section.
+
+    ``current_scheduled_bus_service`` is the public snapshot-builder contract. The
+    legacy ``bus_evidence=traversed`` value remains accepted for existing fixtures,
+    while all other missing/negative values fail closed as not evidenced.
+    """
+    if properties.get("current_scheduled_bus_service") is True:
+        return "confirmed"
+    if properties.get("bus_evidence") in {"traversed", "confirmed"}:
+        return "confirmed"
+    if properties.get("bus_match_status") in {"indeterminate", "partial"}:
+        return "indeterminate"
+    return "not_evidenced"
+
+
+def _bus_layer(properties: dict[str, Any]) -> str | None:
+    classification = properties.get("road_classification")
+    status = properties.get("bus_service_status", _bus_service_status(properties))
+    served = status == "confirmed"
+    if classification == "B Road":
+        return "b-road-served" if served else "b-road-no-bus"
+    if classification in {"C Road", "Classified Unnumbered"}:
+        return "c-road-served" if served else "c-road-no-bus"
+    if classification == "Unclassified" and served:
+        return "unclassified-served"
+    return None
 
 
 def _pdf_category(feature: dict[str, Any]) -> str | None:
     properties = feature["properties"]
+    if properties.get("bus_layer") in MAP_COLOURS:
+        return properties["bus_layer"]
     if properties["decision"] == "included":
         return properties["network_tier"]
     if properties["reason"] == "strategic-road-network":
@@ -213,7 +256,11 @@ def _line_fragments(geometry: BaseGeometry) -> list[LineString]:
 
 
 def _clipped_features(
-    source_feature: dict[str, Any], governed_union: BaseGeometry, governed_inner: BaseGeometry
+    source_feature: dict[str, Any],
+    governed_union: BaseGeometry,
+    governed_inner: BaseGeometry,
+    service_date: str | None,
+    bus_policy_active: bool,
 ) -> list[dict[str, Any]]:
     source_geometry = shape(source_feature["geometry"])
     if source_geometry.geom_type not in {"LineString", "MultiLineString"}:
@@ -240,6 +287,11 @@ def _clipped_features(
             "properties": dict(source_feature["properties"]),
             "geometry": mapping(fragment),
         }
+        feature["properties"]["bus_service_status"] = _bus_service_status(feature["properties"])
+        feature["properties"]["bus_policy_active"] = bus_policy_active
+        feature["properties"]["bus_layer"] = _bus_layer(feature["properties"])
+        if service_date is not None:
+            feature["properties"]["service_date"] = service_date
         decision, reason = _decision(feature["properties"])
         feature["properties"]["decision"] = decision
         feature["properties"]["reason"] = reason
@@ -359,8 +411,26 @@ def _review_report_pdf(
         clipping_path = canvas.beginPath()
         clipping_path.rect(map_left, map_bottom, map_width, map_height)
         canvas.clipPath(clipping_path, stroke=0, fill=0)
-        line_widths = {"c-road": 1.3, "b-road": 1.7, "a-road": 2.1, "mrn": 2.8, "srn": 3.4}
-        for category in ("c-road", "b-road", "a-road", "mrn", "srn"):
+        line_widths = {
+            "c-road-served": 1.3,
+            "c-road-no-bus": 1.1,
+            "b-road-served": 1.7,
+            "b-road-no-bus": 1.4,
+            "unclassified-served": 1.3,
+            "a-road": 2.1,
+            "mrn": 2.8,
+            "srn": 3.4,
+        }
+        for category in (
+            "c-road-no-bus",
+            "c-road-served",
+            "b-road-no-bus",
+            "b-road-served",
+            "unclassified-served",
+            "a-road",
+            "mrn",
+            "srn",
+        ):
             path = canvas.beginPath()
             for line in lines_by_category[category]:
                 if len(line) < 2:
@@ -400,8 +470,8 @@ def _review_report_pdf(
     arrow.close()
     canvas.drawPath(arrow, fill=1, stroke=0)
 
-    legend_width = 560.0
-    legend_height = 350.0
+    legend_width = 650.0
+    legend_height = 450.0
     legend_left = page_width - margin - legend_width
     legend_bottom = page_height - margin - legend_height
     canvas.setFillColor(HexColor("#FFFFFF"))
@@ -415,16 +485,36 @@ def _review_report_pdf(
     canvas.drawString(
         legend_left + 24, legend_bottom + legend_height - 36, f"{title} - Reviewable KRN"
     )
+    canvas.setFont("Helvetica", 11)
+    canvas.drawString(
+        legend_left + 24,
+        legend_bottom + legend_height - 54,
+        _ascii_hyphens(
+            f"Scheduled bus evidence service date: {snapshot.get('service_date', snapshot.get('evidence_date', 'not declared'))}"
+        ),
+    )
 
     category_labels = {
         "mrn": "MRN",
         "a-road": "Other A roads",
-        "b-road": "B roads",
-        "c-road": "C roads",
+        "b-road-served": "B roads - current scheduled bus service",
+        "b-road-no-bus": "B roads - no confirmed current scheduled bus service",
+        "c-road-served": "C roads - current scheduled bus service",
+        "c-road-no-bus": "C roads - no confirmed current scheduled bus service",
+        "unclassified-served": "Bus-qualified Unclassified roads",
         "srn": "SRN - Excluded from KRN",
     }
-    row_y = legend_bottom + legend_height - 76
-    for category in ("mrn", "a-road", "b-road", "c-road", "srn"):
+    row_y = legend_bottom + legend_height - 88
+    for category in (
+        "mrn",
+        "a-road",
+        "b-road-served",
+        "b-road-no-bus",
+        "c-road-served",
+        "c-road-no-bus",
+        "unclassified-served",
+        "srn",
+    ):
         canvas.setFillColor(HexColor(MAP_COLOURS[category]))
         canvas.roundRect(legend_left + 24, row_y - 7, 38, 10, 2, fill=1, stroke=0)
         canvas.setFillColor(HexColor("#172133"))
@@ -509,6 +599,7 @@ def _review_map_html(
             "label": "Major Road Network (provisional A37 proxy)",
             "decision": "included",
             "network_tier": "mrn",
+            "bus_layer": None,
             "reason": None,
             "exclude_reason": None,
             "colour": MAP_COLOURS["mrn"],
@@ -519,29 +610,65 @@ def _review_map_html(
             "label": "Other A roads",
             "decision": "included",
             "network_tier": "a-road",
+            "bus_layer": None,
             "reason": None,
             "exclude_reason": None,
             "colour": MAP_COLOURS["a-road"],
             "default_visible": True,
         },
         {
-            "key": "b-road",
-            "label": "B roads",
+            "key": "b-road-served",
+            "label": "B roads — current scheduled bus service",
             "decision": "included",
             "network_tier": "b-road",
+            "bus_layer": "b-road-served",
             "reason": None,
             "exclude_reason": None,
-            "colour": MAP_COLOURS["b-road"],
+            "colour": MAP_COLOURS["b-road-served"],
             "default_visible": True,
         },
         {
-            "key": "c-road",
-            "label": "C roads (Classified Unnumbered proxy)",
+            "key": "b-road-no-bus",
+            "label": "B roads — no confirmed current scheduled bus service",
+            "decision": "excluded",
+            "network_tier": None,
+            "bus_layer": "b-road-no-bus",
+            "reason": "no-confirmed-current-scheduled-bus-service",
+            "exclude_reason": None,
+            "colour": MAP_COLOURS["b-road-no-bus"],
+            "default_visible": True,
+        },
+        {
+            "key": "c-road-served",
+            "label": "C roads — current scheduled bus service",
             "decision": "included",
             "network_tier": "c-road",
+            "bus_layer": "c-road-served",
             "reason": None,
             "exclude_reason": None,
-            "colour": MAP_COLOURS["c-road"],
+            "colour": MAP_COLOURS["c-road-served"],
+            "default_visible": True,
+        },
+        {
+            "key": "c-road-no-bus",
+            "label": "C roads — no confirmed current scheduled bus service",
+            "decision": "excluded",
+            "network_tier": None,
+            "bus_layer": "c-road-no-bus",
+            "reason": "no-confirmed-current-scheduled-bus-service",
+            "exclude_reason": None,
+            "colour": MAP_COLOURS["c-road-no-bus"],
+            "default_visible": True,
+        },
+        {
+            "key": "unclassified-served",
+            "label": "Bus-qualified Unclassified roads",
+            "decision": "included",
+            "network_tier": "unclassified",
+            "bus_layer": "unclassified-served",
+            "reason": None,
+            "exclude_reason": None,
+            "colour": MAP_COLOURS["unclassified-served"],
             "default_visible": True,
         },
         {
@@ -549,6 +676,7 @@ def _review_map_html(
             "label": "SRN — Excluded from KRN",
             "decision": "excluded",
             "network_tier": None,
+            "bus_layer": None,
             "reason": "strategic-road-network",
             "exclude_reason": None,
             "colour": MAP_COLOURS["srn"],
@@ -559,6 +687,7 @@ def _review_map_html(
             "label": "Other exclusions (review)",
             "decision": "excluded",
             "network_tier": None,
+            "bus_layer": None,
             "reason": None,
             "exclude_reason": "strategic-road-network",
             "colour": "#5C6370",
@@ -569,6 +698,7 @@ def _review_map_html(
             "label": "Evidence Gaps (review)",
             "decision": "evidence_gap",
             "network_tier": None,
+            "bus_layer": None,
             "reason": None,
             "exclude_reason": None,
             "colour": "#7A5C00",
@@ -626,7 +756,7 @@ def _review_map_html(
   </style>
 </head>
 <body>
-  <header><h1>{title}: Reviewable KRN</h1><p>Inspectable compilation of road-classification and governed SRN evidence.</p></header>
+  <header><h1>{title}: Reviewable KRN</h1><p>Inspectable compilation of road classification and dated scheduled-bus evidence (service date {html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}).</p></header>
   <main>
     <aside>
       <div class="counts" aria-label="Compilation result counts">
@@ -635,10 +765,17 @@ def _review_map_html(
         <div class="count evidence-gap">{counts["evidence_gap"]} evidence gap</div>
       </div>
       <h2>How the rule works</h2>
-      <p>Non-SRN A, B and C roads are included. OS Open Roads
-      <strong>Classified Unnumbered</strong> is used as the available C-road proxy.
-      Unclassified roads are excluded. Bus-route evidence is not required. Roads identified by
-      governed SRN evidence are excluded. Unknown classification or SRN status is an Evidence Gap.</p>
+      <p>Non-SRN MRN and A roads are included strategically. B, C and Unclassified roads are
+      included only when an active fixed-route scheduled bus shape is unambiguously matched to
+      the road for the declared service date. Frequency, stops alone, AVL and demand-responsive
+      services do not qualify. A negative is phrased as <strong>no confirmed current scheduled bus
+      service</strong>; it is not a claim that no service exists.</p>
+      <p class="legacy-policy-note">Non-SRN A/MRN roads qualify strategically. B and C roads are
+      classified descriptively and qualify only when dated scheduled-bus path evidence is
+      confirmed. <strong>Classified Unnumbered</strong> is the C-road proxy; Unclassified roads
+      enter only when bus-qualified (otherwise Unclassified roads are excluded). Roads identified
+      by governed SRN evidence remain excluded.</p>
+      <p><strong>Service date:</strong> {html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}</p>
       <h2>Map layers</h2><div class="legend">{legend}</div>
       <h2>Downloads</h2>
       <p class="downloads"><a href="../network.geojson" download>GeoJSON</a>
@@ -670,10 +807,14 @@ def _review_map_html(
     const matches = (feature, definition) =>
       feature.properties.decision === definition.decision &&
       (definition.network_tier === null || feature.properties.network_tier === definition.network_tier) &&
+      (definition.bus_layer === undefined ||
+        (definition.bus_layer === null
+          ? feature.properties.bus_layer === null || feature.properties.bus_layer === undefined
+          : feature.properties.bus_layer === definition.bus_layer)) &&
       (definition.reason === null || feature.properties.reason === definition.reason) &&
       (definition.exclude_reason === null || feature.properties.reason !== definition.exclude_reason);
     const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road',
-                        'b-road':'B road', 'c-road':'C road'}};
+                        'b-road':'B road', 'c-road':'C road', 'unclassified':'Unclassified'}};
     const overlays = {{}};
     for (const definition of layerDefinitions) {{
       const layer = L.geoJSON(data, {{
@@ -689,7 +830,10 @@ def _review_map_html(
               properties.decision === 'evidence_gap' ? 'Evidence Gap' : 'Excluded from KRN';
           featureLayer.bindPopup(`<strong>${{properties.name || feature.id}}</strong><br>` +
             `${{feature.id}}<br>${{status}}<br>Network tier: ` +
-            `${{tierLabels[properties.network_tier] || 'not in KRN'}}<br>Reason: ${{properties.reason}}`);
+            `${{tierLabels[properties.network_tier] || 'not in KRN'}}<br>` +
+            `Bus service: ${{properties.bus_service_status}}<br>` +
+            `Service date: ${{properties.service_date || 'not declared'}}<br>` +
+            `Reason: ${{properties.reason}}`);
         }}
       }});
       overlays[definition.label] = layer;
@@ -723,8 +867,17 @@ def _compile(area_path: Path, output: Path) -> None:
     snapshot = json.loads(snapshot_bytes)
     governed_inner = governed_union.buffer(-1e-9)
     features = []
+    service_date = snapshot.get("service_date", snapshot.get("evidence_date"))
     for source_feature in snapshot["road_sections"]["features"]:
-        features.extend(_clipped_features(source_feature, governed_union, governed_inner))
+        features.extend(
+            _clipped_features(
+                source_feature,
+                governed_union,
+                governed_inner,
+                service_date,
+                "service_date" in snapshot or "bus_evidence" in snapshot,
+            )
+        )
     network = {
         "type": "FeatureCollection",
         "name": "Reviewable KRN",
@@ -763,6 +916,8 @@ def _compile(area_path: Path, output: Path) -> None:
         "evidence": {
             "captured_at": snapshot["captured_at"],
             "evidence_date": snapshot.get("evidence_date", snapshot.get("service_date")),
+            "service_date": snapshot.get("service_date", snapshot.get("evidence_date")),
+            "bus_evidence": snapshot.get("bus_evidence"),
             "sources": snapshot["sources"],
             "method": snapshot.get("method"),
         },

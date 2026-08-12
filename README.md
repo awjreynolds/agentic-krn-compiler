@@ -4,10 +4,12 @@ An experimental, independent Python compiler for producing an inspectable **Revi
 from a governed Area Definition and an immutable local Evidence Snapshot. It does not import or
 run SATN.
 
-The rule includes every non-Strategic Road Network A-road, B-road and C-road section. For this
-POC, OS Open Roads `Classified Unnumbered` is the available C-road proxy; `Unclassified` and
-`Not Classified` roads stay out. Bus-route evidence is not required. Missing classification or
-governed SRN status is an explicit Evidence Gap—not an assumed exclusion.
+The rule includes every non-Strategic Road Network MRN/A section strategically. B, C and
+Unclassified sections qualify only where an active fixed-route `route_type=3` GTFS trip shape is
+matched to that road on the declared service date. Frequency is ignored; stops alone, AVL and
+demand-responsive services do not qualify. A negative layer says **no confirmed current scheduled
+bus service**, not “no service”. Road classification remains descriptive and does not determine
+bus qualification.
 
 ## WECA Demonstrator
 
@@ -26,8 +28,9 @@ A36/A46 as the existing SRN corridor and parts of A37 as MRN in its
 its [roads-we-manage page](https://nationalhighways.co.uk/roads-and-travel/road-projects/roads-we-manage/)
 provides the wider authoritative context.
 
-The map gives included MRN, other A, B and C roads distinct colours and independently selectable
-layers. SRN is a fifth default-visible layer labelled **Excluded from KRN**; other exclusions and
+The map gives MRN, other A, B-served, B-no-confirmed-service, C-served, C-no-confirmed-service and
+bus-qualified Unclassified roads distinct colours and independently selectable default-visible
+layers. SRN is also default-visible and labelled **Excluded from KRN**; other exclusions and
 Evidence Gaps are optional review layers. Because the cited study says only *parts* of A37 are
 MRN, the map's `mrn` tier for every in-area A37 section is explicitly a provisional road-number
 proxy, not an authoritative section-level designation.
@@ -65,6 +68,14 @@ The output directory always contains:
   raster basemap, five vector road overlays and a five-category legend;
 - `review-map/index.html`: deterministic static interactive review map and downloads.
 
+The WECA evidence snapshot records scheduled-bus evidence for service date **2026-08-12** from
+the DfT BODS South West GTFS feed (`feed_version=20260812_024824`, 207,634,633 bytes,
+SHA-256 `51122045f8d587d8fa565041d79d0867c38d6eb703e5b04a4633cc5282778df1`). The raw ZIP is
+never copied into this repository. Matching uses a fixed local metre grid, STRtree candidate
+lookup, and five evenly spaced road samples (including both endpoints): both endpoints and at
+least 3/5 samples must fall within 35 m of one active route shape. Ambiguous or unmatched roads
+fail closed.
+
 The Area Definition records expected SHA-256 values for `snapshot.json`, the boundary config and
 the PDF basemap config. The boundary config binds the boundary GeoJSON bytes, exact authority
 codes/names, source URL, licence and attribution. The basemap config records the PNG hash, bounds,
@@ -81,6 +92,8 @@ uv run python scripts/build_weca_snapshot.py \
   --open-roads ../banes-satn/data/governed/weca-os-open-roads-2026-04-07.geojson \
   --boundaries ../banes-satn/data/snapshots/weca-osm-current/boundary.geojson \
   --srn-policy examples/weca/source/weca-srn-policy.json \
+  --bods-gtfs /path/to/itm_south_west_gtfs.zip \
+  --service-date 2026-08-12 \
   --pdf-basemap-config examples/weca/evidence/pdf-basemap.json \
   --output examples/weca/evidence
 uv run krn compile examples/weca/evidence/area.json --output docs
