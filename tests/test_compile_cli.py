@@ -1,5 +1,7 @@
 import hashlib
+import itertools
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -17,6 +19,27 @@ def _write_json(path: Path, value: object) -> str:
     content = (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
     path.write_bytes(content)
     return hashlib.sha256(content).hexdigest()
+
+
+def _independent_haversine_length_km(geometry: dict) -> float:
+    radius_km = 6371.0088
+    total = 0.0
+    lines = (
+        [geometry["coordinates"]] if geometry["type"] == "LineString" else geometry["coordinates"]
+    )
+    for line in lines:
+        for first, second in itertools.pairwise(line):
+            lon1, lat1 = first
+            lon2, lat2 = second
+            lat1_r, lat2_r = math.radians(lat1), math.radians(lat2)
+            delta_lat = lat2_r - lat1_r
+            delta_lon = math.radians(lon2 - lon1)
+            haversine = (
+                math.sin(delta_lat / 2) ** 2
+                + math.cos(lat1_r) * math.cos(lat2_r) * math.sin(delta_lon / 2) ** 2
+            )
+            total += 2 * radius_km * math.asin(math.sqrt(haversine))
+    return total
 
 
 def test_compile_hard_clips_every_section_to_the_governed_boundary(tmp_path: Path) -> None:
@@ -215,7 +238,7 @@ def test_compile_classifies_eight_case_snapshot(tmp_path: Path) -> None:
         "section-b-bus": ("included", "eligible-b-road"),
         "section-b-no-bus": ("included", "eligible-b-road"),
         "section-c-bus": ("included", "eligible-c-road"),
-        "section-srn": ("excluded", "strategic-road-network"),
+        "section-srn": ("included", "eligible-a-road"),
         "section-a37-osm-trunk": ("included", "eligible-a-road"),
         "section-unclassified": ("excluded", "unclassified-road-out-of-scope"),
         "section-gap": ("evidence_gap", "road-classification-unknown"),
@@ -228,7 +251,7 @@ def test_compile_classifies_eight_case_snapshot(tmp_path: Path) -> None:
         "section-b-bus": "b-road",
         "section-b-no-bus": "b-road",
         "section-c-bus": "c-road",
-        "section-srn": None,
+        "section-srn": "a-road",
         "section-a37-osm-trunk": "mrn",
         "section-unclassified": None,
         "section-gap": None,
@@ -275,8 +298,8 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
     }
     assert provenance["result_counts"] == {
         "total": 8,
-        "included": 5,
-        "excluded": 2,
+        "included": 6,
+        "excluded": 1,
         "evidence_gap": 1,
     }
     assert (first_output / "network.geojson").read_bytes() == (
@@ -310,7 +333,7 @@ def test_compile_binds_inputs_and_records_literal_result_counts(tmp_path: Path) 
         "Other A roads",
         "B roads",
         "C roads",
-        "SRN - Excluded from KRN",
+        "Motorways - Excluded from KRN",
         "A37 is a provisional MRN road-number proxy",
         "Experimental demonstrator - not an adopted KRN.",
         "Contains OS data © Crown copyright and database right 2026",
@@ -401,13 +424,12 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
 
     page = (output / "review-map" / "index.html").read_text()
     for expected in (
-        "5 included",
-        "2 excluded",
+        "6 included",
+        "1 excluded",
         "1 evidence gap",
-        "MRN and non-SRN A roads qualify",
+        "MRN and all A roads qualify",
         "B, C and Unclassified roads qualify",
         "fixed-route scheduled bus shape",
-        "demand-responsive services do not qualify",
         "Synthetic road classification fixture",
         "Experimental fixture; not an adopted network.",
         'href="../network.geojson"',
@@ -426,7 +448,7 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
     layers = {layer["key"]: layer for layer in json.loads(match.group(1))}
     assert {
         key: {
-            "label": layers[key]["label"],
+            "label": layers[key]["label"].rsplit(" (", 1)[0],
             "decision": layers[key]["decision"],
             "network_tier": layers[key]["network_tier"],
             "default_visible": layers[key]["default_visible"],
@@ -439,7 +461,7 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
             "c-road-served",
             "c-road-no-bus",
             "unclassified-served",
-            "srn",
+            "motorway",
         )
     } == {
         "mrn": {
@@ -484,10 +506,10 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
             "network_tier": "unclassified",
             "default_visible": True,
         },
-        "srn": {
-            "label": "SRN — Excluded from KRN",
+        "motorway": {
+            "label": "Motorways — excluded from KRN",
             "decision": "excluded",
-            "network_tier": None,
+            "network_tier": "motorway",
             "default_visible": True,
         },
     }
@@ -597,11 +619,133 @@ def test_review_map_sidebar_layer_selector_is_colour_coded(tmp_path: Path) -> No
         "c-road-served",
         "c-road-no-bus",
         "unclassified-served",
-        "srn",
+        "motorway",
     }
     assert all(layers[key]["default_visible"] for key in primary_keys)
     assert not layers["other-excluded"]["default_visible"]
     assert not layers["evidence-gap"]["default_visible"]
+
+
+def test_review_map_classifies_motorways_and_labels_clipped_lengths(tmp_path: Path) -> None:
+    fixture = tmp_path / "fixture"
+    shutil.copytree(FIXTURE, fixture)
+    snapshot_path = fixture / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    snapshot["service_date"] = "2026-08-12"
+    snapshot["bus_evidence"] = {"source_id": "synthetic-bus-source"}
+    for feature in snapshot["road_sections"]["features"]:
+        if feature["properties"].get("road_classification") in {"B Road", "Classified Unnumbered"}:
+            feature["properties"]["current_scheduled_bus_service"] = (
+                feature["properties"].get("bus_evidence") == "traversed"
+            )
+    snapshot["road_sections"]["features"].append(
+        {
+            "type": "Feature",
+            "id": "section-motorway",
+            "properties": {
+                "name": "Synthetic Motorway",
+                "road_classification": "Motorway",
+                "strategic_road_network": True,
+            },
+            "geometry": {
+                "type": "LineString",
+                "coordinates": [[-2.55, 51.453], [-2.54, 51.453]],
+            },
+        }
+    )
+    snapshot["road_sections"]["features"].append(
+        {
+            "type": "Feature",
+            "id": "section-c-no-bus",
+            "properties": {
+                "name": "Synthetic C Road",
+                "road_classification": "C Road",
+                "strategic_road_network": False,
+                "current_scheduled_bus_service": False,
+            },
+            "geometry": {
+                "type": "LineString",
+                "coordinates": [[-2.60, 51.453], [-2.59, 51.453]],
+            },
+        }
+    )
+    snapshot_sha = _write_json(snapshot_path, snapshot)
+    area_path = fixture / "area.json"
+    area = json.loads(area_path.read_text())
+    area["evidence_snapshot"]["sha256"] = snapshot_sha
+    _write_json(area_path, area)
+
+    output = tmp_path / "reviewable-krn"
+    result = subprocess.run(
+        ["krn", "compile", str(area_path), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+    page = (output / "review-map" / "index.html").read_text()
+    layers = {
+        layer["key"]: layer
+        for layer in json.loads(
+            re.search(
+                r'<script id="layer-definitions" type="application/json">(.*?)</script>',
+                page,
+            ).group(1)
+        )
+    }
+    assert "srn" not in layers
+    assert "SRN - Excluded from KRN" not in page
+    assert {"mrn", "a-road", "motorway"}.issubset(layers)
+    for key, expected_km in {
+        "mrn": "0.7",
+        "a-road": "1.4",
+        "motorway": "0.7",
+        "b-road-served": "0.7",
+        "b-road-no-bus": "0.7",
+        "c-road-served": "0.7",
+        "c-road-no-bus": "0.7",
+        "other-excluded": "0.7",
+        "evidence-gap": "0.7",
+    }.items():
+        assert layers[key]["label"].endswith(f"({expected_km} km)"), (key, layers[key])
+
+    network = json.loads((output / "network.geojson").read_text())
+    properties = {feature["id"]: feature["properties"] for feature in network["features"]}
+    assert properties["section-srn"]["decision"] == "included"
+    assert properties["section-srn"]["network_tier"] == "a-road"
+    assert properties["section-motorway"]["decision"] == "excluded"
+    assert properties["section-motorway"]["network_tier"] == "motorway"
+
+    def matches(feature: dict, definition: dict) -> bool:
+        props = feature["properties"]
+        if props["decision"] != definition["decision"]:
+            return False
+        if (
+            definition["network_tier"] is not None
+            and props.get("network_tier") != definition["network_tier"]
+        ):
+            return False
+        bus_layer = definition.get("bus_layer")
+        if bus_layer is None and props.get("bus_layer") is not None:
+            return False
+        if bus_layer is not None and props.get("bus_layer") != bus_layer:
+            return False
+        if definition["reason"] is not None and props["reason"] != definition["reason"]:
+            return False
+        return (
+            definition["exclude_reason"] is None or props["reason"] != definition["exclude_reason"]
+        )
+
+    for definition in layers.values():
+        if definition.get("data_source") == "bus-routes":
+            continue
+        expected_length = sum(
+            _independent_haversine_length_km(feature["geometry"])
+            for feature in network["features"]
+            if matches(feature, definition)
+        )
+        assert definition["label"].endswith(f"({expected_length:.1f} km)"), definition
 
 
 def test_compile_emits_bound_clipped_bus_route_overlay_separately(tmp_path: Path) -> None:
@@ -746,7 +890,7 @@ def test_review_map_places_single_layer_selector_in_sidebar(tmp_path: Path) -> N
     )
 
 
-def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
+def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_motorway_rules(
     tmp_path: Path,
 ) -> None:
     output = tmp_path / "weca"
@@ -761,8 +905,8 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
     provenance = json.loads((output / "provenance.json").read_text())
     assert provenance["result_counts"] == {
         "total": 16887,
-        "included": 12960,
-        "excluded": 3927,
+        "included": 13184,
+        "excluded": 3703,
         "evidence_gap": 0,
     }
     features = json.loads((output / "network.geojson").read_text())["features"]
@@ -791,23 +935,23 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
     assert (
         sum(feature["properties"]["network_tier"] == "unclassified" for feature in features) == 4654
     )
-    srn = [
-        feature
-        for feature in features
-        if feature["properties"]["reason"] == "strategic-road-network"
+    motorways = [
+        feature for feature in features if feature["properties"]["network_tier"] == "motorway"
     ]
-    assert len(srn) == 442
-    assert all(feature["properties"]["decision"] == "excluded" for feature in srn)
+    assert len(motorways) == 218
+    assert all(feature["properties"]["decision"] == "excluded" for feature in motorways)
     assert {
         feature["properties"]["road_number"]
-        for feature in srn
+        for feature in features
         if feature["properties"]["source_road_classification"] == "A Road"
+        and feature["properties"]["network_tier"] == "a-road"
+        and feature["properties"]["strategic_road_network"] is True
     } == {"A36", "A46"}
 
     pdf_reader = PdfReader(output / "review-report.pdf")
     assert len(pdf_reader.pages) == 1
     pdf_text = pdf_reader.pages[0].extract_text()
-    for expected in ("135", "3,808", "1,866", "2,497", "4,654", "442"):
+    for expected in ("135", "4,032", "1,866", "2,497", "4,654", "218"):
         assert expected in pdf_text
 
 

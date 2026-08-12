@@ -32,5 +32,5 @@
     "config_path": "pdf-basemap.json",
     "config_sha256": "14d9fd1f2d6541d3bd36ee1de007ece6b64b1ba1d1e1d2b01bea391636372218"
   },
-  "disclaimer": "Experimental WECA Demonstrator \u2014 not an adopted KRN. Classified Unnumbered is a C-road proxy; SRN exclusion follows the disclosed bounded policy; and all A37 sections are shown only as a provisional MRN road-number proxy even though the cited study says parts of A37 are MRN."
+  "disclaimer": "Experimental WECA Demonstrator \u2014 not an adopted KRN. Classified Unnumbered is a C-road proxy; motorways remain excluded while SRN evidence for A36/A46 is retained on their A-road sections; and all A37 sections are shown only as a provisional MRN road-number proxy even though the cited study says parts of A37 are MRN."
 }

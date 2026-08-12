@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import itertools
 import json
 import math
 from io import BytesIO
@@ -24,12 +25,12 @@ from krn_compiler import __version__
 MAP_COLOURS = {
     "mrn": "#005A9C",
     "a-road": "#007A5E",
+    "motorway": "#0057B8",
     "b-road-served": "#8C510A",
     "b-road-no-bus": "#8C510A",
     "c-road-served": "#8E2F63",
     "c-road-no-bus": "#8E2F63",
     "unclassified-served": "#6B4FA1",
-    "srn": "#C4451C",
 }
 
 MAP_DASH_ARRAYS = {
@@ -40,7 +41,7 @@ MAP_DASH_ARRAYS = {
     "c-road-served": None,
     "c-road-no-bus": "7 5",
     "unclassified-served": None,
-    "srn": None,
+    "motorway": None,
     "other-excluded": "7 5",
     "evidence-gap": "7 5",
 }
@@ -62,15 +63,17 @@ def _sha256(content: bytes) -> str:
 
 def _decision(properties: dict[str, Any]) -> tuple[str, str]:
     strategic_road_network = properties.get("strategic_road_network", properties.get("trunk_road"))
+    classification = properties.get("road_classification")
+    if classification == "Motorway":
+        return "excluded", "strategic-road-network"
+    if classification == "A Road":
+        return "included", "eligible-a-road"
     if strategic_road_network is True:
         return "excluded", "strategic-road-network"
-    classification = properties.get("road_classification")
     if classification is None:
         return "evidence_gap", "road-classification-unknown"
     if strategic_road_network is None:
         return "evidence_gap", "strategic-road-network-status-unknown"
-    if classification == "A Road":
-        return "included", "eligible-a-road"
     if classification in {"B Road", "C Road", "Classified Unnumbered", "Unclassified"}:
         if properties.get("bus_policy_active") is not True:
             if classification == "Unclassified":
@@ -89,6 +92,8 @@ def _decision(properties: dict[str, Any]) -> tuple[str, str]:
 
 
 def _network_tier(properties: dict[str, Any], decision: str) -> str | None:
+    if properties.get("road_classification") == "Motorway":
+        return "motorway"
     if decision != "included":
         return None
     if properties.get("major_road_network") is True:
@@ -135,10 +140,8 @@ def _pdf_category(feature: dict[str, Any]) -> str | None:
     properties = feature["properties"]
     if properties.get("bus_layer") in MAP_COLOURS:
         return properties["bus_layer"]
-    if properties["decision"] == "included":
+    if properties.get("network_tier") in MAP_COLOURS:
         return properties["network_tier"]
-    if properties["reason"] == "strategic-road-network":
-        return "srn"
     return None
 
 
@@ -148,6 +151,23 @@ def _lines(geometry: dict[str, Any]) -> list[list[list[float]]]:
     if geometry["type"] == "MultiLineString":
         return geometry["coordinates"]
     return []
+
+
+def _geodesic_length_km(geometry: dict[str, Any]) -> float:
+    """Return a deterministic WGS84 polyline length using the haversine formula."""
+    radius_km = 6371.0088
+    total = 0.0
+    for line in _lines(geometry):
+        for (lon1, lat1), (lon2, lat2) in itertools.pairwise(line):
+            lat1_r, lat2_r = math.radians(lat1), math.radians(lat2)
+            delta_lat = lat2_r - lat1_r
+            delta_lon = math.radians(lon2 - lon1)
+            haversine = (
+                math.sin(delta_lat / 2) ** 2
+                + math.cos(lat1_r) * math.cos(lat2_r) * math.sin(delta_lon / 2) ** 2
+            )
+            total += 2 * radius_km * math.asin(math.sqrt(min(1.0, haversine)))
+    return total
 
 
 def _ascii_hyphens(value: str) -> str:
@@ -515,7 +535,7 @@ def _review_report_pdf(
             "unclassified-served": 1.3,
             "a-road": 2.1,
             "mrn": 2.8,
-            "srn": 3.4,
+            "motorway": 3.4,
         }
         for category in (
             "c-road-no-bus",
@@ -525,7 +545,7 @@ def _review_report_pdf(
             "unclassified-served",
             "a-road",
             "mrn",
-            "srn",
+            "motorway",
         ):
             path = canvas.beginPath()
             for line in lines_by_category[category]:
@@ -604,7 +624,7 @@ def _review_report_pdf(
         "c-road-served": "C roads - current scheduled bus service",
         "c-road-no-bus": "C roads - no confirmed current scheduled bus service",
         "unclassified-served": "Bus-qualified Unclassified roads",
-        "srn": "SRN - Excluded from KRN",
+        "motorway": "Motorways - Excluded from KRN",
     }
     row_y = legend_bottom + legend_height - 88
     for category in (
@@ -615,7 +635,7 @@ def _review_report_pdf(
         "c-road-served",
         "c-road-no-bus",
         "unclassified-served",
-        "srn",
+        "motorway",
     ):
         canvas.setStrokeColor(HexColor(MAP_COLOURS[category]))
         canvas.setLineWidth(5)
@@ -789,15 +809,15 @@ def _review_map_html(
             "default_visible": True,
         },
         {
-            "key": "srn",
-            "label": "SRN — Excluded from KRN",
+            "key": "motorway",
+            "label": "Motorways — excluded from KRN",
             "decision": "excluded",
-            "network_tier": None,
+            "network_tier": "motorway",
             "bus_layer": None,
             "reason": "strategic-road-network",
             "exclude_reason": None,
-            "colour": MAP_COLOURS["srn"],
-            "dash_array": MAP_DASH_ARRAYS["srn"],
+            "colour": MAP_COLOURS["motorway"],
+            "dash_array": MAP_DASH_ARRAYS["motorway"],
             "default_visible": True,
         },
         {
@@ -825,6 +845,38 @@ def _review_map_html(
             "default_visible": False,
         },
     ]
+
+    def matches(feature: dict[str, Any], definition: dict[str, Any]) -> bool:
+        properties = feature["properties"]
+        if properties["decision"] != definition["decision"]:
+            return False
+        network_tier = definition["network_tier"]
+        if network_tier is not None and properties.get("network_tier") != network_tier:
+            return False
+        if "bus_layer" in definition:
+            bus_layer = definition["bus_layer"]
+            observed_bus_layer = properties.get("bus_layer")
+            if bus_layer is None:
+                if observed_bus_layer is not None:
+                    return False
+            elif observed_bus_layer != bus_layer:
+                return False
+        reason = definition["reason"]
+        if reason is not None and properties["reason"] != reason:
+            return False
+        exclude_reason = definition["exclude_reason"]
+        return exclude_reason is None or properties["reason"] != exclude_reason
+
+    for definition in layer_definitions:
+        if definition.get("data_source") == "bus-routes":
+            continue
+        clipped_length_km = sum(
+            _geodesic_length_km(feature["geometry"])
+            for feature in network["features"]
+            if matches(feature, definition)
+        )
+        definition["label"] = f"{definition['label']} ({clipped_length_km:.1f} km)"
+
     route_overlay = (snapshot.get("bus_evidence") or {}).get("route_overlay")
     if route_overlay:
         service_date = snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))
@@ -900,11 +952,10 @@ def _review_map_html(
         <div class="count evidence-gap">{counts["evidence_gap"]} evidence gap</div>
       </div>
       <h2>Rule</h2>
-      <p class="rule-summary">MRN and non-SRN A roads qualify. B, C and Unclassified roads qualify
-      only where a fixed-route scheduled bus shape is confirmed on
-      <strong>{html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}</strong>.
-      Solid B/C lines are confirmed; dashed lines mean no confirmed service. Stops, frequency and
-      demand-responsive services do not qualify.</p>
+      <p class="rule-summary">MRN and all A roads qualify; motorways are shown separately and
+      excluded. B, C and Unclassified roads qualify only where a fixed-route scheduled bus shape is
+      confirmed on <strong>{html.escape(str(snapshot.get("service_date", snapshot.get("evidence_date", "not declared"))))}</strong>.
+      Solid B/C lines are confirmed; dashed lines mean no confirmed service.</p>
       <h2>Layers</h2>
       <div id="layer-selector" class="layer-selector" role="group" aria-label="Map layers"></div>
       <p id="layer-error" class="layer-error" role="status" aria-live="polite"></p>
@@ -944,7 +995,7 @@ def _review_map_html(
           : feature.properties.bus_layer === definition.bus_layer)) &&
       (definition.reason === null || feature.properties.reason === definition.reason) &&
       (definition.exclude_reason === null || feature.properties.reason !== definition.exclude_reason);
-    const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road',
+    const tierLabels = {{mrn:'Major Road Network', 'a-road':'Other A road', motorway:'Motorway',
                         'b-road':'B road', 'c-road':'C road', 'unclassified':'Unclassified'}};
     const selector = document.getElementById('layer-selector');
     const layerError = document.getElementById('layer-error');

@@ -53,8 +53,8 @@
   },
   "artifacts": {
     "bus-routes.geojson": "6826721b335cc6b7fb8d0b9447a0774ef55114da779daf8e183c16385057af68",
-    "network.geojson": "7e34167d646255d8ba6dbb63902ddf083ab6671bab579cfc29a4561ce282fc99",
-    "review-report.pdf": "13f0bbc0fd3c79d9bb2e1e0a3cb9fd308fabea07c0152d52477ff00d611fa1b8"
+    "network.geojson": "122b2c3db9995a1cbf0103f6c281a8dc8a7bdc3f094968830a897bbd4eae648c",
+    "review-report.pdf": "072fa29a25384327a1bfca477ae0e1db26b5cfedacaa9e46f5ddb66ce47f1e27"
   },
   "compiler": {
     "name": "agentic-krn-compiler",
@@ -133,7 +133,7 @@
   "inputs": {
     "area_boundary_config_sha256": "352a7009c11ea5bcdaede4d88c9242b805f5be5b56c4991d5e62b485086b4fa2",
     "area_boundary_geometry_sha256": "a5bf023580b80b578104fc095f13df1a7ab5e3861d0df6acbd388db3bb53dcc1",
-    "area_definition_sha256": "0dafd2f3618caf3601dc0ea205c5df6e53c461cfd8d4d04d52851edc8f2d8e8e",
+    "area_definition_sha256": "0175d64a2b92ed3772742632737d5c66c99f1cc9e6de39871dafba57d3424204",
     "evidence_snapshot_id": "weca-poc-2026-08-12-v4",
     "evidence_snapshot_sha256": "e5d4619d6920c8b91481652c05b39f3451bf521ca42b4b2917ad5f9b69a7bc81",
     "pdf_basemap_config_sha256": "14d9fd1f2d6541d3bd36ee1de007ece6b64b1ba1d1e1d2b01bea391636372218"
@@ -169,8 +169,8 @@
   },
   "result_counts": {
     "evidence_gap": 0,
-    "excluded": 3927,
-    "included": 12960,
+    "excluded": 3703,
+    "included": 13184,
     "total": 16887
   },
   "schema_version": 1

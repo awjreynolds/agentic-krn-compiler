@@ -4,12 +4,12 @@ An experimental, independent Python compiler for producing an inspectable **Revi
 from a governed Area Definition and an immutable local Evidence Snapshot. It does not import or
 run SATN.
 
-The rule includes every non-Strategic Road Network MRN/A section strategically. B, C and
-Unclassified sections qualify only where an active fixed-route `route_type=3` GTFS trip shape is
-matched to that road on the declared service date. Frequency is ignored; stops alone, AVL and
-demand-responsive services do not qualify. A negative layer says **no confirmed current scheduled
-bus service**, not “no service”. Road classification remains descriptive and does not determine
-bus qualification.
+The rule includes every MRN and A-road section strategically. Motorways remain visible but are
+excluded from the KRN. B, C and Unclassified sections qualify only where an active fixed-route
+`route_type=3` GTFS trip shape is matched to that road on the declared service date. Frequency is
+ignored; stops alone, AVL and demand-responsive services do not qualify. A negative layer says
+**no confirmed current scheduled bus service**, not “no service”. Road classification remains
+descriptive and does not determine bus qualification.
 
 ## WECA Demonstrator
 
@@ -20,20 +20,22 @@ The checked-in demonstrator covers the governed union of Bath and North East Som
 generated files in [`docs/`](docs/).
 
 This demonstrator bootstraps road geometry and classification from the local SATN project's
-pinned OS Open Roads extract. SRN exclusion uses the checked-in
-[`weca-srn-policy.json`](examples/weca/source/weca-srn-policy.json): every `Motorway` feature plus
-A36 and A46. It does not use OSM `highway=trunk` as SRN authority. National Highways identifies
-A36/A46 as the existing SRN corridor and parts of A37 as MRN in its
+pinned OS Open Roads extract. The checked-in
+[`weca-srn-policy.json`](examples/weca/source/weca-srn-policy.json) retains the governed SRN
+evidence: every `Motorway` feature plus A36 and A46. Motorways are excluded from the KRN; A36 and
+A46 are classified and displayed as A roads while retaining their SRN evidence in the emitted
+features and provenance. It does not use OSM `highway=trunk` as SRN authority. National Highways
+identifies A36/A46 as the existing SRN corridor and parts of A37 as MRN in its
 [M4 to Dorset Coast study](https://nationalhighways.co.uk/media/qvqj0eda/m4-to-dorset-coast-strategic-study-v3.pdf);
 its [roads-we-manage page](https://nationalhighways.co.uk/roads-and-travel/road-projects/roads-we-manage/)
 provides the wider authoritative context.
 
-The map gives MRN, other A, B-served, B-no-confirmed-service, C-served, C-no-confirmed-service and
-bus-qualified Unclassified roads distinct colours and independently selectable default-visible
-layers. SRN is also default-visible and labelled **Excluded from KRN**; other exclusions and
-Evidence Gaps are optional review layers. Because the cited study says only *parts* of A37 are
-MRN, the map's `mrn` tier for every in-area A37 section is explicitly a provisional road-number
-proxy, not an authoritative section-level designation.
+The map gives MRN, other A, Motorways, B-served, B-no-confirmed-service, C-served,
+C-no-confirmed-service and bus-qualified Unclassified roads distinct colours and independently
+selectable default-visible layers. Every road-layer selector includes its clipped total length in
+kilometres; optional Other Exclusions and Evidence Gaps remain available for review. Because the
+cited study says only *parts* of A37 are MRN, the map's `mrn` tier for every in-area A37 section is
+explicitly a provisional road-number proxy, not an authoritative section-level designation.
 
 The map also has a separate, default-off **Scheduled bus routes — 2026-08-12** overlay. It is
 built from active fixed-route GTFS shapes rather than stop proximity, and its clipped GeoJSON is
@@ -73,7 +75,7 @@ The output directory always contains:
   evidence is present (bound to the snapshot by SHA-256, byte size and feature count);
 - `provenance.json`: SHA-256-bound inputs, source attribution, counts and artifact fingerprint;
 - `review-report.pdf`: deterministic single-page A1 landscape map with a SHA-256-verified local
-  raster basemap, five vector road overlays and a five-category legend;
+  raster basemap, colour-coded vector road overlays and a legend;
 - `review-map/index.html`: deterministic static interactive review map and downloads.
 
 The WECA evidence snapshot records scheduled-bus evidence for service date **2026-08-12** from

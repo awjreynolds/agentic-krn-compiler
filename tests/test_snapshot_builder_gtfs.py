@@ -331,12 +331,20 @@ def test_snapshot_builder_qualifies_only_shape_matched_roads_on_service_date(
         "byte_size": route_overlay.stat().st_size,
         "feature_count": 3,
     }
-    route_properties = route_geojson["features"][0]["properties"]
+    route_522 = next(feature for feature in route_geojson["features"] if feature["id"] == "SH-522")
+    # The scheduled shape remains continuous across the synthetic b -> b2 road split;
+    # it is evidence in its own right rather than being inferred from either road match.
+    assert route_522["geometry"]["coordinates"] == [
+        [-2.61, 51.4501],
+        [-2.6, 51.4501],
+        [-2.59, 51.4501],
+    ]
+    route_properties = route_522["properties"]
     assert route_properties["shape_id"] == "SH-522"
     assert route_properties["service_date"] == "2026-08-12"
     assert route_properties["source_id"] == "bods-south-west-gtfs"
     assert route_properties["routes"] == [{"route_id": "R-522", "route_short_name": "522"}]
-    assert route_geojson["features"][0]["geometry"]["type"] == "LineString"
+    assert route_522["geometry"]["type"] == "LineString"
 
 
 def test_shape_match_keeps_one_lexicographically_first_shape_per_route() -> None:
