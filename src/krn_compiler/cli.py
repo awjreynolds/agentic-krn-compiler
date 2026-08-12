@@ -876,11 +876,23 @@ def _review_map_html(
             properties.reason === 'strategic-road-network' ?
               'Excluded from KRN — Strategic Road Network' :
               properties.decision === 'evidence_gap' ? 'Evidence Gap' : 'Excluded from KRN';
+          const scheduledRoutes = Array.isArray(properties.scheduled_bus_routes) &&
+            properties.scheduled_bus_routes.length ? properties.scheduled_bus_routes.join(', ') :
+            'none confirmed';
+          const evidenceMatches = Array.isArray(properties.bus_evidence_matches) ?
+            properties.bus_evidence_matches.map(match => [
+              match.route_short_name,
+              match.route_id,
+              `shape ${{match.shape_id}}`
+            ].filter(Boolean).join(' / ')).join('; ') : '';
           featureLayer.bindPopup(`<strong>${{properties.name || feature.id}}</strong><br>` +
             `${{feature.id}}<br>${{status}}<br>Network tier: ` +
             `${{tierLabels[properties.network_tier] || 'not in KRN'}}<br>` +
             `Bus service: ${{properties.bus_service_status}}<br>` +
             `Service date: ${{properties.service_date || 'not declared'}}<br>` +
+            `Scheduled bus routes: ${{scheduledRoutes}}<br>` +
+            `Bus evidence matches: ${{evidenceMatches || 'none confirmed'}}<br>` +
+            `Bus match diagnostic: ${{properties.bus_match_diagnostic || 'not recorded'}}<br>` +
             `Reason: ${{properties.reason}}`);
         }}
       }});
