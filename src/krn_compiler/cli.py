@@ -24,12 +24,25 @@ from krn_compiler import __version__
 MAP_COLOURS = {
     "mrn": "#005A9C",
     "a-road": "#007A5E",
-    "b-road-served": "#9A6700",
-    "b-road-no-bus": "#B45F06",
-    "c-road-served": "#A23B72",
-    "c-road-no-bus": "#A94375",
+    "b-road-served": "#8C510A",
+    "b-road-no-bus": "#8C510A",
+    "c-road-served": "#8E2F63",
+    "c-road-no-bus": "#8E2F63",
     "unclassified-served": "#6B4FA1",
     "srn": "#C4451C",
+}
+
+MAP_DASH_ARRAYS = {
+    "mrn": None,
+    "a-road": None,
+    "b-road-served": None,
+    "b-road-no-bus": "7 5",
+    "c-road-served": None,
+    "c-road-no-bus": "7 5",
+    "unclassified-served": None,
+    "srn": None,
+    "other-excluded": "7 5",
+    "evidence-gap": "7 5",
 }
 
 
@@ -452,7 +465,13 @@ def _review_report_pdf(
             canvas.setLineWidth(line_widths[category])
             canvas.setLineCap(1)
             canvas.setLineJoin(1)
+            dash_array = MAP_DASH_ARRAYS[category]
+            if dash_array is None:
+                canvas.setDash()
+            else:
+                canvas.setDash(*(float(value) for value in dash_array.split()))
             canvas.drawPath(path, fill=0, stroke=1)
+        canvas.setDash()
         canvas.restoreState()
 
     canvas.setStrokeColor(HexColor("#172133"))
@@ -515,8 +534,16 @@ def _review_report_pdf(
         "unclassified-served",
         "srn",
     ):
-        canvas.setFillColor(HexColor(MAP_COLOURS[category]))
-        canvas.roundRect(legend_left + 24, row_y - 7, 38, 10, 2, fill=1, stroke=0)
+        canvas.setStrokeColor(HexColor(MAP_COLOURS[category]))
+        canvas.setLineWidth(5)
+        canvas.setLineCap(1)
+        dash_array = MAP_DASH_ARRAYS[category]
+        if dash_array is None:
+            canvas.setDash()
+        else:
+            canvas.setDash(*(float(value) for value in dash_array.split()))
+        canvas.line(legend_left + 24, row_y - 2, legend_left + 62, row_y - 2)
+        canvas.setDash()
         canvas.setFillColor(HexColor("#172133"))
         canvas.setFont("Helvetica", 13)
         canvas.drawString(legend_left + 76, row_y - 7, category_labels[category])
@@ -603,6 +630,7 @@ def _review_map_html(
             "reason": None,
             "exclude_reason": None,
             "colour": MAP_COLOURS["mrn"],
+            "dash_array": MAP_DASH_ARRAYS["mrn"],
             "default_visible": True,
         },
         {
@@ -614,6 +642,7 @@ def _review_map_html(
             "reason": None,
             "exclude_reason": None,
             "colour": MAP_COLOURS["a-road"],
+            "dash_array": MAP_DASH_ARRAYS["a-road"],
             "default_visible": True,
         },
         {
@@ -625,6 +654,7 @@ def _review_map_html(
             "reason": None,
             "exclude_reason": None,
             "colour": MAP_COLOURS["b-road-served"],
+            "dash_array": MAP_DASH_ARRAYS["b-road-served"],
             "default_visible": True,
         },
         {
@@ -636,6 +666,7 @@ def _review_map_html(
             "reason": "no-confirmed-current-scheduled-bus-service",
             "exclude_reason": None,
             "colour": MAP_COLOURS["b-road-no-bus"],
+            "dash_array": MAP_DASH_ARRAYS["b-road-no-bus"],
             "default_visible": True,
         },
         {
@@ -647,6 +678,7 @@ def _review_map_html(
             "reason": None,
             "exclude_reason": None,
             "colour": MAP_COLOURS["c-road-served"],
+            "dash_array": MAP_DASH_ARRAYS["c-road-served"],
             "default_visible": True,
         },
         {
@@ -658,6 +690,7 @@ def _review_map_html(
             "reason": "no-confirmed-current-scheduled-bus-service",
             "exclude_reason": None,
             "colour": MAP_COLOURS["c-road-no-bus"],
+            "dash_array": MAP_DASH_ARRAYS["c-road-no-bus"],
             "default_visible": True,
         },
         {
@@ -669,6 +702,7 @@ def _review_map_html(
             "reason": None,
             "exclude_reason": None,
             "colour": MAP_COLOURS["unclassified-served"],
+            "dash_array": MAP_DASH_ARRAYS["unclassified-served"],
             "default_visible": True,
         },
         {
@@ -680,6 +714,7 @@ def _review_map_html(
             "reason": "strategic-road-network",
             "exclude_reason": None,
             "colour": MAP_COLOURS["srn"],
+            "dash_array": MAP_DASH_ARRAYS["srn"],
             "default_visible": True,
         },
         {
@@ -691,6 +726,7 @@ def _review_map_html(
             "reason": None,
             "exclude_reason": "strategic-road-network",
             "colour": "#5C6370",
+            "dash_array": MAP_DASH_ARRAYS["other-excluded"],
             "default_visible": False,
         },
         {
@@ -702,6 +738,7 @@ def _review_map_html(
             "reason": None,
             "exclude_reason": None,
             "colour": "#7A5C00",
+            "dash_array": MAP_DASH_ARRAYS["evidence-gap"],
             "default_visible": False,
         },
     ]
@@ -709,7 +746,9 @@ def _review_map_html(
         "</", "<\\/"
     )
     legend = "".join(
-        f'<p><span style="background:{definition["colour"]}"></span>'
+        f'<p><span style="border:0;border-top:.4rem '
+        f"{'dashed' if definition['dash_array'] else 'solid'} {definition['colour']};"
+        f'background:transparent"></span>'
         f"{html.escape(definition['label'])}"
         f"{'' if definition['default_visible'] else ' — optional review layer'}</p>"
         for definition in layer_definitions
@@ -744,14 +783,23 @@ def _review_map_html(
     .evidence-gap {{ background: #fff0c2; color: #705100; }}
     .legend span {{ display: inline-block; width: 1rem; height: .4rem; margin-right: .4rem; vertical-align: middle; border: 1px solid #172133; }}
     .legend p {{ margin: .35rem 0; }}
-    .leaflet-control-layers {{ max-width: min(20rem, calc(100vw - 4rem)); max-height: min(28rem, calc(100vh - 8rem)); overflow: auto; }}
+    .leaflet-control-layers {{
+      width: min(20rem, calc(100vw - 2rem));
+      max-width: calc(100vw - 2rem);
+      max-height: min(28rem, calc(100vh - 8rem));
+      overflow-x: hidden;
+      overflow-y: auto;
+    }}
+    .leaflet-control-layers label {{ display: flex; align-items: flex-start; min-width: 0; }}
+    .leaflet-control-layers label > span:last-child {{ min-width: 0; overflow-wrap: anywhere; }}
+    .layer-swatch {{ display: inline-block; width: 1.5rem; height: .25rem; margin: .65rem .45rem 0 .2rem; vertical-align: top; border-radius: .1rem; flex: 0 0 1.5rem; }}
     ul {{ padding-left: 1.2rem; }} .downloads a {{ margin-right: .8rem; }}
     .disclaimer {{ padding: .7rem; border-left: .3rem solid #d29a00; background: #fff8df; }}
     footer {{ padding: .8rem 1.5rem; color: #4a5565; }}
     @media (max-width: 760px) {{
       html, body {{ height: auto; }} body {{ display: block; overflow: auto; }}
       main {{ grid-template-columns: 1fr; }} aside {{ overflow: visible; }} #map {{ min-height: 58vh; height: 58vh; }}
-      .leaflet-control-layers {{ max-height: 42vh; font-size: .9rem; }}
+      .leaflet-control-layers {{ width: calc(100vw - 2rem); max-width: calc(100vw - 2rem); max-height: 42vh; font-size: .9rem; }}
     }}
   </style>
 </head>
@@ -821,25 +869,39 @@ def _review_map_html(
         filter: feature => matches(feature, definition),
         style: {{color: definition.colour, weight: definition.decision === 'included' ? 5 : 4,
                 opacity: definition.key === 'other-excluded' ? .7 : .95,
-                dashArray: definition.key === 'evidence-gap' ? '7 5' : null}},
+                dashArray: definition.dash_array}},
         onEachFeature: (feature, featureLayer) => {{
           const properties = feature.properties;
           const status = properties.decision === 'included' ? 'Included in KRN' :
             properties.reason === 'strategic-road-network' ?
               'Excluded from KRN — Strategic Road Network' :
               properties.decision === 'evidence_gap' ? 'Evidence Gap' : 'Excluded from KRN';
+          const scheduledRoutes = Array.isArray(properties.scheduled_bus_routes) &&
+            properties.scheduled_bus_routes.length ? properties.scheduled_bus_routes.join(', ') :
+            'none confirmed';
+          const evidenceMatches = Array.isArray(properties.bus_evidence_matches) ?
+            properties.bus_evidence_matches.map(match => [
+              match.route_short_name,
+              match.route_id,
+              `shape ${{match.shape_id}}`
+            ].filter(Boolean).join(' / ')).join('; ') : '';
           featureLayer.bindPopup(`<strong>${{properties.name || feature.id}}</strong><br>` +
             `${{feature.id}}<br>${{status}}<br>Network tier: ` +
             `${{tierLabels[properties.network_tier] || 'not in KRN'}}<br>` +
             `Bus service: ${{properties.bus_service_status}}<br>` +
             `Service date: ${{properties.service_date || 'not declared'}}<br>` +
+            `Scheduled bus routes: ${{scheduledRoutes}}<br>` +
+            `Bus evidence matches: ${{evidenceMatches || 'none confirmed'}}<br>` +
+            `Bus match diagnostic: ${{properties.bus_match_diagnostic || 'not recorded'}}<br>` +
             `Reason: ${{properties.reason}}`);
         }}
       }});
-      overlays[definition.label] = layer;
+      const swatchStyle = `border-top: .25rem ${{definition.dash_array ? 'dashed' : 'solid'}} ${{definition.colour}}`;
+      const controlLabel = `<span class="layer-swatch" style="${{swatchStyle}}" aria-hidden="true"></span>${{definition.label}}`;
+      overlays[controlLabel] = layer;
       if (definition.default_visible) layer.addTo(map);
     }}
-    L.control.layers(null, overlays, {{collapsed: true, position: 'topright'}}).addTo(map);
+    L.control.layers(null, overlays, {{collapsed: false, position: 'topright'}}).addTo(map);
     const bounds = boundaryLayer.getBounds();
     if (bounds.isValid()) map.fitBounds(bounds.pad(.08)); else map.setView([51.45,-2.6], 10);
   </script>

@@ -52,8 +52,8 @@
     "name": "West of England Demonstrator — Bath and North East Somerset, Bristol, North Somerset, and South Gloucestershire"
   },
   "artifacts": {
-    "network.geojson": "58e7153a10eb31e9bcba7845ddb29b9f5d93b5b144dae578e0ef97b0f4ac0638",
-    "review-report.pdf": "c04067fb9e5c63fb8bdb314df169c1c8c3ed828aa7e6617611d9ab6d7267275b"
+    "network.geojson": "7e34167d646255d8ba6dbb63902ddf083ab6671bab579cfc29a4561ce282fc99",
+    "review-report.pdf": "13f0bbc0fd3c79d9bb2e1e0a3cb9fd308fabea07c0152d52477ff00d611fa1b8"
   },
   "compiler": {
     "name": "agentic-krn-compiler",
@@ -66,9 +66,10 @@
       "feed_sha256": "51122045f8d587d8fa565041d79d0867c38d6eb703e5b04a4633cc5282778df1",
       "feed_version": "20260812_024824",
       "matching": {
-        "matched_road_count": 8496,
+        "matched_road_count": 8992,
         "minimum_coverage": 0.6,
-        "tolerance_metres": 35.0
+        "sample_count": 5,
+        "tolerance_metres": 40.0
       },
       "route_type": 3,
       "service_date": "2026-08-12"
@@ -77,7 +78,7 @@
     "evidence_date": "2026-08-12",
     "method": {
       "boundary_clipping": "Each source LineString is intersected with each authority Polygon/MultiPolygon. If GEOS reports that an intersection fragment is not covered_by its source polygon solely because of floating-point overlay precision, that exceptional source line is re-intersected with a precomputed 0.000000001-degree inward buffer (about 0.1 mm at this latitude) so the hard containment invariant remains exact.",
-      "bus_match_rule": "Shapes are projected to a fixed local equirectangular metre grid; for each road section, test five evenly spaced samples including both endpoints against active route shapes. Accept only both endpoints and at least 3/5 samples within 35 m of one shape. Fail closed when no shape candidate is found.",
+      "bus_match_rule": "Shapes are projected to a fixed local equirectangular metre grid; for each road section, test five evenly spaced samples including both endpoints against active route shapes. Accept only both endpoints and at least 3/5 samples within 40 m of one shape. Fail closed when no shape candidate is found.",
       "bus_route_evidence": "Frequency is ignored. Stops alone, AVL and demand-responsive services do not qualify. Missing match is no confirmed current scheduled bus service, not proof of no service.",
       "c_road_proxy": "OS Open Roads Classified Unnumbered is treated as C Road; Unclassified enters only when shape-matched",
       "candidate_rule": "Non-SRN A/MRN sections qualify strategically; B/C/Unclassified sections qualify only when active fixed-route route_type=3 GTFS shape evidence is deterministically matched on the declared service date",
@@ -119,9 +120,9 @@
   "inputs": {
     "area_boundary_config_sha256": "352a7009c11ea5bcdaede4d88c9242b805f5be5b56c4991d5e62b485086b4fa2",
     "area_boundary_geometry_sha256": "a5bf023580b80b578104fc095f13df1a7ab5e3861d0df6acbd388db3bb53dcc1",
-    "area_definition_sha256": "3bf9da6acfe4f4afc3b8ca1540b44f7d1429a0363da3b4b4bc7c629658bfe1b6",
+    "area_definition_sha256": "aa6a22a5b23a8df9d802a6c44efc316674482af2abb9f092a8da472e4b2e0f1f",
     "evidence_snapshot_id": "weca-poc-2026-08-12-v4",
-    "evidence_snapshot_sha256": "f694d6412d2795b32db5e1fac7269139c767d0019b5d0dc6f6c94fc38081192b",
+    "evidence_snapshot_sha256": "0e6de2f2102e6721c611a864ff9f93075f418733647ef1acc1265e464b16ff61",
     "pdf_basemap_config_sha256": "14d9fd1f2d6541d3bd36ee1de007ece6b64b1ba1d1e1d2b01bea391636372218"
   },
   "pdf_basemap": {
@@ -155,9 +156,9 @@
   },
   "result_counts": {
     "evidence_gap": 0,
-    "excluded": 3960,
-    "included": 12463,
-    "total": 16423
+    "excluded": 3927,
+    "included": 12960,
+    "total": 16887
   },
   "schema_version": 1
 }

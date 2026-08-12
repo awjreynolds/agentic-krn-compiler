@@ -73,8 +73,11 @@ the DfT BODS South West GTFS feed (`feed_version=20260812_024824`, 207,634,633 b
 SHA-256 `51122045f8d587d8fa565041d79d0867c38d6eb703e5b04a4633cc5282778df1`). The raw ZIP is
 never copied into this repository. Matching uses a fixed local metre grid, STRtree candidate
 lookup, and five evenly spaced road samples (including both endpoints): both endpoints and at
-least 3/5 samples must fall within 35 m of one active route shape. Ambiguous or unmatched roads
-fail closed.
+least 3/5 samples must fall within 40 m of one active route shape. Each confirmed route retains
+one deterministic lexicographically first proving shape, with its route short name, route ID,
+exact shape ID, sample distances and maximum sample distance; the snapshot records the tolerance,
+sample count and coverage rule. Ambiguous or unmatched roads fail closed and explicitly report no
+confirmed current scheduled bus service.
 
 The Area Definition records expected SHA-256 values for `snapshot.json`, the boundary config and
 the PDF basemap config. The boundary config binds the boundary GeoJSON bytes, exact authority

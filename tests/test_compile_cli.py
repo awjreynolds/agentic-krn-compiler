@@ -495,8 +495,111 @@ def test_review_map_explains_results_sources_and_downloads(tmp_path: Path) -> No
     assert "if (definition.default_visible) layer.addTo(map)" in page
     assert "L.control.layers(null, overlays" in page
     colours = [layer["colour"] for layer in layers.values()]
-    assert len(colours) == len(set(colours))
     assert all(_contrast_with_white(colour) >= 4.5 for colour in colours)
+    assert layers["b-road-served"]["colour"] == layers["b-road-no-bus"]["colour"]
+    assert layers["c-road-served"]["colour"] == layers["c-road-no-bus"]["colour"]
+    assert layers["b-road-served"]["colour"] != layers["c-road-served"]["colour"]
+    assert layers["b-road-served"]["dash_array"] is None
+    assert layers["b-road-no-bus"]["dash_array"] == "7 5"
+    assert layers["c-road-served"]["dash_array"] is None
+    assert layers["c-road-no-bus"]["dash_array"] == "7 5"
+
+
+def test_review_map_popup_exposes_scheduled_bus_route_evidence(tmp_path: Path) -> None:
+    fixture = tmp_path / "synthetic"
+    shutil.copytree(FIXTURE, fixture)
+    snapshot_path = fixture / "snapshot.json"
+    snapshot = json.loads(snapshot_path.read_text())
+    bus_feature = next(
+        feature
+        for feature in snapshot["road_sections"]["features"]
+        if feature["id"] == "section-b-bus"
+    )
+    bus_feature["properties"].update(
+        {
+            "scheduled_bus_routes": ["522"],
+            "bus_evidence_matches": [
+                {"route_short_name": "522", "route_id": "R-522", "shape_id": "SH-522"}
+            ],
+            "bus_match_status": "confirmed",
+            "bus_match_diagnostic": "active route_type=3 GTFS shape matched on service date",
+        }
+    )
+    snapshot_sha = _write_json(snapshot_path, snapshot)
+    area_path = fixture / "area.json"
+    area = json.loads(area_path.read_text())
+    area["evidence_snapshot"]["sha256"] = snapshot_sha
+    _write_json(area_path, area)
+    output = tmp_path / "reviewable-krn"
+
+    result = subprocess.run(
+        ["krn", "compile", str(area_path), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    page = (output / "review-map" / "index.html").read_text()
+    assert "Scheduled bus routes" in page
+    assert "Bus evidence matches" in page
+    assert "522" in page
+    assert "R-522" in page
+    assert "SH-522" in page
+
+
+def test_review_map_layer_control_is_visible_and_colour_coded(tmp_path: Path) -> None:
+    output = tmp_path / "reviewable-krn"
+    result = subprocess.run(
+        ["krn", "compile", str(FIXTURE / "area.json"), "--output", str(output)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+
+    page = (output / "review-map" / "index.html").read_text()
+    assert "L.control.layers(null, overlays, {collapsed: false, position: 'topright'})" in page
+    assert ".leaflet-control-layers" in page
+    assert "overflow-x: hidden" in page
+    assert "layer-swatch" in page
+    assert (
+        "const swatchStyle = `border-top: .25rem ${definition.dash_array ? 'dashed' : 'solid'} ${definition.colour}`"
+        in page
+    )
+    assert "dashArray: definition.dash_array" in page
+    assert '"key":"b-road-served"' in page
+    assert '"key":"c-road-served"' in page
+    layers = {
+        layer["key"]: layer
+        for layer in json.loads(
+            re.search(
+                r'<script id="layer-definitions" type="application/json">(.*?)</script>',
+                page,
+            ).group(1)
+        )
+    }
+    assert layers["b-road-served"]["colour"] == "#8C510A"
+    assert layers["b-road-no-bus"]["colour"] == "#8C510A"
+    assert layers["c-road-served"]["colour"] == "#8E2F63"
+    assert layers["c-road-no-bus"]["colour"] == "#8E2F63"
+    assert layers["b-road-served"]["dash_array"] is None
+    assert layers["c-road-served"]["dash_array"] is None
+    assert layers["b-road-no-bus"]["dash_array"] == "7 5"
+    assert layers["c-road-no-bus"]["dash_array"] == "7 5"
+    primary_keys = {
+        "mrn",
+        "a-road",
+        "b-road-served",
+        "b-road-no-bus",
+        "c-road-served",
+        "c-road-no-bus",
+        "unclassified-served",
+        "srn",
+    }
+    assert all(layers[key]["default_visible"] for key in primary_keys)
+    assert not layers["other-excluded"]["default_visible"]
+    assert not layers["evidence-gap"]["default_visible"]
 
 
 def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
@@ -513,9 +616,9 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
 
     provenance = json.loads((output / "provenance.json").read_text())
     assert provenance["result_counts"] == {
-        "total": 16423,
-        "included": 12463,
-        "excluded": 3960,
+        "total": 16887,
+        "included": 12960,
+        "excluded": 3927,
         "evidence_gap": 0,
     }
     features = json.loads((output / "network.geojson").read_text())["features"]
@@ -527,7 +630,7 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
     assert all(geometry.covered_by(governed) for geometry in output_geometries)
     assert sum(geometry.difference(governed).length for geometry in output_geometries) == 0.0
     assert (
-        sum(feature["properties"]["authority_code"] == "E06000024" for feature in features) == 3531
+        sum(feature["properties"]["authority_code"] == "E06000024" for feature in features) == 3611
     )
     a37 = [feature for feature in features if feature["properties"]["road_number"] == "A37"]
     assert len(a37) == 135
@@ -539,10 +642,10 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
         )
         for feature in a37
     } == {("included", "mrn", "provisional-road-number-proxy")}
-    assert sum(feature["properties"]["network_tier"] == "b-road" for feature in features) == 1859
-    assert sum(feature["properties"]["network_tier"] == "c-road" for feature in features) == 2471
+    assert sum(feature["properties"]["network_tier"] == "b-road" for feature in features) == 1866
+    assert sum(feature["properties"]["network_tier"] == "c-road" for feature in features) == 2497
     assert (
-        sum(feature["properties"]["network_tier"] == "unclassified" for feature in features) == 4190
+        sum(feature["properties"]["network_tier"] == "unclassified" for feature in features) == 4654
     )
     srn = [
         feature
@@ -560,7 +663,7 @@ def test_compile_checked_in_weca_snapshot_preserves_b_c_a37_and_srn_rules(
     pdf_reader = PdfReader(output / "review-report.pdf")
     assert len(pdf_reader.pages) == 1
     pdf_text = pdf_reader.pages[0].extract_text()
-    for expected in ("135", "3,808", "1,859", "2,471", "4,190", "442"):
+    for expected in ("135", "3,808", "1,866", "2,497", "4,654", "442"):
         assert expected in pdf_text
 
 
